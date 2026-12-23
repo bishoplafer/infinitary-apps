@@ -139073,6 +139073,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ウォールビュー`;
       case "ko":
         return `벽 화면`;
+      case "pl":
+        return `Widok ścienny`;
       case "pt-BR":
         return `Visão de parede`;
       case "ru":
@@ -139104,6 +139106,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `画面いっぱいにタスクパネルとカードを並べ、操作部を大きくして、ディスプレイを点けたままにします。終了するにはここでオフにします。`;
       case "ko":
         return `화면을 가득 채워 작업 패널을 카드 옆에 두고, 컨트롤을 크게 하며, 디스플레이를 켜 둡니다. 나가려면 여기서 끄세요.`;
+      case "pl":
+        return `Wypełnia ekran panelem Zadań obok kart, z większymi elementami sterowania, i nie pozwala wyświetlaczowi zgasnąć. Wyłącz tutaj, aby wyjść.`;
       case "pt-BR":
         return `Preenche a tela com o painel de tarefas ao lado dos cartões, com controles maiores, e mantém a tela acesa. Desative aqui para sair.`;
       case "ru":
