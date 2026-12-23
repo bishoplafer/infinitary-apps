@@ -6055,6 +6055,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Usuń motyw %1$s</string>
     <string name="settingsAppearanceThemeYours">Twoje</string>
     <string name="settingsAppearanceThemeYoursNote">Twoje własne motywy są dostępne na każdym komputerze. Usunięcie motywu zdejmuje go ze wszystkich komputerów, a komputer, który go używał, wraca do motywu Ciemny lub Jasny.</string>
+    <string name="settingsAppearanceWallView">Widok ścienny</string>
+    <string name="settingsAppearanceWallViewDescription">Wypełnia ekran panelem Zadań obok kart, z większymi elementami sterowania, i nie pozwala wyświetlaczowi zgasnąć. Wyłącz tutaj, aby wyjść.</string>
     <string name="settingsAppearanceWash">Zabarwienie okna</string>
     <string name="settingsAppearanceWashDescription">Jak mocno kolor motywu pokrywa rozmyte tło. Domyślnie 40%%.</string>
     <string name="settingsAppearanceWashValue">Krycie %1$s%%</string>
