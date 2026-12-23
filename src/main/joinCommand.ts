@@ -26,7 +26,10 @@ export const JOIN_WORDS = {
     `Reads one link from standard input, made by infinitary link on another ${COMPUTER.one}, and joins that first mate as a view that can take work off.`,
     "With --wall, it also turns on the wall view: the full screen, larger controls and the display kept awake.",
   ],
-  noLink: ["No link came on standard input.", "Pipe the link in, as in: infinitary join --wall < link"],
+  noLink: [
+    "No link came on standard input.",
+    "Pipe the link in, as in: infinitary join --wall < link",
+  ],
   notALink: ["That is not a link from infinitary link."],
   running: [
     "Infinitary is open here, so this cannot change what it controls.",
@@ -38,7 +41,9 @@ export const JOIN_WORDS = {
     "Leave it from Infinitary's settings first, or join from a fresh data folder.",
   ],
   refused: (reason: string) => [`That first mate did not take the link: ${reason}`],
-  unreachable: ["That first mate did not answer. Check the link is current and the computer is on."],
+  unreachable: [
+    "That first mate did not answer. Check the link is current and the computer is on.",
+  ],
 } as const;
 
 export function joinCommand(argv: readonly string[], defaultApp: boolean): string[] | null {
@@ -75,7 +80,10 @@ const lines = (text: readonly string[]) => `${text.join("\n")}\n`;
  * start, and when this computer already has a first mate of its own or one
  * it controls, which a join would replace.
  */
-export async function runJoinCommand(words: readonly string[], deps: JoinDeps): Promise<JoinOutput> {
+export async function runJoinCommand(
+  words: readonly string[],
+  deps: JoinDeps,
+): Promise<JoinOutput> {
   const asked = joinAsked(words);
   if (!asked) return { code: 2, out: "", error: lines(JOIN_WORDS.usage) };
   const platform = deps.platform ?? hostPlatform();

@@ -28,7 +28,15 @@ function setup(controlsAnother: boolean) {
     current = { ...current, appearance: { ...current.appearance, wallView } };
     for (const listener of listeners) listener();
   };
-  return { win, lock, set, close: () => closed.forEach((listener) => listener()), listeners };
+  return {
+    win,
+    lock,
+    set,
+    close: () => {
+      for (const listener of closed) listener();
+    },
+    listeners,
+  };
 }
 
 describe("the wall view's window", () => {

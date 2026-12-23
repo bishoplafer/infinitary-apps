@@ -89,6 +89,8 @@ describe("joining from a link on standard input", () => {
     const again = await runJoinCommand([], deps(used, link));
     expect(again).toEqual({ code: 1, out: "", error: `${JOIN_WORDS.has.join("\n")}\n` });
     // The refused link is still good for a computer that has none.
-    expect((await runJoinCommand([], deps(scratchDir("infinitary-join-command-"), link))).code).toBe(0);
+    expect(
+      (await runJoinCommand([], deps(scratchDir("infinitary-join-command-"), link))).code,
+    ).toBe(0);
   });
 });

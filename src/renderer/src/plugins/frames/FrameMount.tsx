@@ -13,10 +13,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
-import { WALL_FRAME_RULE } from "../../app/wallLayout";
 import { railsFolded } from "../../app/shellLayout";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
+import { WALL_FRAME_RULE } from "../../app/wallLayout";
 import { Button } from "../../design";
 import { hasShellPainted } from "../../design/reveals";
 import { appReadExecutor } from "../reads/appExecutor";
@@ -330,8 +330,8 @@ export function useFrameController(
 
   // A color theme changes the colors and keeps the base: it is pushed as the base is.
   const colorsDrawn = useThemeColorsDrawn();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: colorsDrawn moves with themeFrameStyle
   const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: colorsDrawn moves with themeFrameStyle
   useEffect(() => {
     controllerRef.current?.setTheme(theme, themeFrameStyle(theme) + (wall ? WALL_FRAME_RULE : ""));
   }, [theme, colorsDrawn, wall]);

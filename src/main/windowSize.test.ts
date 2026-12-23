@@ -56,10 +56,7 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     await settled();
     expect(at.writes).toEqual([
-      [
-        "inf:settings:appearance:set",
-        { theme: "light", washStrength: 37, size: 110 },
-      ],
+      ["inf:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
     ]);
   });
 
@@ -71,15 +68,13 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     size["size.larger"]();
     await settled();
-    expect(
-      at.writes.map((write) => (write[1] as { size: number }).size),
-    ).toEqual([110, 125, 150]);
+    expect(at.writes.map((write) => (write[1] as { size: number }).size)).toEqual([110, 125, 150]);
     size["size.smaller"]();
     size["size.reset"]();
     await settled();
-    expect(
-      at.writes.map((write) => (write[1] as { size: number }).size),
-    ).toEqual([110, 125, 150, 125, 100]);
+    expect(at.writes.map((write) => (write[1] as { size: number }).size)).toEqual([
+      110, 125, 150, 125, 100,
+    ]);
   });
 
   it("write nothing at either end, and a refused write leaves the next press working", async () => {
@@ -95,9 +90,7 @@ describe("the size keys, View menu and command search", () => {
     size["size.reset"]();
     await settled();
     expect(at.dispatch).not.toHaveBeenCalled();
-    at.dispatch.mockRejectedValueOnce(
-      new Error("Infinitary is still starting."),
-    );
+    at.dispatch.mockRejectedValueOnce(new Error("Infinitary is still starting."));
     size["size.larger"]();
     size["size.larger"]();
     await settled();
@@ -108,10 +101,7 @@ describe("the size keys, View menu and command search", () => {
   // #430 asked for 90% and 80% below 100%; the approved plan's rule: each
   // step moves to the neighbouring size in one ordered list and holds at its
   // ends, and reset returns to 100. Typed by hand, never read from UI_SIZES.
-  const STEPS: Record<
-    UiSize,
-    Record<"size.larger" | "size.smaller" | "size.reset", UiSize>
-  > = {
+  const STEPS: Record<UiSize, Record<"size.larger" | "size.smaller" | "size.reset", UiSize>> = {
     80: { "size.larger": 90, "size.smaller": 80, "size.reset": 100 },
     90: { "size.larger": 100, "size.smaller": 80, "size.reset": 100 },
     100: { "size.larger": 110, "size.smaller": 90, "size.reset": 100 },
@@ -128,9 +118,7 @@ describe("the size keys, View menu and command search", () => {
         sizeCommands(at.door)[command as keyof (typeof STEPS)[UiSize]]();
         await settled();
         expect(at.size(), `${command} from ${from}`).toBe(to);
-        expect(at.dispatch, `${command} from ${from}`).toHaveBeenCalledTimes(
-          to === from ? 0 : 1,
-        );
+        expect(at.dispatch, `${command} from ${from}`).toHaveBeenCalledTimes(to === from ? 0 : 1);
       }
     }
   });

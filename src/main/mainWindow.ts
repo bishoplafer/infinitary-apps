@@ -20,9 +20,9 @@ import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
 import { showWhenReady } from "./showWhenReady";
+import { followWallView } from "./wallView";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
-import { followWallView } from "./wallView";
 import { followWindowSize } from "./windowSize";
 import {
   appWindows,
@@ -52,7 +52,13 @@ export type MainWindowStart = {
   frameMounts: FrameMountRegistry;
   shell: Pick<
     Shell,
-    "preferences" | "keymap" | "size" | "dispatch" | "windowFocused" | "windowFront" | "controlsAnother"
+    | "preferences"
+    | "keymap"
+    | "size"
+    | "dispatch"
+    | "windowFocused"
+    | "windowFront"
+    | "controlsAnother"
   >;
   hideWindow: boolean;
   isDev: boolean;

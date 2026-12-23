@@ -1,5 +1,5 @@
-import { powerSaveBlocker } from "electron";
 import type { BrowserWindow } from "electron";
+import { powerSaveBlocker } from "electron";
 import type { PreferenceSource } from "./windowSize";
 
 /** The system's display-sleep lock, so a test can stand in for it. */

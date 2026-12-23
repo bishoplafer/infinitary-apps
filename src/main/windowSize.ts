@@ -1,8 +1,8 @@
 import type { ShellPreferencesService } from "@core/preferences/shellPreferences";
 import { ACTIONS } from "@shared/actions";
-import { smallestWindowAt } from "@shared/smallestWindow";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { UI_SIZES, type UiSize } from "@shared/preferences";
+import { smallestWindowAt } from "@shared/smallestWindow";
 import type { BrowserWindow } from "electron";
 import type { SizeCommandHandlers } from "./keyboard";
 

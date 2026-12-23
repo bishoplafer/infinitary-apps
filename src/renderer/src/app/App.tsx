@@ -50,9 +50,9 @@ import {
 } from "./stack";
 import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
-import { wallRails } from "./wallLayout";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
+import { wallRails } from "./wallLayout";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
