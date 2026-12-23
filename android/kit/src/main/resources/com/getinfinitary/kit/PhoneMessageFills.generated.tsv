@@ -5006,6 +5006,8 @@ settingsAppearanceThemeOwnRemove
 settingsAppearanceThemeOwnRemoveNamed	name	
 settingsAppearanceThemeYours		
 settingsAppearanceThemeYoursNote		
+settingsAppearanceWallView		
+settingsAppearanceWallViewDescription		
 settingsAppearanceWash		
 settingsAppearanceWashDescription		
 settingsAppearanceWashValue	percent	

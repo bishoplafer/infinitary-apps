@@ -16,6 +16,7 @@ import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
 import { railsFolded } from "../../app/shellLayout";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
+import { WALL_FRAME_RULE } from "../../app/wallLayout";
 import { Button } from "../../design";
 import { hasShellPainted } from "../../design/reveals";
 import { appReadExecutor } from "../reads/appExecutor";
@@ -329,10 +330,11 @@ export function useFrameController(
 
   // A color theme changes the colors and keeps the base: it is pushed as the base is.
   const colorsDrawn = useThemeColorsDrawn();
+  const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
   // biome-ignore lint/correctness/useExhaustiveDependencies: colorsDrawn moves with themeFrameStyle
   useEffect(() => {
-    controllerRef.current?.setTheme(theme, themeFrameStyle(theme));
-  }, [theme, colorsDrawn]);
+    controllerRef.current?.setTheme(theme, themeFrameStyle(theme) + (wall ? WALL_FRAME_RULE : ""));
+  }, [theme, colorsDrawn, wall]);
 
   useEffect(() => {
     controllerRef.current?.setState(spec.state);
@@ -407,6 +409,7 @@ export function FrameMount({
   const [mount, setMount] = useState<Mount | null>(null);
   const mountRef = useRef<Mount | null>(null);
   mountRef.current = mount;
+  const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
   const [failure, setFailure] = useState<MountFailure | null>(null);
   const [height, setHeight] = useState(minAutoHeight);
   const [drawnDocument, setDrawnDocument] = useState<string | null>(null);
@@ -435,7 +438,7 @@ export function FrameMount({
   // The fonts are in the document's stylesheet, so a new font mounts it anew
   // (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: theme is pushed, not re-mounted; attempt is the retry
+  // biome-ignore lint/correctness/useExhaustiveDependencies: theme and wall are pushed, not re-mounted; attempt is the retry
   useEffect(() => {
     let active = true;
     let mounted: Mount | null = null;
@@ -447,14 +450,14 @@ export function FrameMount({
           kind: "panel" as const,
           title,
           theme,
-          style: `${panelStylesheet(layout === "auto")}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+          style: `${panelStylesheet(layout === "auto")}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}${wall ? WALL_FRAME_RULE : ""}`,
           panel: panelSource.module,
           config: panelSource.config,
         }
       : {
           title,
           theme,
-          style: `${frameStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+          style: `${frameStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}${wall ? WALL_FRAME_RULE : ""}`,
           template: template as FrameTemplate,
         };
     void window.infinitary.plugins

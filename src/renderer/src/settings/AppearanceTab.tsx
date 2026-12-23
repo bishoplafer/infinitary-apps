@@ -166,6 +166,8 @@ export function AppearanceTab() {
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const crewLabels = useShellStore((s) => s.crewLabels);
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
+  const wallView = useShellStore((s) => s.wallView);
+  const setWallView = useShellStore((s) => s.setWallView);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -255,6 +257,21 @@ export function AppearanceTab() {
             />
           }
         />
+        {isView(thisMac) && (
+          <SettingRow
+            id="wall-view"
+            error={errorFor("wallView")}
+            title={m.settingsAppearanceWallView()}
+            description={m.settingsAppearanceWallViewDescription()}
+            control={
+              <Switch
+                checked={wallView}
+                aria-label={m.settingsAppearanceWallView()}
+                onChange={setWallView}
+              />
+            }
+          />
+        )}
         <SettingRow
           id="crew-labels"
           error={errorFor("crewLabels")}

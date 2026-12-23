@@ -5637,6 +5637,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Remove %1$s</string>
     <string name="settingsAppearanceThemeYours">Yours</string>
     <string name="settingsAppearanceThemeYoursNote">Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.</string>
+    <string name="settingsAppearanceWallView">Wall view</string>
+    <string name="settingsAppearanceWallViewDescription">Fill the screen with the Tasks panel beside the cards, with larger controls, and keep the display awake. Switch it off here to leave.</string>
     <string name="settingsAppearanceWash">Window wash</string>
     <string name="settingsAppearanceWashDescription">How much of the theme color covers the blurred background. 40%% is the default.</string>
     <string name="settingsAppearanceWashValue">%1$s%% opacity</string>

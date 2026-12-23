@@ -139313,6 +139313,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.`;
   }
+  function settingsAppearanceWallView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الجدار`;
+      case "de":
+        return `Wandansicht`;
+      case "es":
+        return `Vista de pared`;
+      case "fr":
+        return `Vue murale`;
+      case "ja":
+        return `ウォールビュー`;
+      case "ko":
+        return `벽 화면`;
+      case "pl":
+        return `Widok ścienny`;
+      case "pt-BR":
+        return `Visão de parede`;
+      case "ru":
+        return `Настенный вид`;
+      case "vi":
+        return `Chế độ treo tường`;
+      case "zh-Hans":
+        return `墙面视图`;
+      case "zh-Hant":
+        return `牆面檢視`;
+      case "en-XA":
+        return `[Ŵáļļ ṽîéŵ ~~~]`;
+      case "ar-XB":
+        return `‮Wall view‬`;
+    }
+    return `Wall view`;
+  }
+  function settingsAppearanceWallViewDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يملأ الشاشة بلوحة المهام بجانب البطاقات، مع عناصر تحكم أكبر، ويُبقي الشاشة مضاءة. أوقفه من هنا للخروج.`;
+      case "de":
+        return `Füllt den Bildschirm mit dem Aufgabenbereich neben den Karten, mit größeren Bedienelementen, und hält die Anzeige wach. Hier ausschalten, um sie zu verlassen.`;
+      case "es":
+        return `Ocupa la pantalla con el panel de tareas junto a las tarjetas, con controles más grandes, y mantiene la pantalla encendida. Desactívala aquí para salir.`;
+      case "fr":
+        return `Remplit l'écran avec le panneau des tâches à côté des cartes, avec des commandes plus grandes, et garde l'écran allumé. Désactivez-la ici pour la quitter.`;
+      case "ja":
+        return `画面いっぱいにタスクパネルとカードを並べ、操作部を大きくして、ディスプレイを点けたままにします。終了するにはここでオフにします。`;
+      case "ko":
+        return `화면을 가득 채워 작업 패널을 카드 옆에 두고, 컨트롤을 크게 하며, 디스플레이를 켜 둡니다. 나가려면 여기서 끄세요.`;
+      case "pl":
+        return `Wypełnia ekran panelem Zadań obok kart, z większymi elementami sterowania, i nie pozwala wyświetlaczowi zgasnąć. Wyłącz tutaj, aby wyjść.`;
+      case "pt-BR":
+        return `Preenche a tela com o painel de tarefas ao lado dos cartões, com controles maiores, e mantém a tela acesa. Desative aqui para sair.`;
+      case "ru":
+        return `Заполняет экран панелью задач рядом с карточками, с более крупными элементами управления, и не даёт дисплею погаснуть. Выключите здесь, чтобы выйти.`;
+      case "vi":
+        return `Lấp đầy màn hình với bảng tác vụ cạnh các thẻ, các nút điều khiển lớn hơn, và giữ màn hình luôn sáng. Tắt tại đây để thoát.`;
+      case "zh-Hans":
+        return `让屏幕显示任务面板和并排的卡片，控件更大，并保持屏幕常亮。在此关闭即可退出。`;
+      case "zh-Hant":
+        return `讓螢幕顯示任務面板與並排的卡片，控制項更大，並保持螢幕常亮。在此關閉即可離開。`;
+      case "en-XA":
+        return `[Ƒîļļ ţĥé šçŕééñ ŵîţĥ ţĥé Ţášķš þáñéļ ƀéšîðé ţĥé çáŕðš, ŵîţĥ ļáŕĝéŕ çöñţŕöļš, áñð ķééþ ţĥé ðîšþļáý áŵáķé. Šŵîţçĥ îţ öƒƒ ĥéŕé ţö ļéáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill the screen with the Tasks panel beside the cards, with larger controls, and keep the display awake. Switch it off here to leave.‬`;
+    }
+    return `Fill the screen with the Tasks panel beside the cards, with larger controls, and keep the display awake. Switch it off here to leave.`;
+  }
   function settingsAppearanceWash() {
     switch (currentLanguage()) {
       case "ar":
@@ -266800,6 +266866,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceThemeOwnRemoveNamed,
     settingsAppearanceThemeYours,
     settingsAppearanceThemeYoursNote,
+    settingsAppearanceWallView,
+    settingsAppearanceWallViewDescription,
     settingsAppearanceWash,
     settingsAppearanceWashDescription,
     settingsAppearanceWashValue,
@@ -273916,6 +273984,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceThemeOwnRemoveNamed": ["name"],
     "settingsAppearanceThemeYours": [],
     "settingsAppearanceThemeYoursNote": [],
+    "settingsAppearanceWallView": [],
+    "settingsAppearanceWallViewDescription": [],
     "settingsAppearanceWash": [],
     "settingsAppearanceWashDescription": [],
     "settingsAppearanceWashValue": ["percent"],

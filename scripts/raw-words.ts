@@ -993,6 +993,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/main/host/setAsideProcess.ts": 1,
   "src/main/host/sqlProcess.ts": 1,
   "src/main/host/windowsFreshAuthentication.ts": 8,
+  "src/main/joinCommand.ts": 14,
   "src/main/keyboard.ts": 5,
   "src/main/lifecycle.ts": 1,
   "src/main/linkCommand.ts": 9,

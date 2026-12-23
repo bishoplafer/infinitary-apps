@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
-import { SMALLEST_WINDOW } from "@shared/smallestWindow";
+import { smallestWindowAt } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
 import { app, BrowserWindow } from "electron";
 import { hostDesktop, hostPlatform } from "../core/platform";
@@ -20,6 +20,7 @@ import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
 import { showWhenReady } from "./showWhenReady";
+import { followWallView } from "./wallView";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
@@ -51,7 +52,13 @@ export type MainWindowStart = {
   frameMounts: FrameMountRegistry;
   shell: Pick<
     Shell,
-    "preferences" | "keymap" | "size" | "dispatch" | "windowFocused" | "windowFront"
+    | "preferences"
+    | "keymap"
+    | "size"
+    | "dispatch"
+    | "windowFocused"
+    | "windowFront"
+    | "controlsAnother"
   >;
   hideWindow: boolean;
   isDev: boolean;
@@ -78,11 +85,12 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     hidden: hideWindow,
   });
   const { additionalArguments, ...material } = windowMaterialOptions(windowMaterial);
+  const smallest = smallestWindowAt(shell.preferences.get().appearance.size ?? 100);
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
-    minWidth: SMALLEST_WINDOW.width,
-    minHeight: SMALLEST_WINDOW.height,
+    minWidth: smallest.width,
+    minHeight: smallest.height,
     // A shown macOS window is the system material under the renderer's tint
     // (docs/translucent-window.md); every other window is the opaque void.
     ...material,
@@ -109,7 +117,8 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
 
   launchMarks.mark("windowCreated");
   followRendererRecovery(win.webContents);
-  followWindowSize(win, shell.preferences);
+  followWindowSize(win, shell.preferences, true);
+  followWallView(win, shell.preferences, () => shell.controlsAnother());
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
   followWindowMenu(win);

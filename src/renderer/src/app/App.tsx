@@ -52,6 +52,7 @@ import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
+import { wallRails } from "./wallLayout";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
@@ -78,7 +79,16 @@ export function App() {
   // The captain's layout (hidden panels, moved panels) is applied here,
   // over every registered panel, so a change the Firstmate writes lands on
   // the rails the moment the core pushes it (talk-to-personalize Step 1).
-  const rails = placeSidePanels(useContributions(pluginHost.sidePanels), useRailLayout());
+  const placed = placeSidePanels(useContributions(pluginHost.sidePanels), useRailLayout());
+  // The wall view (docs/view.md): only a window that controls another's first
+  // mate draws it, whatever a look says.
+  const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
+  const rails = wall ? wallRails(placed) : placed;
+  useEffect(() => {
+    if (wall) document.documentElement.setAttribute("data-wall", "");
+    else document.documentElement.removeAttribute("data-wall");
+    return () => document.documentElement.removeAttribute("data-wall");
+  }, [wall]);
 
   useEffect(() => {
     markShellPainted();

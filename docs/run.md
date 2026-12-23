@@ -206,6 +206,15 @@ An app holds the folder when Chromium's lock there is held: on a Mac or Linux th
 The link reaches this command's output alone: the door writes it to no log, and the command is this account's, as the door's key is.
 `src/main/linkCommand.ts` owns the command and its words.
 
+## A view by command
+
+`<app> join [--wall]` reads one link from standard input and joins this computer to another computer's first mate as a view that only controls, with the pair request's `controls` field set so the link from that computer's `link` command adds it with Can take work off (`docs/devices.md`, "A computer that only controls"); the link is never in a command line, a file or the output.
+`--wall` also turns the wall view on in this computer's own look (`docs/view.md`, "The wall view").
+It starts nothing, opens no window and works with no display, as `link` does; the app opened afterwards shows that first mate.
+It refuses, without spending the link, when an app holds the data folder, since a running app reads its first mates at its start, and when this computer already controls a first mate or keeps its own list.
+Any other word exits 2 with the usage; a refused or unreachable link exits 1 and says why on the error output.
+`src/main/joinCommand.ts` owns the command and its words.
+
 ## Control from another computer
 
 Another computer's Infinitary that joins a first mate a command started controls it as it controls any first mate (`docs/view.md`, "What the window asks"), and the same rule answers a view of a first mate with its window.

@@ -4798,6 +4798,8 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "移除 %1$@";
 "settingsAppearanceThemeYours" = "你的";
 "settingsAppearanceThemeYoursNote" = "你自己的主题在每台电脑上都有。移除一个会从所有电脑上移除它，正在使用它的电脑会回到深色或浅色。";
+"settingsAppearanceWallView" = "墙面视图";
+"settingsAppearanceWallViewDescription" = "让屏幕显示任务面板和并排的卡片，控件更大，并保持屏幕常亮。在此关闭即可退出。";
 "settingsAppearanceWash" = "窗口底色";
 "settingsAppearanceWashDescription" = "主题颜色覆盖模糊背景的程度。默认为 40%%。";
 "settingsAppearanceWashValue" = "%1$@%% 不透明度";

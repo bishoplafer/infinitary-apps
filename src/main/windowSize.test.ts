@@ -5,7 +5,7 @@ import {
   type UiSize,
 } from "@shared/preferences";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { type SizeDoor, sizeCommands } from "./windowSize";
+import { followWindowSize, type SizeDoor, sizeCommands } from "./windowSize";
 
 /** A door that saves each write a moment later, as the core does once its queue reaches it. */
 function door(size?: ShellPreferences["appearance"]["size"]) {
@@ -17,11 +17,17 @@ function door(size?: ShellPreferences["appearance"]["size"]) {
   const dispatch = vi.fn<SizeDoor["dispatch"]>(async (channel, args) => {
     writes.push([channel, ...args]);
     await new Promise((resolve) => setTimeout(resolve, 1));
-    preferences = { ...preferences, appearance: args[0] as ShellPreferences["appearance"] };
+    preferences = {
+      ...preferences,
+      appearance: args[0] as ShellPreferences["appearance"],
+    };
     return args[0];
   });
   return {
-    door: { preferences: { get: () => preferences }, dispatch } satisfies SizeDoor,
+    door: {
+      preferences: { get: () => preferences },
+      dispatch,
+    } satisfies SizeDoor,
     writes,
     dispatch,
     size: () => preferences.appearance.size,
@@ -115,5 +121,51 @@ describe("the size keys, View menu and command search", () => {
         expect(at.dispatch, `${command} from ${from}`).toHaveBeenCalledTimes(to === from ? 0 : 1);
       }
     }
+  });
+});
+
+describe("the window's floor", () => {
+  // Intent: the smallest window scales with the Size zoom (90% gives 864 x 576).
+  const window = (size: number) => {
+    const win = {
+      webContents: {
+        getZoomFactor: () => 1,
+        setZoomFactor: vi.fn(),
+        on: vi.fn(),
+      },
+      setMinimumSize: vi.fn(),
+      once: vi.fn(),
+    };
+    followWindowSize(
+      win as never,
+      {
+        get: () => ({ appearance: { size } }),
+        subscribe: () => () => {},
+      } as never,
+      true,
+    );
+    return win;
+  };
+
+  it("follows the Size at the start, and the overlay keeps none", () => {
+    expect(window(90).setMinimumSize).toHaveBeenCalledWith(864, 576);
+    expect(window(150).setMinimumSize).toHaveBeenCalledWith(1440, 960);
+    const overlay = {
+      webContents: {
+        getZoomFactor: () => 1,
+        setZoomFactor: vi.fn(),
+        on: vi.fn(),
+      },
+      setMinimumSize: vi.fn(),
+      once: vi.fn(),
+    };
+    followWindowSize(
+      overlay as never,
+      {
+        get: () => ({ appearance: { size: 90 } }),
+        subscribe: () => () => {},
+      } as never,
+    );
+    expect(overlay.setMinimumSize).not.toHaveBeenCalled();
   });
 });

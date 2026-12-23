@@ -2,6 +2,7 @@ import type { ShellPreferencesService } from "@core/preferences/shellPreferences
 import { ACTIONS } from "@shared/actions";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { UI_SIZES, type UiSize } from "@shared/preferences";
+import { smallestWindowAt } from "@shared/smallestWindow";
 import type { BrowserWindow } from "electron";
 import type { SizeCommandHandlers } from "./keyboard";
 
@@ -69,10 +70,19 @@ export function sizeCommands(door: SizeDoor): SizeCommandHandlers {
 }
 
 /** Apply before first paint and after navigation; all windows follow core writes. */
-export function followWindowSize(win: BrowserWindow, preferences: PreferenceSource): void {
+export function followWindowSize(
+  win: BrowserWindow,
+  preferences: PreferenceSource,
+  scalesMinimum = false,
+): void {
   const apply = () => {
-    const factor = (preferences.get().appearance.size ?? 100) / 100;
+    const size = preferences.get().appearance.size ?? 100;
+    const factor = size / 100;
     if (win.webContents.getZoomFactor() !== factor) win.webContents.setZoomFactor(factor);
+    // Only the main window has a floor: the card overlay is small by design.
+    if (!scalesMinimum) return;
+    const smallest = smallestWindowAt(size);
+    win.setMinimumSize(smallest.width, smallest.height);
   };
   apply();
   win.webContents.on("did-finish-load", apply);

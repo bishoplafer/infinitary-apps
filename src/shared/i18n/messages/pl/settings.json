@@ -94,6 +94,8 @@
   "settingsAppearanceThemeOwnRemoveNamed": "Usuń motyw {name}",
   "settingsAppearanceThemeYours": "Twoje",
   "settingsAppearanceThemeYoursNote": "Twoje własne motywy są dostępne na każdym komputerze. Usunięcie motywu zdejmuje go ze wszystkich komputerów, a komputer, który go używał, wraca do motywu Ciemny lub Jasny.",
+  "settingsAppearanceWallView": "Widok ścienny",
+  "settingsAppearanceWallViewDescription": "Wypełnia ekran panelem Zadań obok kart, z większymi elementami sterowania, i nie pozwala wyświetlaczowi zgasnąć. Wyłącz tutaj, aby wyjść.",
   "settingsAppearanceWash": "Zabarwienie okna",
   "settingsAppearanceWashDescription": "Jak mocno kolor motywu pokrywa rozmyte tło. Domyślnie 40%.",
   "settingsAppearanceWashValue": "Krycie {percent}%",

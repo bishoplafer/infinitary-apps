@@ -18,6 +18,13 @@ import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
 import type { MacUpdateDriver } from "./macUpdates";
 import { BUILDS_URL } from "./releaseBuilds";
 import { publicBuildsUrl } from "./releaseSource";
+
+// These tests describe a build that offers updates; the fork's own packaging/release-source.json turns that off, and its own test below passes the option.
+vi.mock("./releaseSource", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./releaseSource")>()),
+  OFFERS_UPDATES: true,
+}));
+
 import type { RootUpdater } from "./rootUpdater";
 import {
   buildDownloadUrl,
@@ -1592,5 +1599,29 @@ describe("a copy whose organization locks the update channel", () => {
       channelLock: FROM_POLICY_FILE,
       problem: UPDATE_PROBLEMS.unknownInstallation,
     });
+  });
+});
+
+describe("a build made from a copy that publishes elsewhere", () => {
+  it("reads no builds and offers no update of the maker's", async () => {
+    const fetched: string[] = [];
+    const updates = createUpdateChecker({
+      currentVersion: "0.6.2",
+      channel: () => "stable",
+      offersUpdates: false,
+      linux: { chip: "x64", package: "deb" },
+      buildsUrl: "https://builds.example.invalid/infinitary-builds.json",
+      fetchImpl: (async (url: string) => {
+        fetched.push(url);
+        return Response.json({});
+      }) as unknown as typeof fetch,
+      openExternal: () => {},
+    });
+
+    const status = await updates.getStatus();
+
+    expect(fetched).toEqual([]);
+    expect(status).toMatchObject({ updateAvailable: false, latestVersion: null });
+    expect(status.install).toBeUndefined();
   });
 });

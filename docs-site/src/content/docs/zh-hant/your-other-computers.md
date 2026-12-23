@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ Infinitary 會問一次是否要從那裡控制大副；按 **從這裡控制它
 想停止，就在那台電腦上打開設定 → **裝置**，按 **退出**。
 想讓一台電腦和大副所在的電腦切斷連結，打開它的選單（在它那一列的三個點裡），選擇 **移除**。
 只用來控制大副的電腦，需要新的連結才能回來。
+
+## 把小型觸控螢幕用作壁掛顯示器 {#use-a-small-touch-screen-as-a-wall-display}
+
+只控制你的大副的電腦可以顯示壁掛檢視：全螢幕、卡片旁邊的等待中與進行中的任務、更大的按鈕，以及保持常亮的顯示器。
+在 設定 → 外觀 → 壁掛檢視 中開啟，或用 `infinitary join --wall` 加入，它會從標準輸入讀取連結。
+在同一處關閉即可恢復一般視窗。
 
 ## 保留多位大副 {#keep-several-first-mates}
 

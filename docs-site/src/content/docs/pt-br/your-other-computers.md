@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ Em Ajustes → **Geral**, você pode mudar **Abrir ao fazer login** ou reativar 
 Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sair**.
 Para desligar um computador do computador onde seu imediato mora, abra o menu dele, os três pontos na linha dele, e escolha **Remover**.
 Um computador que só controla seu imediato precisa de um novo link para voltar.
+
+## Usar uma tela de toque pequena como painel de parede {#use-a-small-touch-screen-as-a-wall-display}
+
+Um computador que apenas controla seu primeiro oficial pode mostrar uma visão de parede: a tela inteira, suas tarefas em espera e em andamento ao lado dos cartões, botões maiores e uma tela que fica acesa.
+Ative em Ajustes → Aparência → Visão de parede, ou entre com `infinitary join --wall`, que lê um link da entrada padrão.
+Desative no mesmo lugar para voltar à janela comum.
 
 ## Manter vários imediatos {#keep-several-first-mates}
 

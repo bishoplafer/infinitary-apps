@@ -4007,6 +4007,8 @@
   {"said":{"m":"settingsAppearanceThemeOwnRemoveNamed","a":{"name":"‹name›"}},"words":"Remove ‹name›"},
   {"said":{"m":"settingsAppearanceThemeYours"},"words":"Yours"},
   {"said":{"m":"settingsAppearanceThemeYoursNote"},"words":"Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light."},
+  {"said":{"m":"settingsAppearanceWallView"},"words":"Wall view"},
+  {"said":{"m":"settingsAppearanceWallViewDescription"},"words":"Fill the screen with the Tasks panel beside the cards, with larger controls, and keep the display awake. Switch it off here to leave."},
   {"said":{"m":"settingsAppearanceWash"},"words":"Window wash"},
   {"said":{"m":"settingsAppearanceWashDescription"},"words":"How much of the theme color covers the blurred background. 40% is the default."},
   {"said":{"m":"settingsAppearanceWashValue","a":{"percent":"‹percent›"}},"words":"‹percent›% opacity"},

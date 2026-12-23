@@ -109025,6 +109025,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "wallView": {
+            "type": "boolean"
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -121885,6 +121888,9 @@
               "sideBySideViews": {
                 "type": "boolean"
               },
+              "wallView": {
+                "type": "boolean"
+              },
               "ambientMusic": {
                 "type": "boolean"
               },
@@ -123881,6 +123887,9 @@
             ]
           },
           "sideBySideViews": {
+            "type": "boolean"
+          },
+          "wallView": {
             "type": "boolean"
           },
           "ambientMusic": {
@@ -126534,6 +126543,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "wallView": {
                 "type": "boolean"
               },
               "ambientMusic": {
@@ -185873,6 +185885,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "wallView": {
                 "type": "boolean"
               },
               "ambientMusic": {

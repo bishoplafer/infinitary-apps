@@ -411,6 +411,26 @@ A first mate too old to mark its lines (the `feed-said-here` and `activity-said-
 A here outside a saved place (in a refusal, a card or a line saved as English alone) stays as written, and so does the brief.
 The host's own words avoid here where they reach other screens, saying this computer instead (`HOME_MOVE_WORDS`, `signInAgainCard`), and a card the first mate writes speaks of its own computer instead (`requiredActionCard`).
 
+## The wall view
+
+A view's own look can switch on a wall view for a small touch screen that stays on (`wallView` in `appearanceSchema`, `src/shared/preferences.ts`; kept in the view's own `appearance.json` through `ViewLook`, so the first mate never hears of it).
+The switch is Settings -> Appearance -> Wall view, drawn only on a view, and `infinitary join --wall` sets it as it joins ("A view by command" in `docs/run.md`).
+A computer that hosts its own first mate has no such look and no switch, so the wall view is a view's alone.
+
+- **What it draws.**
+  The window goes full screen and the side rails hold one panel: the Tasks panel (`now`), whose Waiting and Working rows stand on the left beside the card stack, whatever other placements the look keeps (`wallRails`, `src/renderer/src/app/wallLayout.ts`).
+  It is the same App, the same card stack and the same Tasks panel as any window, reached through the same `ViewBackend`; only the arrangement changes, as Android's `PhoneLayout.wide` arranges the same parts beside each other on a wide screen.
+- **Large controls.**
+  Every button, switch, tab, link, field and summary is at least 48 px tall, and a button at least 48 px wide, in the window (`html[data-wall]`, `src/renderer/src/design/styles.css`) and in each frame, which gets the same rule with its theme sheet (`WALL_FRAME_RULE`, `FrameMount`).
+- **Awake.**
+  While it is on, the display is kept awake and full screen is held (`followWallView`, `src/main/wallView.ts`); switching it off releases both.
+- **Keyboard.**
+  Nothing is added that a key cannot reach: the Tasks panel and the card stack are the window's own, in its Tab order and arrows (`docs/keyboard.md`).
+- **Smallest window.**
+  The smallest window scales with the Size (`smallestWindowAt`, `src/shared/smallestWindow.ts`), so a 90% Size on a 1024 x 600 screen is no larger than 864 x 576.
+- **Leaving.**
+  Wall view off in Settings -> Appearance, or leaving the first mate, returns the ordinary window.
+
 ## Panels in every window
 
 A panel the captain made or added shows the same in every window that shows his first mate: the window on the first mate's own computer, the window opened beside a command (`docs/run.md`), and a window on another computer.

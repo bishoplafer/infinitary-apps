@@ -77,6 +77,12 @@ To stop, open Settings → **Devices** on that computer and press **Leave**.
 To cut a computer off from the computer where your first mate lives, open its menu, the three dots on its row, and choose **Remove**.
 A computer that only controls your first mate needs a new link to come back.
 
+## Use a small touch screen as a wall display
+
+A computer that only controls your first mate can show a wall view: the whole screen, your Waiting and Working tasks beside the cards, larger buttons, and a display that stays awake.
+Turn it on in Settings → Appearance → Wall view, or join with `infinitary join --wall`, which reads a link from standard input.
+Turn it off in the same place to get the ordinary window back.
+
 ## Keep several first mates
 
 A computer can keep several first mates, such as its own and one on another computer, and its window shows one at a time.

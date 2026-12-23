@@ -5,6 +5,7 @@ import { computerTrustSettled, trustComputerRootsInBackground } from "../core/tr
 import { appExecutable } from "./appExecutable";
 import { keepFaultSignalsFatal } from "./faultSignals";
 import { preferHybridKeyExchange } from "./hybridKeyExchange";
+import { joinCommand } from "./joinCommand";
 import { linkCommand, runLinkCommand } from "./linkCommand";
 import { hasNoScreen, NO_SCREEN_WORDS } from "./noScreen";
 import { personWordArg } from "./personWordArg";
@@ -62,16 +63,18 @@ const work = word ? null : workCommand(process.argv, Boolean(process.defaultApp)
 const run = word || work ? null : runCommand(process.argv, Boolean(process.defaultApp));
 const status = work || run ? null : statusCommand(process.argv, Boolean(process.defaultApp));
 const link = work || run || status ? null : linkCommand(process.argv, Boolean(process.defaultApp));
+const joinView =
+  work || run || status || link ? null : joinCommand(process.argv, Boolean(process.defaultApp));
 const boot =
-  work || run || status || link
+  work || run || status || link || joinView
     ? null
     : startAtBootCommand(process.argv, Boolean(process.defaultApp));
 const help =
-  work || run || status || link || boot
+  work || run || status || link || joinView || boot
     ? null
     : helpCommand(process.argv, Boolean(process.defaultApp));
 const reset =
-  work || run || status || link || boot || help
+  work || run || status || link || joinView || boot || help
     ? null
     : resetCommand(process.argv, Boolean(process.defaultApp));
 
@@ -176,6 +179,26 @@ if (word) {
       },
     });
     return policy.effective;
+  });
+  if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
+  if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
+  process.exit(result.code);
+} else if (joinView) {
+  // Joined before readiness, as link is: no screen, lock or core. The link
+  // comes on standard input, never in the command line.
+  const { app } = await import("electron");
+  if (hostPlatform() === "darwin") app.setActivationPolicy("prohibited");
+  const { runJoinCommand } = await import("./joinCommand");
+  const { ownComputerName } = await import("../core/devices/computerName");
+  const result = await runJoinCommand(joinView, {
+    dataDir: await commandDataDir(),
+    link: async () => {
+      let text = "";
+      process.stdin.setEncoding("utf8");
+      for await (const chunk of process.stdin) text += chunk;
+      return text;
+    },
+    name: () => ownComputerName({ packaged: app.isPackaged, env: process.env }),
   });
   if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
   if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
