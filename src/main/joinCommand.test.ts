@@ -10,7 +10,9 @@ import { JOIN_WORDS, joinAsked, joinCommand, runJoinCommand } from "./joinComman
 /**
  * The wall view's join command: a link read from standard input joins a
  * view that can take work off, and `--wall` turns the wall view on. The real
- * pairing behind it is tests/helpers/connectionHome.ts.
+ * pairing behind it is tests/helpers/connectionHome.ts. `--size` is how a
+ * small wall screen is set to Size 90 as it joins, with no file written by
+ * hand.
  */
 
 describe("the words join takes", () => {
@@ -19,7 +21,11 @@ describe("the words join takes", () => {
     expect(joinCommand(["app", "link"], false)).toBeNull();
     expect(joinAsked([])).toEqual({ wall: false });
     expect(joinAsked(["--wall"])).toEqual({ wall: true });
+    expect(joinAsked(["--wall", "--size=90"])).toEqual({ wall: true, size: 90 });
     expect(joinAsked(["--wall", "--wall"])).toBeNull();
+    expect(joinAsked(["--wall", "--size=95"])).toBeNull();
+    expect(joinAsked(["--wall", "--size=90", "--size=80"])).toBeNull();
+    expect(joinAsked(["--size=90"])).toBeNull();
     expect(joinAsked(["--phone"])).toBeNull();
   });
 });
@@ -47,6 +53,19 @@ describe("joining from a link on standard input", () => {
     expect(new FirstMates(joinedDir).read()).toMatchObject({ own: false, shown: "home" });
     expect(new JoinedHome(joinedDir).look()?.appearance.wallView).toBe(true);
     expect(at.pairing.list().map((device) => device.name)).toContain("Kitchen wall");
+  });
+
+  it("sets the wall view's Size where the view reads it", async () => {
+    const at = await home({ pairing: { joinsFromAnotherMac: true } });
+    const { link } = at.pairing.invite({ kind: "mac", at: at.at });
+    await at.connection.settled();
+    const data = scratchDir("infinitary-join-command-");
+
+    expect((await runJoinCommand(["--wall", "--size=90"], deps(data, link))).code).toBe(0);
+    expect(new JoinedHome(join(data, "joined")).look()?.appearance).toMatchObject({
+      wallView: true,
+      size: 90,
+    });
   });
 
   it("leaves the wall view off without --wall", async () => {

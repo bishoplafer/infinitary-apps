@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-tasks-and-fit",
+      "kind": "fix",
+      "title": "The wall view shows your tasks beside the cards on a small screen",
+      "body": "In the wall view, Tasks now opens on its own and stays beside the cards, even on a 1024 by 600 screen, unless you fold it. The window's buttons stay on the screen. To start a small screen at a smaller Size, join with infinitary join --wall --size=90.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

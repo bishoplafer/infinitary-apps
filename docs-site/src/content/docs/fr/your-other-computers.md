@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "4563021c8203207e"
+    "60793b3e89e804cf"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,7 +123,7 @@ Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien 
 ## Utiliser un petit écran tactile comme affichage mural {#use-a-small-touch-screen-as-a-wall-display}
 
 Un ordinateur qui ne fait que piloter ton premier officier peut afficher une vue murale : tout l'écran, tes tâches en attente et en cours à côté des cartes, de plus grands boutons et un écran qui reste allumé.
-Active-la dans Réglages → Apparence → Vue murale, ou rejoins avec `infinitary join --wall`, qui lit un lien depuis l'entrée standard.
+Active-la dans Réglages → Apparence → Vue murale, ou rejoins avec `infinitary join --wall`, qui lit un lien depuis l'entrée standard. Ajoute `--size=90` pour qu'un petit écran démarre avec une taille réduite.
 Désactive-la au même endroit pour retrouver la fenêtre ordinaire.
 
 ## Garder plusieurs seconds {#keep-several-first-mates}

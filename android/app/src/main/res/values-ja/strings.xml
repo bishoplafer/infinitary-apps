@@ -2033,6 +2033,7 @@
     <string name="devicesJoinSetUpUnread">このコンピューターのアドレスがまだ見つかりません。ネットワークにつながっているか確認してください。Infinitary はすぐにもう一度探します。</string>
     <string name="devicesJoinSetUpWaiting">一等航海士のコンピューターがこのコンピューターを追加するのを待っています。その後、このウインドウが自動で一等航海士を開きます。</string>
     <string name="devicesJoinShows">%2$s に一等航海士が表示されます。カード、タスク、会話はその %1$s に残ります。</string>
+    <string name="devicesJoinSizeUsage">--wall と併せて --size を指定すると、ウォールビューのサイズを設定できます: %1$s。小さい画面は 90 が読みやすいです。</string>
     <string name="devicesJoinStaysBeside">このウインドウの外で起動した一等航海士がここで動いています。このウインドウから別のコンピューターに参加するには、先にそれを停止してください。</string>
     <string name="devicesJoinTakeWork">作業を引き受ける</string>
     <string name="devicesJoinTryAgain">もう一度試す</string>

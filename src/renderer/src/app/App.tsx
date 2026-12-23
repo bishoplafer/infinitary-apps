@@ -14,7 +14,7 @@ import { placeSidePanels, pluginHost, useContributions } from "../plugins/host";
 import { PanelRemoveBar } from "../plugins/PanelRemoveBar";
 import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
-import { useRailLayout } from "../plugins/railStore";
+import { railStore, useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
@@ -52,7 +52,7 @@ import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
-import { wallRails } from "./wallLayout";
+import { WALL_PANEL, wallRails } from "./wallLayout";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
@@ -84,9 +84,11 @@ export function App() {
   // mate draws it, whatever a look says.
   const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
   const rails = wall ? wallRails(placed) : placed;
-  useEffect(() => {
+  // Before paint, so the wall view is never drawn with Tasks still folded.
+  useLayoutEffect(() => {
     if (wall) document.documentElement.setAttribute("data-wall", "");
     else document.documentElement.removeAttribute("data-wall");
+    railStore.openByDefault(wall ? WALL_PANEL : null);
     return () => document.documentElement.removeAttribute("data-wall");
   }, [wall]);
 

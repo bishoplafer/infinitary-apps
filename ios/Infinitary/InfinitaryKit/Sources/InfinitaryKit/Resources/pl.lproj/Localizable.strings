@@ -1781,6 +1781,7 @@
 "devicesJoinSetUpUnread" = "Nie udało się jeszcze ustalić adresu tego komputera. Sprawdź, czy jest podłączony do sieci – Infinitary za chwilę sprawdzi ponownie.";
 "devicesJoinSetUpWaiting" = "Oczekiwanie, aż komputer twojego pierwszego oficera doda ten komputer. Wtedy to okno samo otworzy twojego pierwszego oficera.";
 "devicesJoinShows" = "%2$@ pokazuje twojego pierwszego oficera. Jego karty, zadania i rozmowę przechowuje tamten %1$@.";
+"devicesJoinSizeUsage" = "Z --wall opcja --size ustawia Rozmiar widoku ściennego: %1$@. Na małym ekranie dobrze czyta się 90.";
 "devicesJoinStaysBeside" = "Działa tu pierwszy oficer uruchomiony poza tym oknem. Najpierw go zatrzymaj, aby połączyć się z innym komputerem z tego okna.";
 "devicesJoinTakeWork" = "Przyjmuj dla niego pracę";
 "devicesJoinTryAgain" = "Spróbuj ponownie";

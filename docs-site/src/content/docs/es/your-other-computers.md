@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "4563021c8203207e"
+    "60793b3e89e804cf"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,7 +123,7 @@ Una computadora que solo controla a tu primer oficial necesita un enlace nuevo p
 ## Usar una pantalla táctil pequeña como pantalla de pared {#use-a-small-touch-screen-as-a-wall-display}
 
 Un ordenador que solo controla a tu primer oficial puede mostrar una vista de pared: toda la pantalla, tus tareas en espera y en curso junto a las tarjetas, botones más grandes y una pantalla que sigue encendida.
-Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar.
+Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar. Añade `--size=90` para que una pantalla pequeña empiece con un tamaño menor.
 Desactívala en el mismo sitio para recuperar la ventana normal.
 
 ## Mantener varios primeros oficiales {#keep-several-first-mates}

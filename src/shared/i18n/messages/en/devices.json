@@ -165,6 +165,7 @@
   "devicesJoinSetUpUnread": "Could not find this computer’s address yet. Check that it is on a network; Infinitary looks again in a moment.",
   "devicesJoinSetUpWaiting": "Waiting for your first mate’s computer to add this one. This window then opens your first mate by itself.",
   "devicesJoinShows": "{here} shows your first mate. Its cards, tasks and conversation stay on that {computer}.",
+  "devicesJoinSizeUsage": "With --wall, --size sets the wall view's Size: {sizes}. A small screen reads well at 90.",
   "devicesJoinStaysBeside": "A first mate started outside this window runs here. Stop it first to join another computer from this window.",
   "devicesJoinTakeWork": "Take work for it",
   "devicesJoinTryAgain": "Try again",

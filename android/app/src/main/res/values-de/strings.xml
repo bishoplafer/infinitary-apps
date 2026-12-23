@@ -2116,6 +2116,7 @@
     <string name="devicesJoinSetUpUnread">Die Adresse dieses Computers wurde noch nicht gefunden. Prüfe, ob er mit einem Netzwerk verbunden ist; Infinitary sucht gleich erneut.</string>
     <string name="devicesJoinSetUpWaiting">Warte darauf, dass der Computer deines ersten Offiziers diesen hinzufügt. Dieses Fenster öffnet dann von selbst deinen ersten Offizier.</string>
     <string name="devicesJoinShows">%2$s zeigt deinen ersten Offizier. Seine Karten, Aufgaben und Unterhaltung bleiben auf diesem %1$s.</string>
+    <string name="devicesJoinSizeUsage">Mit --wall legt --size die Größe der Wandansicht fest: %1$s. Auf einem kleinen Bildschirm liest sich 90 gut.</string>
     <string name="devicesJoinStaysBeside">Hier läuft ein erster Offizier, der außerhalb dieses Fensters gestartet wurde. Beende ihn zuerst, um von diesem Fenster aus einem anderen Computer beizutreten.</string>
     <string name="devicesJoinTakeWork">Arbeit für ihn übernehmen</string>
     <string name="devicesJoinTryAgain">Erneut versuchen</string>

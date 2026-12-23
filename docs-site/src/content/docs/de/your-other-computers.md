@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "4563021c8203207e"
+    "60793b3e89e804cf"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,7 +123,7 @@ Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, 
 ## Einen kleinen Touchscreen als Wandanzeige nutzen {#use-a-small-touch-screen-as-a-wall-display}
 
 Ein Computer, der deinen ersten Offizier nur steuert, kann eine Wandansicht zeigen: den ganzen Bildschirm, deine wartenden und laufenden Aufgaben neben den Karten, größere Schaltflächen und ein Display, das wach bleibt.
-Schalte sie unter Einstellungen → Erscheinungsbild → Wandansicht ein oder tritt mit `infinitary join --wall` bei, das einen Link von der Standardeingabe liest.
+Schalte sie unter Einstellungen → Erscheinungsbild → Wandansicht ein oder tritt mit `infinitary join --wall` bei, das einen Link von der Standardeingabe liest. Mit `--size=90` startet ein kleiner Bildschirm in einer kleineren Größe.
 Schalte sie am selben Ort aus, um das gewöhnliche Fenster zurückzubekommen.
 
 ## Mehrere erste Offiziere behalten {#keep-several-first-mates}

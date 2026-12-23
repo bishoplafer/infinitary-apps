@@ -312,7 +312,7 @@ export const HomePrompt = memo(function HomePrompt() {
         style={{
           position: "absolute",
           // Under the card's column side by side (docs/renderer.md, "Side-by-side views").
-          left: `calc(50% + ${cardShift}px)`,
+          left: `calc(var(--stage-centre, 50%) + ${cardShift}px)`,
           // Pinned by its bottom: the input grows upward, and the notices
           // below hang in their own container, so neither moves its foot.
           // It is `--space-9` above the floor, less in a short window, and
@@ -382,7 +382,7 @@ export const HomePrompt = memo(function HomePrompt() {
         data-prompt-notices=""
         style={{
           position: "absolute",
-          left: `calc(50% + ${cardShift}px)`,
+          left: `calc(var(--stage-centre, 50%) + ${cardShift}px)`,
           top: "calc(100% - var(--prompt-floor))",
           paddingTop: 10,
           transform: "translateX(-50%)",

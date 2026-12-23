@@ -68952,6 +68952,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${here} shows your first mate. Its cards, tasks and conversation stay on that ${computer}.`;
   }
+  function devicesJoinSizeUsage(input2) {
+    const sizes = input2.sizes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مع --wall، يضبط --size الحجم في عرض الجدار: ${sizes}. تُقرأ الشاشة الصغيرة جيدًا عند 90.`;
+      case "de":
+        return `Mit --wall legt --size die Größe der Wandansicht fest: ${sizes}. Auf einem kleinen Bildschirm liest sich 90 gut.`;
+      case "es":
+        return `Con --wall, --size fija el Tamaño de la vista de pared: ${sizes}. Una pantalla pequeña se lee bien a 90.`;
+      case "fr":
+        return `Avec --wall, --size règle la Taille de la vue murale : ${sizes}. Un petit écran se lit bien à 90.`;
+      case "ja":
+        return `--wall と併せて --size を指定すると、ウォールビューのサイズを設定できます: ${sizes}。小さい画面は 90 が読みやすいです。`;
+      case "ko":
+        return `--wall과 함께 --size로 벽 화면의 크기를 정합니다: ${sizes}. 작은 화면은 90이 읽기 좋습니다.`;
+      case "pl":
+        return `Z --wall opcja --size ustawia Rozmiar widoku ściennego: ${sizes}. Na małym ekranie dobrze czyta się 90.`;
+      case "pt-BR":
+        return `Com --wall, --size define o Tamanho da visão de parede: ${sizes}. Uma tela pequena fica boa de ler em 90.`;
+      case "ru":
+        return `С --wall параметр --size задаёт Размер настенного вида: ${sizes}. На небольшом экране удобно читать при 90.`;
+      case "vi":
+        return `Với --wall, --size đặt Kích thước của chế độ treo tường: ${sizes}. Màn hình nhỏ dễ đọc ở mức 90.`;
+      case "zh-Hans":
+        return `与 --wall 一起使用时，--size 设置墙面视图的大小：${sizes}。小屏幕用 90 读起来舒适。`;
+      case "zh-Hant":
+        return `與 --wall 一起使用時，--size 設定牆面檢視的大小：${sizes}。小螢幕用 90 讀起來舒適。`;
+      case "en-XA":
+        return `[Ŵîţĥ --ŵáļļ, --šîžé šéţš ţĥé ŵáļļ ṽîéŵ'š Šîžé: ${sizes}. Å šɱáļļ šçŕééñ ŕéáðš ŵéļļ áţ 90. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮With --wall, --size sets the wall view's Size: ‬${sizes}‮. A small screen reads well at 90.‬`;
+    }
+    return `With --wall, --size sets the wall view's Size: ${sizes}. A small screen reads well at 90.`;
+  }
   function devicesJoinStaysBeside() {
     switch (currentLanguage()) {
       case "ar":
@@ -264951,6 +264985,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesJoinSetUpUnread,
     devicesJoinSetUpWaiting,
     devicesJoinShows,
+    devicesJoinSizeUsage,
     devicesJoinStaysBeside,
     devicesJoinTakeWork,
     devicesJoinTryAgain,
@@ -272069,6 +272104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesJoinSetUpUnread": [],
     "devicesJoinSetUpWaiting": [],
     "devicesJoinShows": ["computer", "here"],
+    "devicesJoinSizeUsage": ["sizes"],
     "devicesJoinStaysBeside": [],
     "devicesJoinTakeWork": [],
     "devicesJoinTryAgain": [],

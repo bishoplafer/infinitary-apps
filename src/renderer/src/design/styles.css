@@ -167,6 +167,20 @@ html {
   --occupied-rail-right: var(--rail-docked-right);
   --crew-stage-rail-left: var(--rail-docked-left);
   --crew-stage-rail-right: var(--rail-docked-right);
+  /* Where the card stack and the message box centre, and the width the
+     rails take from them: the window's centre, clear of a rail on both
+     sides whichever side holds one. */
+  --stage-centre: 50%;
+  --stage-rails: calc(2 * max(var(--occupied-rail-left), var(--occupied-rail-right)));
+}
+/* The wall view docks its one panel on the left, and a small screen has no
+   width to spare for an empty rail's mirror: the stage is what is left of
+   the window (app/shellLayout.ts reserves the same). */
+html[data-wall] {
+  --stage-centre: calc(50% + var(--occupied-rail-left) / 2);
+  --stage-rails: var(--occupied-rail-left);
+  /* Three 48 px buttons, 6 px apart (design/core/desktop.ts). */
+  --window-controls-width: 156px;
 }
 /* The text cursor holds steady 10 s after the last key, press or move of
    focus (app/caretBlink.ts); the property is inherited by every field. */

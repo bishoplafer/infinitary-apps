@@ -2282,6 +2282,7 @@
     <string name="devicesJoinSetUpUnread">Пока не удалось найти адрес этого компьютера. Убедитесь, что он подключён к сети; Infinitary скоро проверит снова.</string>
     <string name="devicesJoinSetUpWaiting">Ждём, когда компьютер старпома добавит этот. Затем это окно само откроет вашего старпома.</string>
     <string name="devicesJoinShows">%2$s показывает вашего старпома. Его карточки, задачи и разговор хранит тот %1$s.</string>
+    <string name="devicesJoinSizeUsage">С --wall параметр --size задаёт Размер настенного вида: %1$s. На небольшом экране удобно читать при 90.</string>
     <string name="devicesJoinStaysBeside">Здесь работает старпом, запущенный не из этого окна. Чтобы подключиться из этого окна к другому компьютеру, сначала остановите его.</string>
     <string name="devicesJoinTakeWork">Брать для него работу</string>
     <string name="devicesJoinTryAgain">Попробовать снова</string>

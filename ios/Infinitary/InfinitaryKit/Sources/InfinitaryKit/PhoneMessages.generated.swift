@@ -1869,6 +1869,7 @@ public enum PhoneMessages {
     public static func `devicesJoinSetUpUnread`() -> String { PhoneWords.format("devicesJoinSetUpUnread", []) }
     public static func `devicesJoinSetUpWaiting`() -> String { PhoneWords.format("devicesJoinSetUpWaiting", []) }
     public static func `devicesJoinShows`(`computer`: String, `here`: String) -> String { PhoneWords.format("devicesJoinShows", [`computer`, `here`]) }
+    public static func `devicesJoinSizeUsage`(`sizes`: String) -> String { PhoneWords.format("devicesJoinSizeUsage", [`sizes`]) }
     public static func `devicesJoinStaysBeside`() -> String { PhoneWords.format("devicesJoinStaysBeside", []) }
     public static func `devicesJoinTakeWork`() -> String { PhoneWords.format("devicesJoinTakeWork", []) }
     public static func `devicesJoinTryAgain`() -> String { PhoneWords.format("devicesJoinTryAgain", []) }
@@ -10386,6 +10387,7 @@ extension PhoneWords {
         "devicesJoinSetUpUnread": [],
         "devicesJoinSetUpWaiting": [],
         "devicesJoinShows": ["computer", "here"],
+        "devicesJoinSizeUsage": ["sizes"],
         "devicesJoinStaysBeside": [],
         "devicesJoinTakeWork": [],
         "devicesJoinTryAgain": [],

@@ -2116,6 +2116,7 @@
     <string name="devicesJoinSetUpUnread">Could not find this computer’s address yet. Check that it is on a network; Infinitary looks again in a moment.</string>
     <string name="devicesJoinSetUpWaiting">Waiting for your first mate’s computer to add this one. This window then opens your first mate by itself.</string>
     <string name="devicesJoinShows">%2$s shows your first mate. Its cards, tasks and conversation stay on that %1$s.</string>
+    <string name="devicesJoinSizeUsage">With --wall, --size sets the wall view\'s Size: %1$s. A small screen reads well at 90.</string>
     <string name="devicesJoinStaysBeside">A first mate started outside this window runs here. Stop it first to join another computer from this window.</string>
     <string name="devicesJoinTakeWork">Take work for it</string>
     <string name="devicesJoinTryAgain">Try again</string>
