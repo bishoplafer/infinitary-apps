@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ Unter Einstellungen → **Allgemein** kannst du **Bei Anmeldung starten** änder
 Um aufzuhören, öffne auf diesem Computer die Einstellungen → **Geräte** und drück **Verlassen**.
 Um einen Computer vom Computer deines ersten Offiziers abzutrennen, öffne sein Menü, die drei Punkte in seiner Zeile, und wähl **Entfernen**.
 Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, um zurückzukommen.
+
+## Einen kleinen Touchscreen als Wandanzeige nutzen {#use-a-small-touch-screen-as-a-wall-display}
+
+Ein Computer, der deinen ersten Offizier nur steuert, kann eine Wandansicht zeigen: den ganzen Bildschirm, deine wartenden und laufenden Aufgaben neben den Karten, größere Schaltflächen und ein Display, das wach bleibt.
+Schalte sie unter Einstellungen → Erscheinungsbild → Wandansicht ein oder tritt mit `infinitary join --wall` bei, das einen Link von der Standardeingabe liest.
+Schalte sie am selben Ort aus, um das gewöhnliche Fenster zurückzubekommen.
 
 ## Mehrere erste Offiziere behalten {#keep-several-first-mates}
 

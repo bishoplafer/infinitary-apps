@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ En Configuración → **General**, puedes cambiar **Abrir al iniciar sesión** o
 Para dejar de hacerlo, abre Configuración → **Dispositivos** en esa computadora y presiona **Salir**.
 Para desconectar una computadora de la computadora donde vive tu primer oficial, abre su menú, los tres puntos de su fila, y elige **Quitar**.
 Una computadora que solo controla a tu primer oficial necesita un enlace nuevo para volver.
+
+## Usar una pantalla táctil pequeña como pantalla de pared {#use-a-small-touch-screen-as-a-wall-display}
+
+Un ordenador que solo controla a tu primer oficial puede mostrar una vista de pared: toda la pantalla, tus tareas en espera y en curso junto a las tarjetas, botones más grandes y una pantalla que sigue encendida.
+Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar.
+Desactívala en el mismo sitio para recuperar la ventana normal.
 
 ## Mantener varios primeros oficiales {#keep-several-first-mates}
 

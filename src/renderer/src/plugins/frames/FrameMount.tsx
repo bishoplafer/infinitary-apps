@@ -409,6 +409,7 @@ export function FrameMount({
   const [mount, setMount] = useState<Mount | null>(null);
   const mountRef = useRef<Mount | null>(null);
   mountRef.current = mount;
+  const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
   const [failure, setFailure] = useState<MountFailure | null>(null);
   const [height, setHeight] = useState(minAutoHeight);
   const [drawnDocument, setDrawnDocument] = useState<string | null>(null);

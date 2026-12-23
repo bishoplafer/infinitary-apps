@@ -37,6 +37,14 @@ export const releaseSource = releaseSourceFor(
   configuration.releasePage,
 );
 
+/**
+ * Whether this build offers its people the maker's builds. A build made from
+ * a copy of the project that publishes elsewhere sets it false in
+ * `packaging/release-source.json`: its feed is never read, so an update to the
+ * maker's version is never offered over the copy's own.
+ */
+export const OFFERS_UPDATES = configuration.offersUpdates !== false;
+
 /** The existing target/build schemas at the selected host, without cask publication. */
 export const PUBLIC_RELEASE_NAMES: TapNames = {
   ...INFINITARY_TAP,

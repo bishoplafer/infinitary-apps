@@ -1,4 +1,4 @@
-import type { RailSide } from "../plugins/host";
+import type { RailSide } from "@shared/plugins/manifest";
 
 /** The Tasks panel's id (src/panels/now/manifest.json), the one panel the wall view keeps. */
 export const WALL_PANEL = "now";

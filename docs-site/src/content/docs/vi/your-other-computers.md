@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ Trong Cài đặt → **Chung**, bạn có thể đổi **Khởi chạy khi đă
 Để dừng, mở Cài đặt → **Thiết bị** trên máy tính đó và nhấn **Rời khỏi**.
 Để cắt một máy tính khỏi máy tính nơi thuyền phó của bạn sống, mở menu của nó, ba dấu chấm trên hàng của nó, và chọn **Gỡ bỏ**.
 Một máy tính chỉ dùng để điều khiển thuyền phó cần một liên kết mới để quay lại.
+
+## Dùng màn hình cảm ứng nhỏ làm màn hình treo tường {#use-a-small-touch-screen-as-a-wall-display}
+
+Một máy tính chỉ điều khiển thuyền phó của bạn có thể hiện chế độ xem treo tường: toàn màn hình, các tác vụ đang chờ và đang chạy cạnh các thẻ, nút lớn hơn và màn hình luôn sáng.
+Bật trong Cài đặt → Giao diện → Chế độ xem treo tường, hoặc tham gia bằng `infinitary join --wall`, lệnh đọc một liên kết từ đầu vào chuẩn.
+Tắt ở cùng chỗ để quay lại cửa sổ thông thường.
 
 ## Giữ nhiều thuyền phó {#keep-several-first-mates}
 

@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#use-a-small-touch-screen-as-a-wall-display":
+    "4563021c8203207e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,12 @@ Dans Réglages → **Général**, vous pouvez changer **Ouvrir à la connexion**
 Pour arrêter, ouvrez Réglages → **Appareils** sur cet ordinateur et appuyez sur **Quitter**.
 Pour couper un ordinateur de l’ordinateur où vit votre second, ouvrez son menu, les trois points sur sa ligne, et choisissez **Retirer**.
 Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien pour revenir.
+
+## Utiliser un petit écran tactile comme affichage mural {#use-a-small-touch-screen-as-a-wall-display}
+
+Un ordinateur qui ne fait que piloter ton premier officier peut afficher une vue murale : tout l'écran, tes tâches en attente et en cours à côté des cartes, de plus grands boutons et un écran qui reste allumé.
+Active-la dans Réglages → Apparence → Vue murale, ou rejoins avec `infinitary join --wall`, qui lit un lien depuis l'entrée standard.
+Désactive-la au même endroit pour retrouver la fenêtre ordinaire.
 
 ## Garder plusieurs seconds {#keep-several-first-mates}
 

@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "wall-view",
+      "kind": "feature",
+      "title": "Use a small touch screen as a wall display for your first mate",
+      "body": "A computer that controls your first mate can now show a wall view: Settings → Appearance → Wall view fills the screen with your Waiting and Working tasks beside the cards, makes every control at least 48 pixels, and keeps the display awake. The command infinitary join --wall joins a first mate from a link read on standard input, with Can take work off. The smallest window also shrinks with the Size, so a 90% Size fits a smaller screen.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fork-offers-no-maker-update",
+      "reason": "A build made from a copy of the project that publishes its own releases offers no update of the maker's; no copy the maker ships reads it."
+    }
+  ]
+}

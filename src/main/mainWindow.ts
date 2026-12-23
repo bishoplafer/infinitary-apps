@@ -52,7 +52,7 @@ export type MainWindowStart = {
   frameMounts: FrameMountRegistry;
   shell: Pick<
     Shell,
-    "preferences" | "keymap" | "size" | "dispatch" | "windowFocused" | "windowFront"
+    "preferences" | "keymap" | "size" | "dispatch" | "windowFocused" | "windowFront" | "controlsAnother"
   >;
   hideWindow: boolean;
   isDev: boolean;

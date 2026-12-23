@@ -38,7 +38,12 @@ import {
   parseBuilds,
   WINDOWS_INSTALLER,
 } from "./releaseBuilds";
-import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
+import {
+  OFFERS_UPDATES,
+  PUBLIC_RELEASE_NAMES,
+  publicBuildsUrl,
+  releaseSource,
+} from "./releaseSource";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
 import { createSourceUpdateChecker } from "./sourceUpdates";
 import {
@@ -163,6 +168,8 @@ export function cannotFollow(reason: AppFollowReason, problem?: string): AppFoll
 
 export type CreateUpdateCheckerOptions = {
   currentVersion: string;
+  /** False reads no builds and offers nothing (`OFFERS_UPDATES`, the build's own setting); the app passes it. */
+  offersUpdates?: boolean;
   /**
    * The installation's subscription, asked on every check: the installer
    * owns it and may rewrite it while the app runs.
@@ -489,6 +496,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   }
 
   async function readOffer(channel: UpdateChannel, tap: TapNames): Promise<Offer | null> {
+    if (options.offersUpdates === false) return null;
     if (linux)
       return readBuildsOffer(channel, {
         system: "linux",
@@ -1198,6 +1206,7 @@ export function createInstalledUpdateChecker(
         : { cannotFollow: followReason };
   const checker = createUpdateChecker({
     currentVersion,
+    offersUpdates: OFFERS_UPDATES,
     // The installer's marker in this run's own data root: a dev or
     // isolated run never reads the installed app's subscription. An Arch or
     // NixOS package carries its own beside the app.

@@ -108,6 +108,8 @@ A retry adopts published package bytes before rendering their recipes again.
 
 ## Updates on Linux
 
+A build made from a copy of the project that publishes its own releases sets `offersUpdates` to false in `packaging/release-source.json`: it reads no builds file and offers no update, so the maker's version is never offered over the copy's own; the copy chooses its version when it dispatches the release workflow (`OFFERS_UPDATES`, `src/core/update/releaseSource.ts`).
+
 A Linux installation updates through the one update reader (`src/core/update/updateChecker.ts`), never a second one, from the builds file above.
 
 - **Which channel.**
