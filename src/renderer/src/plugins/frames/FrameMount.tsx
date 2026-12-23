@@ -13,6 +13,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
+import { WALL_FRAME_RULE } from "../../app/wallLayout";
 import { railsFolded } from "../../app/shellLayout";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
@@ -330,9 +331,10 @@ export function useFrameController(
   // A color theme changes the colors and keeps the base: it is pushed as the base is.
   const colorsDrawn = useThemeColorsDrawn();
   // biome-ignore lint/correctness/useExhaustiveDependencies: colorsDrawn moves with themeFrameStyle
+  const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
   useEffect(() => {
-    controllerRef.current?.setTheme(theme, themeFrameStyle(theme));
-  }, [theme, colorsDrawn]);
+    controllerRef.current?.setTheme(theme, themeFrameStyle(theme) + (wall ? WALL_FRAME_RULE : ""));
+  }, [theme, colorsDrawn, wall]);
 
   useEffect(() => {
     controllerRef.current?.setState(spec.state);
@@ -435,7 +437,7 @@ export function FrameMount({
   // The fonts are in the document's stylesheet, so a new font mounts it anew
   // (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: theme is pushed, not re-mounted; attempt is the retry
+  // biome-ignore lint/correctness/useExhaustiveDependencies: theme and wall are pushed, not re-mounted; attempt is the retry
   useEffect(() => {
     let active = true;
     let mounted: Mount | null = null;
@@ -447,14 +449,14 @@ export function FrameMount({
           kind: "panel" as const,
           title,
           theme,
-          style: `${panelStylesheet(layout === "auto")}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+          style: `${panelStylesheet(layout === "auto")}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}${wall ? WALL_FRAME_RULE : ""}`,
           panel: panelSource.module,
           config: panelSource.config,
         }
       : {
           title,
           theme,
-          style: `${frameStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+          style: `${frameStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}${wall ? WALL_FRAME_RULE : ""}`,
           template: template as FrameTemplate,
         };
     void window.infinitary.plugins

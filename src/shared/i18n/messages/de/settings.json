@@ -90,6 +90,8 @@
   "settingsAppearanceThemeOwnRemoveNamed": "{name} entfernen",
   "settingsAppearanceThemeYours": "Deine",
   "settingsAppearanceThemeYoursNote": "Deine eigenen Designs gibt es auf jedem Computer. Wenn du eines entfernst, verschwindet es von allen, und ein Computer, der es trägt, kehrt zu Dunkel oder Hell zurück.",
+  "settingsAppearanceWallView": "Wandansicht",
+  "settingsAppearanceWallViewDescription": "Füllt den Bildschirm mit dem Aufgabenbereich neben den Karten, mit größeren Bedienelementen, und hält die Anzeige wach. Hier ausschalten, um sie zu verlassen.",
   "settingsAppearanceWash": "Fenstertönung",
   "settingsAppearanceWashDescription": "Wie stark die Designfarbe den unscharfen Hintergrund überdeckt. 40 % ist der Standard.",
   "settingsAppearanceWashValue": "{percent} % Deckkraft",

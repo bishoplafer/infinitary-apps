@@ -5637,6 +5637,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">%1$s entfernen</string>
     <string name="settingsAppearanceThemeYours">Deine</string>
     <string name="settingsAppearanceThemeYoursNote">Deine eigenen Designs gibt es auf jedem Computer. Wenn du eines entfernst, verschwindet es von allen, und ein Computer, der es trägt, kehrt zu Dunkel oder Hell zurück.</string>
+    <string name="settingsAppearanceWallView">Wandansicht</string>
+    <string name="settingsAppearanceWallViewDescription">Füllt den Bildschirm mit dem Aufgabenbereich neben den Karten, mit größeren Bedienelementen, und hält die Anzeige wach. Hier ausschalten, um sie zu verlassen.</string>
     <string name="settingsAppearanceWash">Fenstertönung</string>
     <string name="settingsAppearanceWashDescription">Wie stark die Designfarbe den unscharfen Hintergrund überdeckt. 40 %% ist der Standard.</string>
     <string name="settingsAppearanceWashValue">%1$s %% Deckkraft</string>

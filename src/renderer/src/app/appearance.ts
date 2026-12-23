@@ -67,6 +67,9 @@ export type AppearanceSlice = {
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
+  /** Whether a window that controls another's first mate draws the wall view (docs/view.md, "The wall view"). */
+  wallView: boolean;
+  setWallView: (on: boolean) => void;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
@@ -146,6 +149,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     // disk, never from these, so the overlay leaves the window's look as it is.
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
+    wallView: appearance.wallView ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -239,6 +243,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         crewGrouping: s.crewGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
+        wallView: s.wallView,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -269,6 +274,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     crewGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
+    wallView: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,
@@ -360,6 +366,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
+    },
+    setWallView: (wallView) => {
+      set({ wallView });
+      saveAppearance("wallView", { wallView });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

@@ -5012,6 +5012,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceThemeOwnRemoveNamed`(`name`: String) -> String { PhoneWords.format("settingsAppearanceThemeOwnRemoveNamed", [`name`]) }
     public static func `settingsAppearanceThemeYours`() -> String { PhoneWords.format("settingsAppearanceThemeYours", []) }
     public static func `settingsAppearanceThemeYoursNote`() -> String { PhoneWords.format("settingsAppearanceThemeYoursNote", []) }
+    public static func `settingsAppearanceWallView`() -> String { PhoneWords.format("settingsAppearanceWallView", []) }
+    public static func `settingsAppearanceWallViewDescription`() -> String { PhoneWords.format("settingsAppearanceWallViewDescription", []) }
     public static func `settingsAppearanceWash`() -> String { PhoneWords.format("settingsAppearanceWash", []) }
     public static func `settingsAppearanceWashDescription`() -> String { PhoneWords.format("settingsAppearanceWashDescription", []) }
     public static func `settingsAppearanceWashValue`(`percent`: String) -> String { PhoneWords.format("settingsAppearanceWashValue", [`percent`]) }
@@ -13527,6 +13529,8 @@ extension PhoneWords {
         "settingsAppearanceThemeOwnRemoveNamed": ["name"],
         "settingsAppearanceThemeYours": [],
         "settingsAppearanceThemeYoursNote": [],
+        "settingsAppearanceWallView": [],
+        "settingsAppearanceWallViewDescription": [],
         "settingsAppearanceWash": [],
         "settingsAppearanceWashDescription": [],
         "settingsAppearanceWashValue": ["percent"],

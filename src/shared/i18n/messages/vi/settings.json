@@ -88,6 +88,8 @@
   "settingsAppearanceThemeOwnRemoveNamed": "Gỡ bỏ {name}",
   "settingsAppearanceThemeYours": "Của bạn",
   "settingsAppearanceThemeYoursNote": "Các chủ đề của riêng bạn có trên mọi máy tính. Gỡ bỏ một chủ đề sẽ xóa nó khỏi tất cả máy tính, và máy tính đang dùng chủ đề đó sẽ quay lại Tối hoặc Sáng.",
+  "settingsAppearanceWallView": "Chế độ treo tường",
+  "settingsAppearanceWallViewDescription": "Lấp đầy màn hình với bảng tác vụ cạnh các thẻ, các nút điều khiển lớn hơn, và giữ màn hình luôn sáng. Tắt tại đây để thoát.",
   "settingsAppearanceWash": "Lớp phủ cửa sổ",
   "settingsAppearanceWashDescription": "Mức độ màu chủ đề phủ lên nền mờ. Mặc định là 40%.",
   "settingsAppearanceWashValue": "Độ mờ {percent}%",

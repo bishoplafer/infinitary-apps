@@ -92,6 +92,8 @@
   "settingsAppearanceThemeOwnRemoveNamed": "Remover {name}",
   "settingsAppearanceThemeYours": "Seus",
   "settingsAppearanceThemeYoursNote": "Seus temas próprios estão em todos os computadores. Remover um tira ele de todos, e um computador que o esteja usando volta para Escuro ou Claro.",
+  "settingsAppearanceWallView": "Visão de parede",
+  "settingsAppearanceWallViewDescription": "Preenche a tela com o painel de tarefas ao lado dos cartões, com controles maiores, e mantém a tela acesa. Desative aqui para sair.",
   "settingsAppearanceWash": "Véu da janela",
   "settingsAppearanceWashDescription": "Quanto da cor do tema cobre o fundo desfocado. 40% é o padrão.",
   "settingsAppearanceWashValue": "{percent}% de opacidade",

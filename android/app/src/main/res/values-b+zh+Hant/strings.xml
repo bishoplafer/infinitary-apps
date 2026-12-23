@@ -5428,6 +5428,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">移除 %1$s</string>
     <string name="settingsAppearanceThemeYours">你的</string>
     <string name="settingsAppearanceThemeYoursNote">你自己的主題在每台電腦上都有。移除一個會從所有電腦上移除它，正在使用它的電腦會回到深色或淺色。</string>
+    <string name="settingsAppearanceWallView">牆面檢視</string>
+    <string name="settingsAppearanceWallViewDescription">讓螢幕顯示任務面板與並排的卡片，控制項更大，並保持螢幕常亮。在此關閉即可離開。</string>
     <string name="settingsAppearanceWash">視窗底色</string>
     <string name="settingsAppearanceWashDescription">主題顏色覆蓋模糊背景的程度。預設為 40%%。</string>
     <string name="settingsAppearanceWashValue">%1$s%% 不透明度</string>

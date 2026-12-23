@@ -5012,6 +5012,8 @@ object PhoneMessages {
     fun `settingsAppearanceThemeOwnRemoveNamed`(`name`: String): String = PhoneWords.format("settingsAppearanceThemeOwnRemoveNamed", listOf(`name`))
     fun `settingsAppearanceThemeYours`(): String = PhoneWords.format("settingsAppearanceThemeYours", listOf())
     fun `settingsAppearanceThemeYoursNote`(): String = PhoneWords.format("settingsAppearanceThemeYoursNote", listOf())
+    fun `settingsAppearanceWallView`(): String = PhoneWords.format("settingsAppearanceWallView", listOf())
+    fun `settingsAppearanceWallViewDescription`(): String = PhoneWords.format("settingsAppearanceWallViewDescription", listOf())
     fun `settingsAppearanceWash`(): String = PhoneWords.format("settingsAppearanceWash", listOf())
     fun `settingsAppearanceWashDescription`(): String = PhoneWords.format("settingsAppearanceWashDescription", listOf())
     fun `settingsAppearanceWashValue`(`percent`: String): String = PhoneWords.format("settingsAppearanceWashValue", listOf(`percent`))

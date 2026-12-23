@@ -238,6 +238,13 @@ export const appearanceSchema = z.strictObject({
    */
   sideBySideViews: z.boolean().optional(),
   /**
+   * Whether this computer, while it controls another's first mate, fills the
+   * screen with the Tasks panel beside the card stack (docs/view.md, "The wall
+   * view"). Missing means off. Only a view's own look carries it: a home's
+   * core never writes it, and a window that is a home ignores it.
+   */
+  wallView: z.boolean().optional(),
+  /**
    * Whether the ambient music plays in this window (docs/ambient-music.md);
    * missing means off, as on a fresh install. The core keeps it and
    * `ambientVolume` in a row of their own, so an older build never meets them.

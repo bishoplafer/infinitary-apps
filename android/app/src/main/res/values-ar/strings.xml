@@ -6473,6 +6473,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">إزالة %1$s</string>
     <string name="settingsAppearanceThemeYours">سماتك</string>
     <string name="settingsAppearanceThemeYoursNote">سماتك الخاصة موجودة على كل حاسوب. إزالة إحداها تزيلها من جميعها، والحاسوب الذي يستخدمها يعود إلى داكنة أو فاتحة.</string>
+    <string name="settingsAppearanceWallView">عرض الجدار</string>
+    <string name="settingsAppearanceWallViewDescription">يملأ الشاشة بلوحة المهام بجانب البطاقات، مع عناصر تحكم أكبر، ويُبقي الشاشة مضاءة. أوقفه من هنا للخروج.</string>
     <string name="settingsAppearanceWash">تلوين النافذة</string>
     <string name="settingsAppearanceWashDescription">مقدار ما يغطيه لون السمة من الخلفية المموّهة. القيمة الافتراضية 40%%.</string>
     <string name="settingsAppearanceWashValue">عتامة %1$s%%</string>

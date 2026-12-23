@@ -5846,6 +5846,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Quitar %1$s</string>
     <string name="settingsAppearanceThemeYours">Tuyos</string>
     <string name="settingsAppearanceThemeYoursNote">Tus temas propios están en todos los ordenadores. Al quitar uno, desaparece de todos, y un ordenador que lo use vuelve a Oscuro o Claro.</string>
+    <string name="settingsAppearanceWallView">Vista de pared</string>
+    <string name="settingsAppearanceWallViewDescription">Ocupa la pantalla con el panel de tareas junto a las tarjetas, con controles más grandes, y mantiene la pantalla encendida. Desactívala aquí para salir.</string>
     <string name="settingsAppearanceWash">Velo de la ventana</string>
     <string name="settingsAppearanceWashDescription">Cuánto del color del tema cubre el fondo desenfocado. 40 %% es el valor predeterminado.</string>
     <string name="settingsAppearanceWashValue">%1$s %% de opacidad</string>

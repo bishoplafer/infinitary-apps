@@ -94,6 +94,8 @@
   "settingsAppearanceThemeOwnRemoveNamed": "Удалить тему {name}",
   "settingsAppearanceThemeYours": "Ваши",
   "settingsAppearanceThemeYoursNote": "Ваши собственные темы есть на каждом компьютере. Удалённая тема исчезает со всех, а компьютер, где она выбрана, возвращается к тёмной или светлой.",
+  "settingsAppearanceWallView": "Настенный вид",
+  "settingsAppearanceWallViewDescription": "Заполняет экран панелью задач рядом с карточками, с более крупными элементами управления, и не даёт дисплею погаснуть. Выключите здесь, чтобы выйти.",
   "settingsAppearanceWash": "Тонировка окна",
   "settingsAppearanceWashDescription": "Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %.",
   "settingsAppearanceWashValue": "Непрозрачность {percent} %",

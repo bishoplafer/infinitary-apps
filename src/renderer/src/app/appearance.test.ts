@@ -40,6 +40,19 @@ describe("appearance saves", () => {
     resetShell();
   });
 
+  // Intent: the wall view is switched on in a view's own look and read back from it.
+  it("saves the wall view into the look, keeping the rest, and shows a saved one", async () => {
+    const { sent } = arrange(async (appearance) => appearance);
+    expect(useShellStore.getState().wallView).toBe(false);
+    useShellStore.getState().setWallView(true);
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ theme: "dark", size: 100, wallView: true });
+    useShellStore.getState().applyAppearance({ ...SAVED, wallView: false });
+    expect(useShellStore.getState().wallView).toBe(false);
+    useShellStore.getState().applyAppearance({ ...SAVED, wallView: true });
+    expect(useShellStore.getState().wallView).toBe(true);
+  });
+
   it("says why a theme was refused beside Theme and shows the saved theme again", async () => {
     arrange(async () => {
       throw new Error("Could not save this setting: Locked.");

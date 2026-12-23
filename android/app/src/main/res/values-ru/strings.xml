@@ -6055,6 +6055,8 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Удалить тему %1$s</string>
     <string name="settingsAppearanceThemeYours">Ваши</string>
     <string name="settingsAppearanceThemeYoursNote">Ваши собственные темы есть на каждом компьютере. Удалённая тема исчезает со всех, а компьютер, где она выбрана, возвращается к тёмной или светлой.</string>
+    <string name="settingsAppearanceWallView">Настенный вид</string>
+    <string name="settingsAppearanceWallViewDescription">Заполняет экран панелью задач рядом с карточками, с более крупными элементами управления, и не даёт дисплею погаснуть. Выключите здесь, чтобы выйти.</string>
     <string name="settingsAppearanceWash">Тонировка окна</string>
     <string name="settingsAppearanceWashDescription">Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.</string>
     <string name="settingsAppearanceWashValue">Непрозрачность %1$s %%</string>
