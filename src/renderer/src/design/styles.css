@@ -673,7 +673,17 @@ html[data-panel-dragging] iframe {
 }
 
 /* The wall view (docs/view.md): a touch screen's controls are at least 48 px, as in every frame (app/wallLayout.ts). */
-html[data-wall] :is(button, [role="button"], [role="switch"], [role="tab"], summary, select, input:not([type="hidden"]), textarea) {
+html[data-wall]
+:is(
+  button,
+  [role="button"],
+  [role="switch"],
+  [role="tab"],
+  summary,
+  select,
+  input:not([type="hidden"]),
+  textarea
+) {
   min-height: 48px;
 }
 html[data-wall] :is(button, [role="button"], [role="switch"], [role="tab"]) {
