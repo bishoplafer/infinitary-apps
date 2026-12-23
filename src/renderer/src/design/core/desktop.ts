@@ -37,13 +37,20 @@ export function thisDesktop(): Desktop {
   };
 }
 
-/** Where the app draws the window's buttons: three 32 px buttons 6 px apart, 16 px in from the right edge. */
-export const WINDOW_CONTROLS = { width: 3 * 32 + 2 * 6, inset: 16 } as const;
+/**
+ * Where the app draws the window's buttons: three 32 px buttons 6 px apart,
+ * 16 px in from the right edge. The wall view's larger buttons take more
+ * width (`--window-controls-width`, design/styles.css).
+ */
+export const WINDOW_CONTROLS = {
+  width: `var(--window-controls-width, ${3 * 32 + 2 * 6}px)`,
+  inset: 16,
+} as const;
 
 /**
  * How far a surface that covers the top bar keeps its contents from the
- * window's right edge, px, where the app draws the window's buttons: their
+ * window's right edge, a CSS length, where the app draws the window's buttons: their
  * width, their inset, and `--space-3` before them (design skill readme,
  * "Linux desktop conventions").
  */
-export const WINDOW_CONTROLS_CLEARANCE = WINDOW_CONTROLS.inset + WINDOW_CONTROLS.width + 12;
+export const WINDOW_CONTROLS_CLEARANCE = `calc(${WINDOW_CONTROLS.inset + 12}px + ${WINDOW_CONTROLS.width})`;

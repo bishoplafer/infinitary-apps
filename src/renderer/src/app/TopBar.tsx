@@ -232,7 +232,7 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           // Leave room for a Mac's window buttons, which sit on the bar's line,
           // or for the window's own buttons where the app draws them.
           padding: appControls
-            ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
+            ? `0 ${WINDOW_CONTROLS_CLEARANCE} 0 16px`
             : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
           WebkitAppRegion: "drag",
         } as React.CSSProperties

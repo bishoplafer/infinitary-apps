@@ -1,0 +1,164 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
+import { runJoinCommand } from "../../src/main/joinCommand";
+import { scratchDir } from "../helpers/scratchDirs";
+import { panelBody } from "./frames";
+import { type LaunchedApp, launchApp } from "./launch";
+
+/**
+ * The wall view on a small touch screen (docs/view.md, "The wall view"):
+ * after `join --wall` the Tasks panel is open beside the card stack, at
+ * 1280 x 720 and at 1024 x 600, unless the person folded it, and the
+ * window's buttons stay on the screen.
+ */
+
+async function home(): Promise<LaunchedApp> {
+  const dir = scratchDir("infinitary-wall-home-");
+  const db = openDatabase(dir);
+  new CardStore(db).upsert({
+    id: "flaky",
+    author: "firstmate",
+    priority: 50,
+    meta: "harbour",
+    status: "ready",
+    createdAt: Date.now(),
+    title: "Two ways to fix the flaky test",
+    body: "<p>Mock the clock, or await the queue. The second is smaller.</p>",
+    actions: [
+      { id: "clock", label: "Mock the clock" },
+      { id: "queue", label: "Await the queue", default: true },
+    ],
+  });
+  seedTask(new TaskService({ db, strict: true }), {
+    id: "harbour-1",
+    title: "Chart the harbour, part 1",
+    status: "queued",
+    startPolicy: "on-request",
+  });
+  db.close();
+  return launchApp({ userDataDir: dir, env: { INFINITARY_DEVICE_NAME: "Home Mac" } });
+}
+
+/**
+ * A view joined by `join --wall`. Its wall view is off for the launch and on
+ * again once full screen is stubbed, so no test takes over a real screen.
+ */
+async function wallViewOf(pro: LaunchedApp): Promise<LaunchedApp> {
+  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const dir = scratchDir("infinitary-wall-view-");
+  const joined = await runJoinCommand(["--wall"], {
+    dataDir: dir,
+    link: async () => invite.link,
+    name: async () => "Rack screen",
+    alive: () => false,
+  });
+  expect(joined.code).toBe(0);
+  const file = join(dir, "joined", "appearance.json");
+  const look = JSON.parse(readFileSync(file, "utf8"));
+  expect(look.appearance.wallView).toBe(true);
+  writeFileSync(
+    file,
+    JSON.stringify({ ...look, appearance: { ...look.appearance, wallView: false } }),
+  );
+  const view = await launchApp({
+    userDataDir: dir,
+    env: { INFINITARY_DEVICE_NAME: "Rack screen" },
+  });
+  await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
+    "data-remote-control",
+    "in-reach",
+  );
+  await view.app.evaluate(({ BrowserWindow }) => {
+    BrowserWindow.getAllWindows()[0]!.setFullScreen = () => {};
+  });
+  // The buttons the app draws on Linux, which is what such a screen runs.
+  await view.page.evaluate(() => document.documentElement.setAttribute("data-platform", "linux"));
+  await setWallView(view.page, true);
+  return view;
+}
+
+const setWallView = (page: Page, wallView: boolean) =>
+  page.evaluate(async (on) => {
+    const { appearance } = await window.infinitary.settings.getPreferences();
+    await window.infinitary.settings.setAppearance({ ...appearance, wallView: on });
+  }, wallView);
+
+async function sizeWindow(view: LaunchedApp, width: number, height: number) {
+  await view.app.evaluate(
+    ({ BrowserWindow }, size) => {
+      const win = BrowserWindow.getAllWindows()[0]!;
+      win.setMinimumSize(100, 100);
+      win.setContentSize(size.width, size.height);
+    },
+    { width, height },
+  );
+  await expect
+    .poll(() => view.page.evaluate(() => [innerWidth, innerHeight]))
+    .toEqual([width, height]);
+}
+
+const edges = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((elements) =>
+    elements.map((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return { left, right };
+    }),
+  );
+
+test("the wall view shows Tasks beside the card until the person folds it", async () => {
+  const opened: LaunchedApp[] = [];
+  try {
+    const pro = await home();
+    opened.push(pro);
+    const view = await wallViewOf(pro);
+    opened.push(view);
+    const panel = view.page.locator('[data-side-panel="now"]');
+    const body = panel.locator("[data-side-panel-body]");
+    const card = view.page.locator("[data-card-surface]").first();
+
+    for (const [width, height] of [
+      [1280, 720],
+      [1024, 600],
+    ] as const) {
+      await sizeWindow(view, width, height);
+      await expect(card).toBeVisible();
+      await expect(body).toBeVisible();
+      await expect(
+        panelBody(view.page, "now").getByRole("button", { name: /backlog/i }),
+      ).toBeVisible();
+      // The card and the message box stand wholly right of the panel.
+      await expect(async () => {
+        const [tasks] = await edges(view.page, '[data-side-panel="now"]');
+        const beside = [
+          ...(await edges(view.page, "[data-card-surface]")),
+          ...(await edges(view.page, "[data-prompt-dock]")),
+        ];
+        expect(beside.length).toBeGreaterThanOrEqual(2);
+        for (const box of beside) {
+          expect(box.left).toBeGreaterThanOrEqual(tasks!.right);
+          expect(box.right).toBeLessThanOrEqual(width);
+        }
+      }).toPass();
+      const buttons = await edges(view.page, "[data-window-controls] button");
+      expect(buttons).toHaveLength(3);
+      for (const button of buttons) expect(button.right).toBeLessThanOrEqual(width);
+    }
+
+    await panel.locator("[data-side-panel-chevron]").click();
+    await expect(body).toBeHidden();
+    await setWallView(view.page, false);
+    await setWallView(view.page, true);
+    await expect(panel.locator("[data-side-panel-chevron]")).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await expect(body).toBeHidden();
+  } finally {
+    for (const app of opened.reverse()) await app.close();
+  }
+});

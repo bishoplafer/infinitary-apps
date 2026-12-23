@@ -2448,6 +2448,7 @@
     <string name="devicesJoinSetUpUnread">تعذّر العثور على عنوان هذا الحاسوب بعد. تحقّق من أنه متصل بشبكة؛ سيبحث Infinitary مرة أخرى بعد لحظة.</string>
     <string name="devicesJoinSetUpWaiting">في انتظار أن يضيف حاسوب نائب القبطان هذا الحاسوب. بعدها تفتح هذه النافذة نائب القبطان بنفسها.</string>
     <string name="devicesJoinShows">يعرض %2$s نائب القبطان. وتبقى بطاقاته ومهامه ومحادثته على ذلك %1$s.</string>
+    <string name="devicesJoinSizeUsage">مع --wall، يضبط --size الحجم في عرض الجدار: %1$s. تُقرأ الشاشة الصغيرة جيدًا عند 90.</string>
     <string name="devicesJoinStaysBeside">يعمل هنا نائب قبطان بدأ تشغيله خارج هذه النافذة. أوقفه أولًا للانضمام إلى حاسوب آخر من هذه النافذة.</string>
     <string name="devicesJoinTakeWork">أخذ العمل له</string>
     <string name="devicesJoinTryAgain">المحاولة مرة أخرى</string>

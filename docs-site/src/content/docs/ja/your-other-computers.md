@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "4563021c8203207e"
+    "60793b3e89e804cf"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,7 +123,7 @@ Infinitary が、そこから一等航海士を操作するかどうかを 1 回
 ## 小さなタッチスクリーンを壁掛けディスプレイにする {#use-a-small-touch-screen-as-a-wall-display}
 
 ファーストメイトを操作するだけのコンピューターでは、壁面ビューを表示できます。画面全体、カードの横に並ぶ待機中と作業中のタスク、大きめのボタン、点灯したままのディスプレイです。
-設定 → 外観 → 壁面ビュー でオンにするか、標準入力からリンクを読む `infinitary join --wall` で参加します。
+設定 → 外観 → 壁面ビュー でオンにするか、標準入力からリンクを読む `infinitary join --wall` で参加します。小さい画面を小さめのサイズで始めるには、`--size=90` を付けます。
 同じ場所でオフにすると、通常のウィンドウに戻ります。
 
 ## 複数の一等航海士を保つ {#keep-several-first-mates}

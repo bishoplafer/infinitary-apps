@@ -1863,6 +1863,7 @@ devicesJoinSetUpSub
 devicesJoinSetUpUnread		
 devicesJoinSetUpWaiting		
 devicesJoinShows	computer,here	
+devicesJoinSizeUsage	sizes	
 devicesJoinStaysBeside		
 devicesJoinTakeWork		
 devicesJoinTryAgain		

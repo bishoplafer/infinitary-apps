@@ -138,7 +138,7 @@ import { listSlides, slideList, useViewTurn, viewStageMove } from "./viewTurn";
 const DEPTH_EASE = "opacity var(--dur-page) var(--ease-out), scale var(--dur-page) var(--ease-out)";
 
 /** Same symmetric clearance as the script, applied in the resize's layout. */
-const STAGE_CEILING = `calc(100vw - 2 * max(var(--occupied-rail-left, 0px), var(--occupied-rail-right, 0px)) - ${THREAD_STAGE_MARGIN}px)`;
+const STAGE_CEILING = `calc(100vw - var(--stage-rails, 0px) - ${THREAD_STAGE_MARGIN}px)`;
 
 /**
  * A maximized card's top: 16 px under the top bar (design skill
@@ -1407,7 +1407,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         ? {
             position: "absolute",
             top: "50%",
-            left: "50%",
+            left: "var(--stage-centre, 50%)",
             width,
             maxWidth: STAGE_CEILING,
             translate: "-50% -50%",
@@ -1451,7 +1451,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           style={{
             position: "fixed",
             top: STAGE_TOP,
-            left: `calc(50% + ${listPlace.left}px)`,
+            left: `calc(var(--stage-centre, 50%) + ${listPlace.left}px)`,
             width: LIST_COLUMN,
             transform: "translateY(-50%)",
             outline: "none",
@@ -1497,7 +1497,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         style={
           {
             position: "fixed",
-            left: cardPlace ? `calc(50% + ${cardPlace.left + cardPlace.width / 2}px)` : "50%",
+            left: cardPlace
+              ? `calc(var(--stage-centre, 50%) + ${cardPlace.left + cardPlace.width / 2}px)`
+              : "var(--stage-centre, 50%)",
             // Lifted by half the composer's growth (docs/composer.md); a
             // maximized card hangs under the top bar instead.
             top: maximized ? MAXIMIZED_TOP : STAGE_TOP,
@@ -1645,7 +1647,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           style={{
             position: "fixed",
             top: STAGE_TOP,
-            left: `calc(50% + ${conversationPlace.left}px)`,
+            left: `calc(var(--stage-centre, 50%) + ${conversationPlace.left}px)`,
             width: CONVERSATION_COLUMN,
             transform: "translateY(-50%)",
             outline: "none",

@@ -41,6 +41,19 @@ describe("railStore", () => {
     expect(railStore.isCollapsed("board")).toBe(false);
   });
 
+  // docs/view.md, "The wall view": Tasks is open unless the person folded it.
+  it("opens the panel a window shows open by default until a person folds it", () => {
+    railStore.openByDefault("now");
+    expect(railStore.isCollapsed("now")).toBe(false);
+    expect(railStore.isCollapsed("activity")).toBe(true);
+    expect(core.layout.collapsedPanels).toEqual({});
+
+    railStore.toggleCollapsed("now");
+    railStore.openByDefault(null);
+    railStore.openByDefault("now");
+    expect(railStore.isCollapsed("now")).toBe(true);
+  });
+
   it("persists a toggle across a relaunch", () => {
     railStore.toggleCollapsed("activity");
     expect(railStore.isCollapsed("activity")).toBe(false);

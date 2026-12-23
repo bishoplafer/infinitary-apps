@@ -2033,6 +2033,7 @@
     <string name="devicesJoinSetUpUnread">Chưa tìm thấy địa chỉ của máy tính này. Hãy kiểm tra xem máy đã vào mạng chưa; Infinitary sẽ kiểm tra lại sau giây lát.</string>
     <string name="devicesJoinSetUpWaiting">Đang chờ máy tính của thuyền phó thêm máy tính này. Sau đó cửa sổ này sẽ tự mở thuyền phó của bạn.</string>
     <string name="devicesJoinShows">%2$s hiển thị thuyền phó của bạn. Các thẻ, tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên %1$s đó.</string>
+    <string name="devicesJoinSizeUsage">Với --wall, --size đặt Kích thước của chế độ treo tường: %1$s. Màn hình nhỏ dễ đọc ở mức 90.</string>
     <string name="devicesJoinStaysBeside">Một thuyền phó được khởi chạy bên ngoài cửa sổ này đang chạy ở đây. Hãy dừng nó trước để tham gia một máy tính khác từ cửa sổ này.</string>
     <string name="devicesJoinTakeWork">Nhận công việc cho thuyền phó</string>
     <string name="devicesJoinTryAgain">Thử lại</string>

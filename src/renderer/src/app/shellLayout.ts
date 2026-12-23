@@ -19,7 +19,7 @@ export type ShellLayout = {
   /** `--rail-docked-left`, in px; 0 with no expanded panel, held panel or create slot on that side (held: docs/renderer.md, "The header-only fallback"). */
   left: number;
   right: number;
-  /** Symmetric clearance: twice the larger rail ask. */
+  /** Clearance the cards leave the rails: twice the larger ask, or the two asks in the wall view. */
   railsWidth: number;
 };
 
@@ -39,7 +39,11 @@ export function readShellLayout(): ShellLayout {
     windowWidth: window.innerWidth,
     left,
     right,
-    railsWidth: centeredRailsWidth(left, right),
+    // The wall view centres the stage beside its rail (design/styles.css,
+    // `--stage-centre`), so it reserves no mirror of it.
+    railsWidth: document.documentElement.hasAttribute("data-wall")
+      ? left + right
+      : centeredRailsWidth(left, right),
   };
 }
 
@@ -60,7 +64,8 @@ export function useShellLayout(): ShellLayout {
       setLayout((held) =>
         held.windowWidth === next.windowWidth &&
         held.left === next.left &&
-        held.right === next.right
+        held.right === next.right &&
+        held.railsWidth === next.railsWidth
           ? held
           : next,
       );

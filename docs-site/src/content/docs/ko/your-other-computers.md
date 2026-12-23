@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "4563021c8203207e"
+    "60793b3e89e804cf"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,7 +123,7 @@ Infinitary가 그곳에서 일등항해사를 제어할지 한 번 물어보면 
 ## 작은 터치스크린을 벽걸이 디스플레이로 쓰기 {#use-a-small-touch-screen-as-a-wall-display}
 
 일등 항해사를 제어하기만 하는 컴퓨터는 벽 보기를 표시할 수 있습니다. 전체 화면, 카드 옆의 대기 중·작업 중 작업, 더 큰 버튼, 계속 켜져 있는 디스플레이입니다.
-설정 → 모양 → 벽 보기에서 켜거나, 표준 입력에서 링크를 읽는 `infinitary join --wall`로 참여하세요.
+설정 → 모양 → 벽 보기에서 켜거나, 표준 입력에서 링크를 읽는 `infinitary join --wall`로 참여하세요. 작은 화면을 더 작은 크기로 시작하려면 `--size=90`을 덧붙이세요.
 같은 곳에서 끄면 일반 창으로 돌아옵니다.
 
 ## 여러 일등항해사 두기 {#keep-several-first-mates}

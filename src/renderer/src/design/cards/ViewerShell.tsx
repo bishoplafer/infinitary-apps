@@ -174,7 +174,7 @@ export function ViewerShell({
             // the left, or the app's own at the right.
             padding:
               thisDesktop().windowControls === "app"
-                ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 var(--space-4)`
+                ? `0 ${WINDOW_CONTROLS_CLEARANCE} 0 var(--space-4)`
                 : `0 var(--space-4) 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
             WebkitAppRegion: "drag",
           } as React.CSSProperties

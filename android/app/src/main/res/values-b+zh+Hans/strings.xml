@@ -2033,6 +2033,7 @@
     <string name="devicesJoinSetUpUnread">还找不到这台电脑的地址。请检查它是否已连接网络；Infinitary 稍后会再找一次。</string>
     <string name="devicesJoinSetUpWaiting">正在等待你大副的电脑添加这台电脑。之后这个窗口会自己打开你的大副。</string>
     <string name="devicesJoinShows">%2$s 会显示你的大副。它的卡片、任务和对话都留在那台 %1$s 上。</string>
+    <string name="devicesJoinSizeUsage">与 --wall 一起使用时，--size 设置墙面视图的大小：%1$s。小屏幕用 90 读起来舒适。</string>
     <string name="devicesJoinStaysBeside">这里运行着一个在此窗口之外启动的大副。要从此窗口加入另一台电脑，请先停止它。</string>
     <string name="devicesJoinTakeWork">为它接工作</string>
     <string name="devicesJoinTryAgain">重试</string>

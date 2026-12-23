@@ -6,26 +6,30 @@ import { JoinedHome } from "@core/devices/joinedHome";
 import { hostPlatform } from "@core/platform";
 import { COMPUTER } from "@shared/deviceNames";
 import { parsePairingLink } from "@shared/devices";
-import { DEFAULT_APPEARANCE, DEFAULT_LAYOUT } from "@shared/preferences";
+import * as m from "@shared/i18n/messages.generated";
+import { DEFAULT_APPEARANCE, DEFAULT_LAYOUT, UI_SIZES, type UiSize } from "@shared/preferences";
 import { lockHolder, processAlive } from "./runCommand";
 import { commandWords } from "./workCommand";
 
 /**
- * `infinitary join [--wall]` (docs/view.md, "The wall view"): joins this
+ * `infinitary join [--wall [--size=N]]` (docs/view.md, "The wall view"): joins this
  * computer to another's first mate as a view that only controls, with the
  * link read from standard input so it never stands in a command line, a file
  * or this command's output. The link is the one the other computer's
  * `infinitary link` prints. It starts nothing and opens no window; the app
  * opened afterwards shows that first mate. `--wall` also turns the wall view
- * on in this computer's own look.
+ * on in this computer's own look, and `--size` sets that look's Size.
  */
 
 export const JOIN_WORDS = {
-  usage: [
-    "Usage: infinitary join [--wall] < link",
-    `Reads one link from standard input, made by infinitary link on another ${COMPUTER.one}, and joins that first mate as a view that can take work off.`,
-    "With --wall, it also turns on the wall view: the full screen, larger controls and the display kept awake.",
-  ],
+  get usage() {
+    return [
+      "Usage: infinitary join [--wall [--size=N]] < link",
+      `Reads one link from standard input, made by infinitary link on another ${COMPUTER.one}, and joins that first mate as a view that can take work off.`,
+      "With --wall, it also turns on the wall view: the full screen, larger controls and the display kept awake.",
+      m.devicesJoinSizeUsage({ sizes: UI_SIZES.join(", ") }),
+    ];
+  },
   noLink: [
     "No link came on standard input.",
     "Pipe the link in, as in: infinitary join --wall < link",
@@ -51,12 +55,19 @@ export function joinCommand(argv: readonly string[], defaultApp: boolean): strin
   return words?.[0] === "join" ? words.slice(1) : null;
 }
 
-export type JoinAsked = { wall: boolean };
+export type JoinAsked = { wall: boolean; size?: UiSize };
 
 /** What the words ask, or null when one is unknown or said twice. */
 export function joinAsked(words: readonly string[]): JoinAsked | null {
-  if (words.some((word) => word !== "--wall") || words.length > 1) return null;
-  return { wall: words.includes("--wall") };
+  const asked: JoinAsked = { wall: false };
+  for (const word of words) {
+    // One word, `--size=90`: Chromium reads a value apart from its switch as a file.
+    const size = UI_SIZES.find((value) => word === `--size=${value}`);
+    if (word === "--wall" && !asked.wall) asked.wall = true;
+    else if (size !== undefined && asked.size === undefined) asked.size = size;
+    else return null;
+  }
+  return asked.size !== undefined && !asked.wall ? null : asked;
 }
 
 export type JoinOutput = { code: number; out: string; error: string };
@@ -129,7 +140,11 @@ export async function runJoinCommand(
   }
   if (asked.wall)
     new JoinedHome(joinedDir, () => {}).setLook({
-      appearance: { ...DEFAULT_APPEARANCE, wallView: true },
+      appearance: {
+        ...DEFAULT_APPEARANCE,
+        wallView: true,
+        ...(asked.size === undefined ? {} : { size: asked.size }),
+      },
       layout: DEFAULT_LAYOUT,
     });
   return { code: 0, out: lines(JOIN_WORDS.joined), error: "" };

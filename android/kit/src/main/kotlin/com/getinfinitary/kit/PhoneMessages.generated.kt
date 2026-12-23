@@ -1869,6 +1869,7 @@ object PhoneMessages {
     fun `devicesJoinSetUpUnread`(): String = PhoneWords.format("devicesJoinSetUpUnread", listOf())
     fun `devicesJoinSetUpWaiting`(): String = PhoneWords.format("devicesJoinSetUpWaiting", listOf())
     fun `devicesJoinShows`(`computer`: String, `here`: String): String = PhoneWords.format("devicesJoinShows", listOf(`computer`, `here`))
+    fun `devicesJoinSizeUsage`(`sizes`: String): String = PhoneWords.format("devicesJoinSizeUsage", listOf(`sizes`))
     fun `devicesJoinStaysBeside`(): String = PhoneWords.format("devicesJoinStaysBeside", listOf())
     fun `devicesJoinTakeWork`(): String = PhoneWords.format("devicesJoinTakeWork", listOf())
     fun `devicesJoinTryAgain`(): String = PhoneWords.format("devicesJoinTryAgain", listOf())

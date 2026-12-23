@@ -419,9 +419,12 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 
 - **What it draws.**
   The window goes full screen and the side rails hold one panel: the Tasks panel (`now`), whose Waiting and Working rows stand on the left beside the card stack, whatever other placements the look keeps (`wallRails`, `src/renderer/src/app/wallLayout.ts`).
+  The panel is open unless the person folded it (`railStore.openByDefault`).
+  The card stack and the message box centre in the width right of it, with no empty rail mirrored on the right, so both stand beside it at 1024 x 600 (`--stage-centre`, `src/renderer/src/design/styles.css`).
   It is the same App, the same card stack and the same Tasks panel as any window, reached through the same `ViewBackend`; only the arrangement changes, as Android's `PhoneLayout.wide` arranges the same parts beside each other on a wide screen.
 - **Large controls.**
   Every button, switch, tab, link, field and summary is at least 48 px tall, and a button at least 48 px wide, in the window (`html[data-wall]`, `src/renderer/src/design/styles.css`) and in each frame, which gets the same rule with its theme sheet (`WALL_FRAME_RULE`, `FrameMount`).
+  Where the app draws the window's own buttons, the top bar keeps their larger width clear.
 - **Awake.**
   While it is on, the display is kept awake and full screen is held (`followWallView`, `src/main/wallView.ts`); switching it off releases both.
 - **Keyboard.**
