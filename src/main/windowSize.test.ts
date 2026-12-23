@@ -5,7 +5,7 @@ import {
   type UiSize,
 } from "@shared/preferences";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { type SizeDoor, sizeCommands } from "./windowSize";
+import { followWindowSize, type SizeDoor, sizeCommands } from "./windowSize";
 
 /** A door that saves each write a moment later, as the core does once its queue reaches it. */
 function door(size?: ShellPreferences["appearance"]["size"]) {
@@ -17,11 +17,17 @@ function door(size?: ShellPreferences["appearance"]["size"]) {
   const dispatch = vi.fn<SizeDoor["dispatch"]>(async (channel, args) => {
     writes.push([channel, ...args]);
     await new Promise((resolve) => setTimeout(resolve, 1));
-    preferences = { ...preferences, appearance: args[0] as ShellPreferences["appearance"] };
+    preferences = {
+      ...preferences,
+      appearance: args[0] as ShellPreferences["appearance"],
+    };
     return args[0];
   });
   return {
-    door: { preferences: { get: () => preferences }, dispatch } satisfies SizeDoor,
+    door: {
+      preferences: { get: () => preferences },
+      dispatch,
+    } satisfies SizeDoor,
     writes,
     dispatch,
     size: () => preferences.appearance.size,
@@ -50,7 +56,10 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     await settled();
     expect(at.writes).toEqual([
-      ["inf:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
+      [
+        "inf:settings:appearance:set",
+        { theme: "light", washStrength: 37, size: 110 },
+      ],
     ]);
   });
 
@@ -62,13 +71,15 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     size["size.larger"]();
     await settled();
-    expect(at.writes.map((write) => (write[1] as { size: number }).size)).toEqual([110, 125, 150]);
+    expect(
+      at.writes.map((write) => (write[1] as { size: number }).size),
+    ).toEqual([110, 125, 150]);
     size["size.smaller"]();
     size["size.reset"]();
     await settled();
-    expect(at.writes.map((write) => (write[1] as { size: number }).size)).toEqual([
-      110, 125, 150, 125, 100,
-    ]);
+    expect(
+      at.writes.map((write) => (write[1] as { size: number }).size),
+    ).toEqual([110, 125, 150, 125, 100]);
   });
 
   it("write nothing at either end, and a refused write leaves the next press working", async () => {
@@ -84,7 +95,9 @@ describe("the size keys, View menu and command search", () => {
     size["size.reset"]();
     await settled();
     expect(at.dispatch).not.toHaveBeenCalled();
-    at.dispatch.mockRejectedValueOnce(new Error("Infinitary is still starting."));
+    at.dispatch.mockRejectedValueOnce(
+      new Error("Infinitary is still starting."),
+    );
     size["size.larger"]();
     size["size.larger"]();
     await settled();
@@ -95,7 +108,10 @@ describe("the size keys, View menu and command search", () => {
   // #430 asked for 90% and 80% below 100%; the approved plan's rule: each
   // step moves to the neighbouring size in one ordered list and holds at its
   // ends, and reset returns to 100. Typed by hand, never read from UI_SIZES.
-  const STEPS: Record<UiSize, Record<"size.larger" | "size.smaller" | "size.reset", UiSize>> = {
+  const STEPS: Record<
+    UiSize,
+    Record<"size.larger" | "size.smaller" | "size.reset", UiSize>
+  > = {
     80: { "size.larger": 90, "size.smaller": 80, "size.reset": 100 },
     90: { "size.larger": 100, "size.smaller": 80, "size.reset": 100 },
     100: { "size.larger": 110, "size.smaller": 90, "size.reset": 100 },
@@ -112,8 +128,56 @@ describe("the size keys, View menu and command search", () => {
         sizeCommands(at.door)[command as keyof (typeof STEPS)[UiSize]]();
         await settled();
         expect(at.size(), `${command} from ${from}`).toBe(to);
-        expect(at.dispatch, `${command} from ${from}`).toHaveBeenCalledTimes(to === from ? 0 : 1);
+        expect(at.dispatch, `${command} from ${from}`).toHaveBeenCalledTimes(
+          to === from ? 0 : 1,
+        );
       }
     }
+  });
+});
+
+describe("the window's floor", () => {
+  // Intent: the smallest window scales with the Size zoom (90% gives 864 x 576).
+  const window = (size: number) => {
+    const win = {
+      webContents: {
+        getZoomFactor: () => 1,
+        setZoomFactor: vi.fn(),
+        on: vi.fn(),
+      },
+      setMinimumSize: vi.fn(),
+      once: vi.fn(),
+    };
+    followWindowSize(
+      win as never,
+      {
+        get: () => ({ appearance: { size } }),
+        subscribe: () => () => {},
+      } as never,
+      true,
+    );
+    return win;
+  };
+
+  it("follows the Size at the start, and the overlay keeps none", () => {
+    expect(window(90).setMinimumSize).toHaveBeenCalledWith(864, 576);
+    expect(window(150).setMinimumSize).toHaveBeenCalledWith(1440, 960);
+    const overlay = {
+      webContents: {
+        getZoomFactor: () => 1,
+        setZoomFactor: vi.fn(),
+        on: vi.fn(),
+      },
+      setMinimumSize: vi.fn(),
+      once: vi.fn(),
+    };
+    followWindowSize(
+      overlay as never,
+      {
+        get: () => ({ appearance: { size: 90 } }),
+        subscribe: () => () => {},
+      } as never,
+    );
+    expect(overlay.setMinimumSize).not.toHaveBeenCalled();
   });
 });
