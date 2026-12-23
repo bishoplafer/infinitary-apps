@@ -18,6 +18,13 @@ import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
 import type { MacUpdateDriver } from "./macUpdates";
 import { BUILDS_URL } from "./releaseBuilds";
 import { publicBuildsUrl } from "./releaseSource";
+
+// These tests describe a build that offers updates; the fork's own packaging/release-source.json turns that off, and its own test below passes the option.
+vi.mock("./releaseSource", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./releaseSource")>()),
+  OFFERS_UPDATES: true,
+}));
+
 import type { RootUpdater } from "./rootUpdater";
 import {
   buildDownloadUrl,
