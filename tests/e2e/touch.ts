@@ -13,7 +13,9 @@ export async function touchscreen(page: Page) {
   const swipe = async (from: Finger, dx: number, dy: number, steps = 10) => {
     await send("touchStart", [from]);
     for (let step = 1; step <= steps; step++)
-      await send("touchMove", [{ x: from.x + (dx * step) / steps, y: from.y + (dy * step) / steps }]);
+      await send("touchMove", [
+        { x: from.x + (dx * step) / steps, y: from.y + (dy * step) / steps },
+      ]);
     await send("touchEnd", []);
   };
   const tap = async (target: Locator) => {

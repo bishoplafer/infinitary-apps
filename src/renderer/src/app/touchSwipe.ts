@@ -65,7 +65,11 @@ export function listenForSwipes(root: HTMLElement, onSwipe: (step: 1 | -1) => vo
     const from = start;
     start = undefined;
     if (!from || !touch) return;
-    heard({ dx: touch.screenX - from.x, dy: touch.screenY - from.y, ms: event.timeStamp - from.at });
+    heard({
+      dx: touch.screenX - from.x,
+      dy: touch.screenY - from.y,
+      ms: event.timeStamp - from.at,
+    });
   };
   const cancel = () => {
     start = undefined;

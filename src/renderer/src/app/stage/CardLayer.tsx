@@ -71,7 +71,6 @@ import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
 import type { ViewerDemo } from "../../design/cards/PictureViewer";
 import { CARD_MAX_HEIGHT } from "../../design/cards/ResponseCard";
 import { focusWithRing } from "../../design/focus";
-import { listenForSwipes } from "../touchSwipe";
 import { isCardOverlayPage } from "../../overlay/overlayPage";
 import {
   FRAME_WATCHDOG_INTERVAL_MS,
@@ -105,6 +104,7 @@ import {
 } from "../stack";
 import { cardsPutAside } from "../stackActions";
 import { useShellStore } from "../store";
+import { listenForSwipes } from "../touchSwipe";
 import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";

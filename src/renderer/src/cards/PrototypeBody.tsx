@@ -41,11 +41,11 @@ import {
 import { themeFrameStyle } from "../app/colorTheme";
 import { available } from "../app/focusRecovery";
 import { fontFrameStyle, useFontsDrawn } from "../app/fonts";
+import { SWIPE_EVENT } from "../app/touchSwipe";
 import { Button } from "../design";
 import type { ViewerLog } from "../design/cards/LogReader";
 import type { ViewerDemo } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
-import { SWIPE_EVENT } from "../app/touchSwipe";
 import { useFrameController } from "../plugins/frames/FrameMount";
 import { windowGesture } from "../plugins/frames/frameActivation";
 import type {

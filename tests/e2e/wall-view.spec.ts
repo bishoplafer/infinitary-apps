@@ -19,7 +19,9 @@ import { type Finger, touchscreen } from "./touch";
  * window's buttons stay on the screen.
  */
 
-async function home(moreCards: { id: string; title: string; body: string }[] = []): Promise<LaunchedApp> {
+async function home(
+  moreCards: { id: string; title: string; body: string }[] = [],
+): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-wall-home-");
   const db = openDatabase(dir);
   new CardStore(db).upsert({
