@@ -181,9 +181,8 @@ test("the wall view shows Tasks beside the card until the person folds it", asyn
 });
 
 /**
- * The captain's report on a 7-inch touch screen (INAF-11): "I can scroll using
- * touch, but not swipe through cards", and the "N new" mark could not be
- * touched.
+ * A reported fault on a small touch screen: touch scrolled a card but could not
+ * swipe to the next one, and "N new" has to answer a tap.
  */
 test("a finger swipes between cards in the wall view and taps N new", async () => {
   const opened: LaunchedApp[] = [];
