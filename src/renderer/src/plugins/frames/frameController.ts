@@ -170,6 +170,8 @@ export type FrameMountSpec = {
    * no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
+  /** A finger travelled across the body (`FRAME_SWIPE_SCRIPT`); a mount without it hears none. */
+  onSwipe?: (travel: { dx: number; dy: number; ms: number }) => void;
   /**
    * The task keys a card body or a task's record writes that name recorded
    * tasks (FI3-594, FI3-1271): pushed to every document after its `ready`
@@ -733,6 +735,7 @@ export class FrameController {
           this.spec.onEscape ||
           this.spec.onExpand ||
           this.spec.onSound ||
+          this.spec.onSwipe ||
           this.spec.addresses
         ) {
           this.port.post({
@@ -742,6 +745,7 @@ export class FrameController {
             escape: this.spec.onEscape !== undefined,
             ...(this.spec.onExpand ? { expand: true as const } : {}),
             ...(this.spec.onSound ? { sound: true as const } : {}),
+            ...(this.spec.onSwipe ? { swipe: true as const } : {}),
             ...(this.spec.addresses ? { addresses: true as const } : {}),
           });
         }
@@ -894,6 +898,9 @@ export class FrameController {
         return;
       case "escape":
         if (message.document === this.documentId) this.spec.onEscape?.();
+        return;
+      case "swipe":
+        if (message.document === this.documentId) this.spec.onSwipe?.(message);
         return;
       case "link":
         this.spec.onLink?.(message.href);

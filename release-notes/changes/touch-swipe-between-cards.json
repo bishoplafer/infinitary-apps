@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "touch-swipe-between-cards",
+      "kind": "feature",
+      "title": "Swipe between cards on a touch screen",
+      "body": "On a computer with a touch screen, including one showing the wall view, a sideways swipe across a card now goes to the next or previous one. Scrolling, pinching, tapping and the arrow buttons work as before, and a row that scrolls sideways inside a card still scrolls.",
+      "area": "cards",
+      "noPicture": "A swipe changes nothing that is drawn, so a still picture shows no difference.",
+      "noDocsSite": "The docs site does not list the ways to move between cards.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

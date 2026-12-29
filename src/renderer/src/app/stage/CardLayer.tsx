@@ -71,6 +71,7 @@ import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
 import type { ViewerDemo } from "../../design/cards/PictureViewer";
 import { CARD_MAX_HEIGHT } from "../../design/cards/ResponseCard";
 import { focusWithRing } from "../../design/focus";
+import { listenForSwipes } from "../touchSwipe";
 import { isCardOverlayPage } from "../../overlay/overlayPage";
 import {
   FRAME_WATCHDOG_INTERVAL_MS,
@@ -540,6 +541,12 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // The entries on the stage. A new selection keeps the drawing the captain
   // sees, measured now, until the shown entry is ready.
   const shellRef = useRef<HTMLDivElement>(null);
+  // The pager's step, while the pager stands: a finger's swipe takes it too.
+  const swipe = useRef<((dir: 1 | -1) => void) | undefined>(undefined);
+  const hearSwipes = useCallback(
+    (layer: HTMLDivElement) => listenForSwipes(layer, (dir) => swipe.current?.(dir)),
+    [],
+  );
   const lastShown = useRef<{ entry: StackEntry; view: EntryView } | null>(null);
   const shownCorner = useRef<{ id: string; lent: Lent } | null>(null);
   const [slots, setSlots] = useState(emptySlots<Frozen>);
@@ -1255,6 +1262,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (dir === 1) nextCard();
     else prevCard();
   };
+  swipe.current = shown.length > 1 && !listing && !conversationOn ? page : undefined;
   // "N new" is a jump: the stage crossfades and the number changes at once.
   const showNew = () => {
     const to = newCardIndex(shown, unreadIndex, unreadCardIds, newPass);
@@ -1487,6 +1495,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       <div
         // The layer is the stack's while a card is up; once the stack empties
         // it only holds the last drawing as it drops away.
+        ref={hearSwipes}
         data-card-layer={card ? "" : undefined}
         data-card-layer-leaving={card ? undefined : ""}
         data-thread-home={layerView.home}

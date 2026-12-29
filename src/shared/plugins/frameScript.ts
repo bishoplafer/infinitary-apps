@@ -23,6 +23,7 @@ import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
+import { FRAME_SWIPE_SCRIPT } from "./frameSwipeScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
 import { READ_VALUE_DECODER } from "./readTransfer";
@@ -248,7 +249,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
   var addresses = { on: false };
-  var caps = { pictures: false, escape: false, expand: false, sound: false };
+  var caps = { pictures: false, escape: false, expand: false, sound: false, swipe: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
   // A hook in another spelling of the app's code names - Firstmate 3000's
@@ -541,6 +542,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       caps.escape = data.escape === true;
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
+      caps.swipe = data.swipe === true;
       addresses.on = data.addresses === true;
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
@@ -755,6 +757,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
 ${FRAME_PRESS_SCRIPT}
+${FRAME_SWIPE_SCRIPT}
 ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
@@ -1015,4 +1018,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-wrWk1RaCRv9y9hnvSYxr47Rcb+PQZ9uMGNnsId6ApDI=";
+export const FRAME_BRIDGE_SHA256 = "sha256-dqnho7uROK2Jv+jcokQq7a3nqzwzJ92abYVkvd8LPHo=";

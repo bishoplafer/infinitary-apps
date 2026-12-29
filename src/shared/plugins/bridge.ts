@@ -592,6 +592,15 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({ fm: fmMarker, type: z.literal("asking"), document: z.string(), asking: z.boolean() }),
   /** An Escape nothing in a card body used: the body asks to be left for its card. */
   z.object({ fm: fmMarker, type: z.literal("escape"), document: z.string() }),
+  /** How far one finger travelled across a card body, on the screen (./frameSwipeScript.ts). */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("swipe"),
+    document: z.string(),
+    dx: z.number(),
+    dy: z.number(),
+    ms: z.number(),
+  }),
   z.object({
     fm: fmMarker,
     type: z.literal("task"),
@@ -844,6 +853,7 @@ export type HostMessage =
    * The keys the host hears from this document: its pictures, and an Escape that leaves it.
    * `expand`: the host opens a part full screen when the part asks (`inf.expand`).
    * `sound`: the host plays a sound clip in the card's strip, so the bridge draws its Listen button.
+   * `swipe`: the host pages its cards by a finger swiped sideways, so the bridge reports one.
    * `addresses`: the document is a card's body, whose addresses written as words the bridge links (INF-7045).
    */
   | {
@@ -853,6 +863,7 @@ export type HostMessage =
       escape: boolean;
       expand?: true;
       sound?: true;
+      swipe?: true;
       addresses?: true;
     }
   /** A part that opened full screen is back: its state as the full-screen copy left it, as JSON. */

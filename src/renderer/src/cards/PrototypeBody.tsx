@@ -45,6 +45,7 @@ import { Button } from "../design";
 import type { ViewerLog } from "../design/cards/LogReader";
 import type { ViewerDemo } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
+import { SWIPE_EVENT } from "../app/touchSwipe";
 import { useFrameController } from "../plugins/frames/FrameMount";
 import { windowGesture } from "../plugins/frames/frameActivation";
 import type {
@@ -732,6 +733,13 @@ function cardFrameSpec(
               ),
           }
         : {}),
+    // The card stage hears it from the frame's place in the page.
+    onSwipe: ({ dx, dy, ms }) => {
+      if (admitted())
+        frameRef.current?.dispatchEvent(
+          new CustomEvent(SWIPE_EVENT, { bubbles: true, detail: { dx, dy, ms } }),
+        );
+    },
     // An Escape the body did not use leaves it for its card, ringed, from
     // where the reading keys scroll it and Tab goes back in.
     onEscape: () =>

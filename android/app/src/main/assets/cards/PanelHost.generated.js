@@ -282548,6 +282548,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({ fm: fmMarker, type: literal("asking"), document: string(), asking: boolean() }),
     /** An Escape nothing in a card body used: the body asks to be left for its card. */
     object({ fm: fmMarker, type: literal("escape"), document: string() }),
+    /** How far one finger travelled across a card body, on the screen (./frameSwipeScript.ts). */
+    object({
+      fm: fmMarker,
+      type: literal("swipe"),
+      document: string(),
+      dx: number(),
+      dy: number(),
+      ms: number()
+    }),
     object({
       fm: fmMarker,
       type: literal("task"),
@@ -284944,6 +284953,40 @@ ${FRAME_TAG_SCRIPT}
     }
   };
 `;
+  const FRAME_SWIPE_SCRIPT = `  var swipe = null;
+  function scrollsSideways(element) {
+    for (var at = element; at && at.nodeType === 1; at = at.parentElement) {
+      if (at.scrollWidth > at.clientWidth && /auto|scroll/.test(getComputedStyle(at).overflowX)) return true;
+    }
+    return false;
+  }
+  window.addEventListener("touchstart", function (event) {
+    swipe = null;
+    var target = event.target;
+    if (!caps.swipe || !event.isTrusted || event.touches.length !== 1 || !target || target.nodeType !== 1) return;
+    if (target.closest(PRESS_OWN) || takesOwnTouches(target) || scrollsSideways(target)) return;
+    var touch = event.touches[0];
+    swipe = { x: touch.screenX, y: touch.screenY, at: event.timeStamp, selection: String(getSelection()) };
+  }, { passive: true, capture: true });
+  window.addEventListener("touchmove", function (event) {
+    if (!swipe) return;
+    if (event.touches.length !== 1 || event.defaultPrevented) { swipe = null; return; }
+    var dx = Math.abs(event.touches[0].screenX - swipe.x);
+    if (dx > 10 && dx > Math.abs(event.touches[0].screenY - swipe.y)) pressMoved();
+  }, { passive: true });
+  window.addEventListener("touchend", function (event) {
+    var from = swipe;
+    swipe = null;
+    if (!from || !event.isTrusted || event.defaultPrevented || !event.changedTouches[0]) return;
+    var selection = String(getSelection());
+    if (selection && selection !== from.selection) return;
+    var touch = event.changedTouches[0];
+    var dx = touch.screenX - from.x;
+    var dy = touch.screenY - from.y;
+    if (Math.abs(dx) > 10) post({ type: "swipe", document: documentId, dx: dx, dy: dy, ms: event.timeStamp - from.at });
+  }, { passive: true });
+  window.addEventListener("touchcancel", function () { swipe = null; }, { passive: true });
+`;
   const FRAME_VISUAL_SCRIPT = `
   var visual = { on: false, mode: "off", vim: false, page: 400, a: null, c: null, goal: null, caret: null, cursor: null, kept: null, clicked: null, typingFrom: null, typingField: null };
   var VISUAL_ANY = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", Home: "first", End: "last", PageUp: "page-up", PageDown: "page-down" };
@@ -285794,7 +285837,7 @@ ${FRAME_TAG_SCRIPT}
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
   var addresses = { on: false };
-  var caps = { pictures: false, escape: false, expand: false, sound: false };
+  var caps = { pictures: false, escape: false, expand: false, sound: false, swipe: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
   // A hook in another spelling of the app's code names - Firstmate 3000's
@@ -286087,6 +286130,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       caps.escape = data.escape === true;
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
+      caps.swipe = data.swipe === true;
       addresses.on = data.addresses === true;
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
@@ -286300,6 +286344,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
 ${FRAME_PRESS_SCRIPT}
+${FRAME_SWIPE_SCRIPT}
 ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
@@ -286554,7 +286599,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-wrWk1RaCRv9y9hnvSYxr47Rcb+PQZ9uMGNnsId6ApDI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-dqnho7uROK2Jv+jcokQq7a3nqzwzJ92abYVkvd8LPHo=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -298533,7 +298578,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
           if (this.spec.markup !== void 0)
             this.port.post({ fm: V, type: "markup", html: this.spec.markup });
-          if (this.spec.onImage || this.spec.onEscape || this.spec.onExpand || this.spec.onSound || this.spec.addresses) {
+          if (this.spec.onImage || this.spec.onEscape || this.spec.onExpand || this.spec.onSound || this.spec.onSwipe || this.spec.addresses) {
             this.port.post({
               fm: V,
               type: "keys",
@@ -298541,6 +298586,7 @@ ${FRAME_KEYBOARD_SCRIPT}
               escape: this.spec.onEscape !== void 0,
               ...this.spec.onExpand ? { expand: true } : {},
               ...this.spec.onSound ? { sound: true } : {},
+              ...this.spec.onSwipe ? { swipe: true } : {},
               ...this.spec.addresses ? { addresses: true } : {}
             });
           }
@@ -298660,6 +298706,9 @@ ${FRAME_KEYBOARD_SCRIPT}
           return;
         case "escape":
           if (message.document === this.documentId) this.spec.onEscape?.();
+          return;
+        case "swipe":
+          if (message.document === this.documentId) this.spec.onSwipe?.(message);
           return;
         case "link":
           this.spec.onLink?.(message.href);
