@@ -1,5 +1,6 @@
 import { cardCornerOf } from "@shared/cardLeave";
 import { CARD_REPLY_MAX_CHARS, type Card, TURN_IMAGES_MAX } from "@shared/cards";
+import { endedLineOf } from "@shared/endedCard";
 import { PANEL_OPEN_CARDS_MAX } from "@shared/plugins/panelCards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIntakeStore } from "../attachments/intake";
@@ -53,6 +54,28 @@ describe("applyCards", () => {
     const { cards, cardIndex } = useShellStore.getState();
     expect(cards.map((item) => item.id)).toEqual(["new", "active"]);
     expect(shownCard(cards, cardIndex)?.id).toBe("active");
+  });
+
+  // The captain approved that an ended card's thread hides; its ended line must still be seen.
+  it("opens a collapsed thread when its card ends, and keeps it collapsed after", () => {
+    const open = card({ id: "a", status: "ready" });
+    const ended = {
+      ...open,
+      ended: {
+        by: "firstmate",
+        reason: "The work is done",
+        at: 0,
+        ...endedLineOf("firstmate", "The work is done"),
+      },
+    } as const;
+    resetShell();
+    useShellStore.getState().applyCards([open]);
+    useShellStore.getState().closeThread("a");
+    useShellStore.getState().applyCards([ended]);
+    expect(useShellStore.getState().closedThreadIds).toEqual([]);
+    useShellStore.getState().closeThread("a");
+    useShellStore.getState().applyCards([ended]);
+    expect(useShellStore.getState().closedThreadIds).toEqual(["a"]);
   });
 });
 

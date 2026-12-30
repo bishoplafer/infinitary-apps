@@ -150,6 +150,8 @@ When its author ends a card the user has seen, the thread opens beside it with o
 Under it sits a small secondary `Close card` button, a Tab stop, which closes the card as the footer's Close does.
 No waiting line follows it, and the line is never saved on the thread: the card's past view reads "Withdrawn by its author".
 The line sits among the messages by when the card ended, so a line written after it, such as the one below naming the work the reply started, reads under it.
+An ended card's thread collapses as an open card's does, and a card that ends opens its collapsed thread.
+Collapsed with no message, its latest line reads `app` and the ended line, with no count.
 
 ## The line naming the work a reply started
 

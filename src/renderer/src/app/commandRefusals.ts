@@ -515,7 +515,8 @@ const REFUSALS: Readonly<
     if (entry?.browserTaskId !== undefined && facts.browserReply) return null;
     if (!entry || isHeldEntry(entry) || !cardTakesReplies(entry))
       return m.refuseThisCardTakesNoReply();
-    return (s.threads[entry.id]?.length ?? 0) + (s.replyNotes?.[entry.id]?.length ?? 0) > 0
+    return entry.ended ||
+      (s.threads[entry.id]?.length ?? 0) + (s.replyNotes?.[entry.id]?.length ?? 0) > 0
       ? null
       : m.refuseThisCardHasNoThreadYet();
   },

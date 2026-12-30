@@ -1,4 +1,5 @@
 import type { Card, CardMessage } from "@shared/cards";
+import { endedLineOf } from "@shared/endedCard";
 import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import type { TaskView } from "@shared/tasks";
@@ -680,6 +681,19 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.thread", { ...threaded, cards: [] }, CLEAR)).toBe(
       "No card is shown",
     );
+  });
+
+  // The captain approved that an ended card's thread hides, and its app line is a line of it.
+  it("shows or hides an ended card's thread that has only its app line", () => {
+    const ended = {
+      by: "firstmate",
+      reason: "The work is done",
+      at: 0,
+      ...endedLineOf("firstmate", "The work is done"),
+    } as const;
+    expect(
+      commandRefusal("cards.thread", { ...HOME, cards: [card("a", { ended })] }, CLEAR),
+    ).toBeNull();
   });
 
   // INF-4578's approved direction A: Command-backslash opens or folds the

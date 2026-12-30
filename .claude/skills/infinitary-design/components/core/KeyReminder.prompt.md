@@ -16,7 +16,7 @@ Last, `--space-3` after, "press it once and this stops" at `--text-xs` / `--fg-3
 It has no accent: nothing on it waits for a press.
 
 **When it shows and goes.**
-Only a pointer's click shows it; Enter or Space on a button, a command's own key and command search never do, and a control with no key shows nothing.
+Only the click of a mouse or a pen shows it; a finger's tap, Enter or Space on a button, a command's own key and command search never do, and a control with no key shows nothing.
 It shows for `--hold-key-reminder` (5 seconds), then goes; any key or another press takes it away at once, a press inside a panel's page included, and a click on another control with a key shows that one instead.
 It fades in as an in-place fade does, opacity only over `--dur-fast` on `--ease-out`, and when its time is up it fades out the same way; a key or a press still takes it away at once.
 Reduced motion makes both a cut.
