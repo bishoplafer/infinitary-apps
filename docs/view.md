@@ -444,7 +444,9 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 - **Keyboard.**
   The readings take no input, and the card stack is the window's own, in its Tab order and arrows (`docs/keyboard.md`).
 - **Smallest window.**
-  The smallest window scales with the Size (`smallestWindowAt`, `src/shared/smallestWindow.ts`), so a 90% Size on a 1024 x 600 screen is no larger than 864 x 576.
+  The wall view has none, so its window is the size of its screen at any Size, down to 1024 x 600 and below (`smallestMainWindow`, `src/main/wallView.ts`).
+  Any other main window's smallest size scales with the Size (`smallestWindowAt`, `src/shared/smallestWindow.ts`), 864 x 576 at 90%.
+  On Linux under Wayland, Electron adds 32 x 42 px to a window's smallest size, maximized and full screen too, so an ordinary window at 90% is at least 618 px tall there.
 - **Leaving.**
   Wall view off in Settings -> Appearance, or leaving the first mate, returns the ordinary window.
 
