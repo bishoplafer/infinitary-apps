@@ -458,7 +458,7 @@ The first mate's last answer, the notices and the voice lines stay above it.
   A 1.5 s pause after speech ends it too, as do 8 s with nothing said; the 20-minute guard stays.
   The pause is heard by the speech detector a call uses, in the computer's main process (`src/main/voice/talkEar.ts`, `inf:voice:listen`).
 - **Check, then send.**
-  The words show for 3 seconds with Cancel, then go as a message of their own through the send path the box uses.
+  The words show for 3 seconds with Cancel, in the place of the button and the card pager so the card above keeps its height, then go as a message of their own through the send path the box uses.
   Nothing waiting in the hidden box, such as a draft or an attachment, goes with them.
   A send that does not leave keeps the words above the button, with Send again.
   Leaving the wall view during the 3 seconds puts the words in the box instead.

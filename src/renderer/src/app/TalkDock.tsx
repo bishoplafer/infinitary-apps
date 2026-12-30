@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import { type ReactNode, type RefObject, useEffect, useState } from "react";
+import { type CSSProperties, type ReactNode, type RefObject, useEffect, useState } from "react";
 import { callOn, useCallStore } from "../call/callController";
 import { Button } from "../design";
 import { CallButton, CallRow } from "../design/voice/CallControls";
@@ -38,7 +38,17 @@ function useNoMicrophone(): boolean {
   return none;
 }
 
-function Panel({ title, words, children }: { title: string; words: string; children: ReactNode }) {
+function Panel({
+  title,
+  words,
+  children,
+  style,
+}: {
+  title: string;
+  words: string;
+  children: ReactNode;
+  style?: CSSProperties;
+}) {
   return (
     <div
       data-talk-words=""
@@ -53,6 +63,7 @@ function Panel({ title, words, children }: { title: string; words: string; child
         background: "var(--bg-1)",
         border: "1px solid var(--line-2)",
         borderRadius: "var(--radius-m)",
+        ...style,
       }}
     >
       <div style={{ flex: "1 1 16rem", minWidth: 0, display: "flex", flexDirection: "column" }}>
@@ -78,8 +89,8 @@ function Panel({ title, words, children }: { title: string; words: string; child
 }
 
 /**
- * The wall view's message box: the card pager and one Talk button, with Talk's
- * words above them before they go (docs/composer.md, "Talk in the wall view"). `notices` are
+ * The wall view's message box: the card pager and one Talk button, whose place
+ * Talk's words take while they wait to go (docs/composer.md, "Talk in the wall view"). `notices` are
  * the lines the typed box hangs under itself.
  */
 export function TalkDock({
@@ -119,7 +130,8 @@ export function TalkDock({
     return () => window.removeEventListener("keydown", drop, true);
   }, [droppable, recordingMain, abandonRecording, cancelTalk]);
 
-  const busy = !recording && (transcribing || talk?.kind === "check");
+  const checking = talk?.kind === "check" ? talk.words : null;
+  const busy = !recording && (transcribing || checking !== null);
   // On a call the first mate already hears the microphone.
   const unavailable = held || onCall || busy || (noMicrophone && !recording);
 
@@ -136,13 +148,6 @@ export function TalkDock({
       }}
     >
       {notices}
-      {talk?.kind === "check" && (
-        <Panel title={m.talkSending()} words={talk.words}>
-          <Button variant="secondary" size="lg" onClick={cancelTalk}>
-            {m.talkCancel()}
-          </Button>
-        </Panel>
-      )}
       {talk?.kind === "unsent" && (
         <Panel title={m.talkNotSent()} words={talk.words}>
           <Button variant="ghost" size="lg" onClick={cancelTalk}>
@@ -161,29 +166,55 @@ export function TalkDock({
       {call.face && <CallRow call={call.face} mutedWords={call.mutedWords} />}
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
         {/* With no card to step between it takes no room, not even a gap. */}
-        <div ref={offerPagerSlot} data-talk-pager="" style={{ display: "contents" }} />
-        <Button
-          data-talk-button=""
-          variant={recording ? "secondary" : "primary"}
-          size="lg"
-          disabled={unavailable}
-          aria-pressed={recording}
-          // Not marked for the key reminder, which would lie over this button and its words.
-          keys={talkKeys.keys}
-          aria-keyshortcuts={talkKeys["aria-keyshortcuts"]}
-          // A press leaves focus where it is, so a card's reply field tapped first stays the target.
-          onPointerDown={(event) => event.preventDefault()}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={pressTalk}
-          style={{
-            flex: 1,
-            justifyContent: "center",
-            height: TALK_HEIGHT,
-            ...(recording ? { borderColor: "var(--accent)", background: "var(--accent-dim)" } : {}),
-          }}
-        >
-          {recording ? m.talkListening() : transcribing ? m.talkWriting() : m.talkButton()}
-        </Button>
+        <div
+          ref={offerPagerSlot}
+          data-talk-pager=""
+          style={{ display: checking ? "none" : "contents" }}
+        />
+        {checking ? (
+          // In the button's own place, at its height: a line added above it
+          // would shorten the card until its title slid under its head.
+          <Panel
+            title={m.talkSending()}
+            words={checking}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              minHeight: TALK_HEIGHT,
+              boxSizing: "border-box",
+              padding: "0 var(--space-1) 0 var(--space-4)",
+            }}
+          >
+            <Button variant="secondary" size="lg" onClick={cancelTalk}>
+              {m.talkCancel()}
+            </Button>
+          </Panel>
+        ) : (
+          <Button
+            data-talk-button=""
+            variant={recording ? "secondary" : "primary"}
+            size="lg"
+            disabled={unavailable}
+            aria-pressed={recording}
+            // Not marked for the key reminder, which would lie over this button and its words.
+            keys={talkKeys.keys}
+            aria-keyshortcuts={talkKeys["aria-keyshortcuts"]}
+            // A press leaves focus where it is, so a card's reply field tapped first stays the target.
+            onPointerDown={(event) => event.preventDefault()}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={pressTalk}
+            style={{
+              flex: 1,
+              justifyContent: "center",
+              height: TALK_HEIGHT,
+              ...(recording
+                ? { borderColor: "var(--accent)", background: "var(--accent-dim)" }
+                : {}),
+            }}
+          >
+            {recording ? m.talkListening() : transcribing ? m.talkWriting() : m.talkButton()}
+          </Button>
+        )}
         {!call.face && call.onCall && <CallButton onCall={call.onCall} keys={call.keys} />}
       </div>
     </div>

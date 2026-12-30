@@ -73,10 +73,16 @@ test("Talk sends what was said in the wall view, unless cancelled, with no field
     await expect(view.page.locator("[data-card-reply] textarea")).toHaveCount(0);
     await expect(pro.page.locator('[data-card-reply="flaky"] textarea')).toBeVisible();
 
+    // The steer that the bar fit a 1024 x 600 screen: words that wait must take
+    // no room from the card above, whose title slid under its head.
+    const bar = await talk.boundingBox();
+
     // By its key; the pause after the speech ends it with no second press.
     await pressWindowKey(view.app, "t", ["meta", "alt"]);
     await expect(talk).toContainText(m.talkListening());
     await expect(words).toContainText(WORDS, { timeout: 20_000 });
+    const waiting = await words.boundingBox();
+    expect([waiting?.y, waiting?.height]).toEqual([bar?.y, bar?.height]);
     await words.getByRole("button", { name: m.talkCancel() }).click();
     await expect(words).toHaveCount(0);
 
