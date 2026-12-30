@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-small-wayland-screen",
+      "kind": "fix",
+      "title": "The wall view fits a small Linux touch screen",
+      "body": "On a small Linux screen under Wayland, such as 1024 x 600, the wall view's window was taller than the screen, so the bottom of its Talk button was cut off. The wall view is now exactly the size of its screen.",
+      "area": "devices",
+      "noPicture": "Nothing new is drawn: the same wall view now ends at the screen's edge instead of past it.",
+      "noDocsSite": "The page on using a small touch screen as a wall display already says the wall view fills the whole screen.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

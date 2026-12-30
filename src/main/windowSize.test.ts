@@ -4,6 +4,7 @@ import {
   UI_SIZES,
   type UiSize,
 } from "@shared/preferences";
+import { smallestWindowAt } from "@shared/smallestWindow";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followWindowSize, type SizeDoor, sizeCommands } from "./windowSize";
 
@@ -142,7 +143,7 @@ describe("the window's floor", () => {
         get: () => ({ appearance: { size } }),
         subscribe: () => () => {},
       } as never,
-      true,
+      () => smallestWindowAt(size),
     );
     return win;
   };

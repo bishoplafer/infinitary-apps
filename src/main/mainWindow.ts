@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
-import { smallestWindowAt } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
 import { app, BrowserWindow } from "electron";
 import { hostDesktop, hostPlatform } from "../core/platform";
@@ -20,7 +19,7 @@ import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
 import { showWhenReady } from "./showWhenReady";
-import { followWallView } from "./wallView";
+import { followWallView, smallestMainWindow } from "./wallView";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
@@ -85,12 +84,14 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     hidden: hideWindow,
   });
   const { additionalArguments, ...material } = windowMaterialOptions(windowMaterial);
-  const smallest = smallestWindowAt(shell.preferences.get().appearance.size ?? 100);
+  const controlsAnother = () => shell.controlsAnother();
+  const smallest = () => smallestMainWindow(shell.preferences, controlsAnother);
+  const { width: minWidth, height: minHeight } = smallest();
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
-    minWidth: smallest.width,
-    minHeight: smallest.height,
+    minWidth,
+    minHeight,
     // A shown macOS window is the system material under the renderer's tint
     // (docs/translucent-window.md); every other window is the opaque void.
     ...material,
@@ -117,8 +118,8 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
 
   launchMarks.mark("windowCreated");
   followRendererRecovery(win.webContents);
-  followWindowSize(win, shell.preferences, true);
-  followWallView(win, shell.preferences, () => shell.controlsAnother());
+  followWindowSize(win, shell.preferences, smallest);
+  followWallView(win, shell.preferences, controlsAnother);
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
   followWindowMenu(win);

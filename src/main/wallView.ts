@@ -1,3 +1,4 @@
+import { smallestWindowAt } from "@shared/smallestWindow";
 import type { BrowserWindow } from "electron";
 import { powerSaveBlocker } from "electron";
 import type { PreferenceSource } from "./windowSize";
@@ -13,6 +14,26 @@ const systemLock: DisplayLock = {
   stop: (id) => powerSaveBlocker.stop(id),
 };
 
+type Look = Pick<PreferenceSource, "get">;
+
+const wallViewOn = (preferences: Look, controlsAnother: () => boolean) =>
+  controlsAnother() && preferences.get().appearance.wallView === true;
+
+/**
+ * The smallest the main window may be made: its floor at the Size, and none
+ * while the wall view is on. A full-screen window still obeys its floor, and
+ * on Wayland Electron adds the room its shadow would take to it, 32 x 42 px
+ * (measured on Electron 43 under cage), so 864 x 576 at 90% drew 618 px on a
+ * screen 600 px tall.
+ */
+export function smallestMainWindow(
+  preferences: Look,
+  controlsAnother: () => boolean,
+): { width: number; height: number } {
+  if (wallViewOn(preferences, controlsAnother)) return { width: 0, height: 0 };
+  return smallestWindowAt(preferences.get().appearance.size ?? 100);
+}
+
 /**
  * The wall view's window half (docs/view.md, "The wall view"): while this
  * computer controls another's first mate and its look has the wall view on,
@@ -20,6 +41,10 @@ const systemLock: DisplayLock = {
  * the window closing, gives both back. `controlsAnother` is asked at each
  * change, since a home's look never carries the switch but a hand-edited one
  * could.
+ *
+ * Call it after `followWindowSize`, which lifts the floor
+ * (`smallestMainWindow`): on Wayland a lifted floor reaches an open window
+ * only with the next size its screen gives it, which full screen asks for.
  */
 export function followWallView(
   win: BrowserWindow,
@@ -30,7 +55,7 @@ export function followWallView(
   let held: number | null = null;
   let wall = false;
   const apply = () => {
-    const now = controlsAnother() && preferences.get().appearance.wallView === true;
+    const now = wallViewOn(preferences, controlsAnother);
     if (now === wall) return;
     wall = now;
     win.setFullScreen(now);

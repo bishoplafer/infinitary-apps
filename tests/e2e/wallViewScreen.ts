@@ -43,11 +43,21 @@ export async function wallViewOf(
     "in-reach",
   );
   await view.app.evaluate(({ BrowserWindow }) => {
-    BrowserWindow.getAllWindows()[0]!.setFullScreen = () => {};
+    const win = BrowserWindow.getAllWindows()[0]!;
+    win.setFullScreen = (on) => {
+      if (on) Object.assign(win, { floorAtFullScreen: win.getMinimumSize() });
+    };
   });
   // The buttons the app draws on Linux, which is what such a screen runs.
   await view.page.evaluate(() => document.documentElement.setAttribute("data-platform", "linux"));
   await setWallView(view.page, true);
+  // On Wayland a floor lifted after full screen was asked for leaves the window
+  // larger than a small screen (docs/view.md, "Smallest window").
+  expect(
+    await view.app.evaluate(({ BrowserWindow }) =>
+      Reflect.get(BrowserWindow.getAllWindows()[0]!, "floorAtFullScreen"),
+    ),
+  ).toEqual([0, 0]);
   return view;
 }
 
@@ -57,11 +67,11 @@ export const setWallView = (page: Page, wallView: boolean) =>
     await window.infinitary.settings.setAppearance({ ...appearance, wallView: on });
   }, wallView);
 
+/** Lowers no floor: a size under the window's own smallest fails here, as a small screen would show. */
 export async function sizeWindow(view: LaunchedApp, width: number, height: number) {
   await view.app.evaluate(
     ({ BrowserWindow }, size) => {
       const win = BrowserWindow.getAllWindows()[0]!;
-      win.setMinimumSize(100, 100);
       win.setContentSize(size.width, size.height);
     },
     { width, height },

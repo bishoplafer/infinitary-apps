@@ -3,7 +3,7 @@ import { SMALLEST_WINDOW, smallestWindowAt } from "./smallestWindow";
 
 // Intent: the smallest window scales with the Size zoom, so 90% gives 864 x 576.
 describe("the smallest window at a Size", () => {
-  it("is 864 x 576 at 90%, so a 1024 x 600 screen fits the window", () => {
+  it("is 864 x 576 at 90%", () => {
     expect(smallestWindowAt(90)).toEqual({ width: 864, height: 576 });
   });
 
