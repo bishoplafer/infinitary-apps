@@ -220,6 +220,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Secrets approvals (the phone's Settings row) | Aprovações de Segredos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
+| session (a provider's allowance window, such as Claude's five hours) | sessão |  |
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
 | sign-in / sign in | login, fazer login | "seu login do GitHub", "faça login de novo". |

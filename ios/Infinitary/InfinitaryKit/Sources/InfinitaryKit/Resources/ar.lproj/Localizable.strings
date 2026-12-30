@@ -8138,6 +8138,14 @@
 "viewReturnPasteSend" = "إرسال إلى %1$@";
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
+"viewWallClaude" = "استخدام Claude";
+"viewWallDisk" = "القرص";
+"viewWallFree" = "%1$@ متاحة";
+"viewWallMemory" = "الذاكرة";
+"viewWallProcessor" = "المعالج";
+"viewWallReadings" = "استخدام الكمبيوتر وClaude";
+"viewWallSession" = "الفترة";
+"viewWallWeekly" = "أسبوعيًا";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "لا عمل جديد هنا";

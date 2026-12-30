@@ -8,4 +8,8 @@ export interface QuotaMeterProps {
   /** e.g. "resets Fri 9am". */
   resetText?: string;
   style?: React.CSSProperties;
+  /** Leave the pace word off; the bar keeps its color and "low" stays. */
+  hidePace?: boolean;
+  /** Let the value drop under the label in a narrow column. */
+  wrapValue?: boolean;
 }

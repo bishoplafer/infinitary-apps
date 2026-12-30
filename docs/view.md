@@ -418,10 +418,15 @@ The switch is Settings -> Appearance -> Wall view, drawn only on a view, and `in
 A computer that hosts its own first mate has no such look and no switch, so the wall view is a view's alone.
 
 - **What it draws.**
-  The window goes full screen and the side rails hold one panel: the Tasks panel (`now`), whose Waiting and Working rows stand on the left beside the card stack, whatever other placements the look keeps (`wallRails`, `src/renderer/src/app/wallLayout.ts`).
-  The panel is open unless the person folded it (`railStore.openByDefault`).
-  The card stack and the message box centre in the width right of it, with no empty rail mirrored on the right, so both stand beside it at 1024 x 600 (`--stage-centre`, `src/renderer/src/design/styles.css`).
-  It is the same App, the same card stack and the same Tasks panel as any window, reached through the same `ViewBackend`; only the arrangement changes, as Android's `PhoneLayout.wide` arranges the same parts beside each other on a wide screen.
+  The window goes full screen and, in place of both side rails and their panels, a column of readings stands on the left beside the card stack (`WallReadings`, `src/renderer/src/app/WallReadings.tsx`; its figures are `wallFigures.ts`'s).
+  Every bar fills with what is left.
+  The first mate's own computer comes first: processor, memory and the disk volume that holds the app's data, from the `computers.resources` read, which also keeps that computer sampling while the column is up.
+  Then each signed-in Claude account, named as panels name it (`panelAccountLabel`), never by its sign-in email: the session and weekly allowances with their resets, and a one-model weekly only when less of it is left than of the weekly.
+  A figure that is old, or whose computer is out of reach, keeps its last length in the idle tint with its age beside the heading; one never read says no data, not 0.
+  The card stack and the message box centre in the width right of the column, with no empty rail mirrored on the right, so both stand beside it at 1024 x 600 (`--stage-centre`, `src/renderer/src/design/styles.css`), where two Claude accounts fit without scrolling and more scroll inside the column.
+  It is the same App and the same card stack as any window, reached through the same `ViewBackend`; only the arrangement changes, as Android's `PhoneLayout.wide` arranges its parts beside each other on a wide screen.
+  The top bar and its task counts are the window's own.
+  The line under the top bar that says why changes are off centres on the stage there, clear of the readings.
 - **Large controls.**
   Every button, switch, tab, link, field and summary is at least 48 px tall, and a button at least 48 px wide, in the window (`html[data-wall]`, `src/renderer/src/design/styles.css`) and in each frame, which gets the same rule with its theme sheet (`WALL_FRAME_RULE`, `FrameMount`).
   Where the app draws the window's own buttons, the top bar keeps their larger width clear.
@@ -431,7 +436,7 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 - **Awake.**
   While it is on, the display is kept awake and full screen is held (`followWallView`, `src/main/wallView.ts`); switching it off releases both.
 - **Keyboard.**
-  Nothing is added that a key cannot reach: the Tasks panel and the card stack are the window's own, in its Tab order and arrows (`docs/keyboard.md`).
+  The readings take no input, and the card stack is the window's own, in its Tab order and arrows (`docs/keyboard.md`).
 - **Smallest window.**
   The smallest window scales with the Size (`smallestWindowAt`, `src/shared/smallestWindow.ts`), so a 90% Size on a 1024 x 600 screen is no larger than 864 x 576.
 - **Leaving.**

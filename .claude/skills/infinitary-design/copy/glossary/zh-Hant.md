@@ -232,6 +232,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Secrets approvals (the phone's Settings row) | 機密核准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 伺服器 | Taiwan's word; 服務器 is mainland. |
+| session (a provider's allowance window, such as Claude's five hours) | 時段 | Never 工作階段. |
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
 | Set by your organization (Settings → General) | 由你的組織設定 | The section a managed computer shows. |
 | Settings | 設定 | Taiwan's word; 設置 is mainland. |

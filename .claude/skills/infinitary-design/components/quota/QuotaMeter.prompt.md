@@ -4,4 +4,5 @@ One quota window as a 3px bar: "62% left · on pace · resets Fri".
 ```
 Pace vocabulary: "ahead" = usage ahead of the reset clock (burning faster than linear - conserve, warn/amber); "behind" = usage behind the clock (calm, green); on_pace=accent; ≤10% forces danger.
 `clockPercent` draws the linear-pace marker (┃) at the window's timeRemainingPercent - fill ending left of it means burning faster than the reset clock; omit it when pace is unknown.
+In a narrow column of readings (the wall view), `hidePace` leaves the pace word to the bar's color ("low" stays) and `wrapValue` drops the value under its label instead of cutting off the reset; a reading that is no longer current takes the `unknown` idle tint with its age beside the group's heading.
 A signed-in account with no readable window renders a disclosed one-line detail ("Usage isn't readable on this account's sign-in."), never a silent blank and never an invented meter.

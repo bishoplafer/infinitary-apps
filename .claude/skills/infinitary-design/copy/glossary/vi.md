@@ -241,6 +241,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Secrets approvals (the phone's Settings row) | Quyền duyệt Bí mật | Under This phone. |
 | send back (a change out of a batch) | gửi trả lại | "Gửi trả lại kèm lý do". |
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
+| session (a provider's allowance window, such as Claude's five hours) | phiên |  |
 | session, transcript (never said) | cuộc trò chuyện | |
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |

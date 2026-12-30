@@ -65,7 +65,7 @@ function kindCopy(kind: AccountView["kind"]): string {
  * itself needs redoing, and we simply have not read one yet. None of them is
  * ever rendered as a meter.
  */
-function emptyQuotaText(status: QuotaProviderView["status"]): string {
+export function emptyQuotaText(status: QuotaProviderView["status"]): string {
   switch (status) {
     case "auth_required":
       return EMPTY_QUOTA_TEXT.signInAgain;

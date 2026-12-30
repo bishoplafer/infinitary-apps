@@ -8431,6 +8431,14 @@ public enum PhoneMessages {
     public static func `viewReturnPasteSend`(`mac`: String) -> String { PhoneWords.format("viewReturnPasteSend", [`mac`]) }
     public static func `viewSecretsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSecretsUpdateThere", [`mac`]) }
     public static func `viewSignInAnotherUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSignInAnotherUpdateThere", [`mac`]) }
+    public static func `viewWallClaude`() -> String { PhoneWords.format("viewWallClaude", []) }
+    public static func `viewWallDisk`() -> String { PhoneWords.format("viewWallDisk", []) }
+    public static func `viewWallFree`(`size`: String) -> String { PhoneWords.format("viewWallFree", [`size`]) }
+    public static func `viewWallMemory`() -> String { PhoneWords.format("viewWallMemory", []) }
+    public static func `viewWallProcessor`() -> String { PhoneWords.format("viewWallProcessor", []) }
+    public static func `viewWallReadings`() -> String { PhoneWords.format("viewWallReadings", []) }
+    public static func `viewWallSession`() -> String { PhoneWords.format("viewWallSession", []) }
+    public static func `viewWallWeekly`() -> String { PhoneWords.format("viewWallWeekly", []) }
     public static func `viewWorkAppPlace`(`home`: String) -> String { PhoneWords.format("viewWorkAppPlace", [`home`]) }
     public static func `viewWorkBackgroundOff`(`home`: String) -> String { PhoneWords.format("viewWorkBackgroundOff", [`home`]) }
     public static func `viewWorkFolded`() -> String { PhoneWords.format("viewWorkFolded", []) }
@@ -16949,6 +16957,14 @@ extension PhoneWords {
         "viewReturnPasteSend": ["mac"],
         "viewSecretsUpdateThere": ["mac"],
         "viewSignInAnotherUpdateThere": ["mac"],
+        "viewWallClaude": [],
+        "viewWallDisk": [],
+        "viewWallFree": ["size"],
+        "viewWallMemory": [],
+        "viewWallProcessor": [],
+        "viewWallReadings": [],
+        "viewWallSession": [],
+        "viewWallWeekly": [],
         "viewWorkAppPlace": ["home"],
         "viewWorkBackgroundOff": ["home"],
         "viewWorkFolded": [],

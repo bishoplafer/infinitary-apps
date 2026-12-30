@@ -228,6 +228,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Secrets approvals (the phone's Settings row) | 机密批准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 服务器 | Only for the custom API's server, never for a computer of the person's. |
+| session (a provider's allowance window, such as Claude's five hours) | 时段 | Never 会话. |
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
