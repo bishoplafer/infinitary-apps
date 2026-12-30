@@ -268,7 +268,11 @@ export const HomePrompt = memo(function HomePrompt() {
       const oneLine = Number.parseFloat(getComputedStyle(shell).minHeight) || 0;
       const growth = Math.max(0, shell.getBoundingClientRect().height - oneLine);
       root.style.setProperty("--prompt-growth", `${growth}px`);
-      root.style.setProperty("--prompt-rise", `${growth + laneRise}px`);
+      const rise = `${growth + laneRise}px`;
+      root.style.setProperty(
+        "--prompt-rise",
+        lane ? `calc(${rise} + var(--last-turn-clear, 0px))` : rise,
+      );
     };
     const observer = new ResizeObserver(publish);
     observer.observe(shell);
@@ -277,7 +281,7 @@ export const HomePrompt = memo(function HomePrompt() {
       root.style.removeProperty("--prompt-growth");
       root.style.removeProperty("--prompt-rise");
     };
-  }, [laneRise]);
+  }, [lane, laneRise]);
 
   // What the input's foot stands on (./promptFoot): it comes down only as
   // far as the notices under it let it, including a long refusal, so none is

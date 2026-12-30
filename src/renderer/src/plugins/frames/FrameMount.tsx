@@ -240,6 +240,9 @@ export function useFrameController(
         ...(specRef.current.onSound
           ? { onSound: (sound) => specRef.current.onSound?.(sound) }
           : {}),
+        ...(specRef.current.onSwipe
+          ? { onSwipe: (travel) => specRef.current.onSwipe?.(travel) }
+          : {}),
         onTask: (point) => specRef.current.onTask?.(point, frameRef.current),
         onEntry: (id) => specRef.current.onEntry?.(id),
         ...(specRef.current.onEscape ? { onEscape: () => specRef.current.onEscape?.() } : {}),

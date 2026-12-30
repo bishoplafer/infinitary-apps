@@ -1019,11 +1019,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => {
         const shown = stackOf(s);
         const visible = shown.findIndex((entry) => entry.id === visibleId);
-        const at = visible >= 0 ? visible : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+        const held = visible >= 0 ? visible : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+        const leaving = conversationShown(s);
+        // The held card is out of sight behind the conversation: it counts as new too.
+        const at = leaving ? -1 : held;
         const cardIndex = newCardIndex(shown, at, s.unreadCardIds, s.newPass);
         const entry = shown[cardIndex];
         if (!entry) return {};
-        const leaving = conversationShown(s);
         if (leaving) forgetConversationVisit();
         return {
           cardIndex,

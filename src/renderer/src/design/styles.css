@@ -53,6 +53,12 @@
 html[data-card-stack-open] {
   --prompt-floor: var(--prompt-floor-base);
 }
+/* The wall view's pager row is 48px of touch targets where the layout counts
+   28px, so a short page lacks room under it for the last turn's line:
+   `--prompt-rise` adds this while one shows, 20px with all the air given back. */
+html[data-wall][data-card-stack-open] {
+  --last-turn-clear: calc(var(--stage-squeeze) * 20 / 144);
+}
 html[data-card-stack-open][data-prompt-on-panels]
   [data-rail]
   > :is(

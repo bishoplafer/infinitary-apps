@@ -425,6 +425,9 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 - **Large controls.**
   Every button, switch, tab, link, field and summary is at least 48 px tall, and a button at least 48 px wide, in the window (`html[data-wall]`, `src/renderer/src/design/styles.css`) and in each frame, which gets the same rule with its theme sheet (`WALL_FRAME_RULE`, `FrameMount`).
   Where the app draws the window's own buttons, the top bar keeps their larger width clear.
+- **Swipe.**
+  A finger swiped sideways across a card steps through the stack's pages as the arrows do, in the wall view and in any window on a touch screen; scrolling, pinching and a tap keep what they did.
+  What counts as a swipe, and what keeps the finger to itself, such as a row that scrolls sideways or a text field, is `src/renderer/src/app/touchSwipe.ts`; a card's body hears its own touches and reports the travel (`src/shared/plugins/frameSwipeScript.ts`).
 - **Awake.**
   While it is on, the display is kept awake and full screen is held (`followWallView`, `src/main/wallView.ts`); switching it off releases both.
 - **Keyboard.**

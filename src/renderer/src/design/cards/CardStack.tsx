@@ -228,6 +228,11 @@ export type CardStackProps = {
    * cards stands where the arrows and number are.
    */
   listing?: boolean;
+  /**
+   * The conversation covers the stack, so no card is the shown one: "N new"
+   * stays a button, for any new card.
+   */
+  covered?: boolean;
 };
 
 export function CardStack({
@@ -252,12 +257,15 @@ export function CardStack({
   envelopeHeight,
   viewSwitch,
   listing = false,
+  covered = false,
 }: CardStackProps) {
   const unread = unreadBefore + unreadAfter + Number(unreadCurrent);
   // Once "N new" has shown each new card besides the shown one it goes away,
   // as on the phone, rather than going round (INF-7399); the arrows' dots
   // still mark the cards that stay new.
-  const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
+  const elsewhere = covered ? unread : unreadBefore + unreadAfter;
+  const badge = unread > 0 && (newLeft || elsewhere === 0);
+  const counted = listing || covered;
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}
@@ -318,11 +326,11 @@ export function CardStack({
               // hidden, so the switch and the badge stay put as the view changes.
               <div style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
                 <span
-                  data-card-list-count={listing ? "" : undefined}
-                  aria-hidden={listing ? undefined : true}
+                  data-card-list-count={counted ? "" : undefined}
+                  aria-hidden={counted ? undefined : true}
                   style={{
                     gridArea: "1 / 1",
-                    visibility: listing ? "visible" : "hidden",
+                    visibility: counted ? "visible" : "hidden",
                     fontFamily: "var(--font-mono)",
                     fontSize: "var(--text-xs)",
                     color: "var(--fg-3)",
@@ -338,7 +346,7 @@ export function CardStack({
                     display: "flex",
                     alignItems: "center",
                     gap: 6,
-                    visibility: listing ? "hidden" : "visible",
+                    visibility: counted ? "hidden" : "visible",
                   }}
                 >
                   <PagerArrows
@@ -371,7 +379,7 @@ export function CardStack({
                 {/* A new card besides the shown one: a press shows it. The shown
                     card alone, its sighting not yet confirmed, is marked read by
                     a press; the resting list's count is only counted. */}
-                {unreadBefore + unreadAfter > 0 && !listing ? (
+                {elsewhere > 0 && !listing ? (
                   <NewBadgeButton
                     count={unread}
                     onPress={onNew}
