@@ -1,4 +1,5 @@
 import type { CardMessage } from "@shared/cards";
+import { endedLineOf } from "@shared/endedCard";
 import type { MouseEvent, ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -374,6 +375,25 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     expect(renderToStaticMarkup(<LatestLine cardId="c" messages={[]} onOpen={() => {}} />)).toBe(
       "",
     );
+  });
+
+  // The captain approved that an ended card's thread hides, so its app line must open it again.
+  it("shows an ended card's app line where the card has no message", () => {
+    const ended = {
+      by: "firstmate",
+      reason: "The work is done",
+      at: 0,
+      ...endedLineOf("firstmate", "The work is done"),
+    } as const;
+    const line = renderToStaticMarkup(
+      <LatestLine cardId="c" messages={[]} ended={ended} onOpen={() => {}} />,
+    );
+    expect(line).toMatch(/^<button type="button" data-thread-cue="c"/);
+    expect(line).toContain("The work is done");
+    expect(line).toMatch(/style="color:var\(--fg-3\)">app</);
+    // No count, so the line's own words name the button.
+    expect(line).not.toContain("aria-label");
+    expect(line).not.toContain("message");
   });
 
   it("says working while the author's turn runs, and the waiting line in place of the message", () => {

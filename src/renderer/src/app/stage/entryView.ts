@@ -104,8 +104,8 @@ export function entryView(
 ): EntryView {
   const pastCard = past?.state === "ready" ? past.card : undefined;
   const replyable = !isHeldEntry(entry) && cardTakesReplies(entry);
-  // An ended card's thread opens on its app line (INF-3071), which the
-  // thread draws after its messages, whether or not it was collapsed.
+  // An ended card's app line counts as a line of its thread (INF-3071), so
+  // the thread is there with no message.
   const ended = !isHeldEntry(entry) && entry.ended !== undefined;
   const count =
     (facts.threads[entry.id] ?? []).length +
@@ -117,8 +117,7 @@ export function entryView(
   const there = count > 0 || (chatFirst && (facts.openedThreadIds?.includes(entry.id) ?? false));
   // A past card's thread is always beside it when it has one: read-only, so
   // there is nothing to collapse and no reply row (design skill, "Past card").
-  const collapsed =
-    !pastCard && !ended && replyable && there && facts.closedThreadIds.includes(entry.id);
+  const collapsed = !pastCard && replyable && there && facts.closedThreadIds.includes(entry.id);
   const threadOpen = pastCard ? pastCard.messages.length > 0 : replyable && there && !collapsed;
   const sized = {
     width: openingCardWidth(pastCard?.width ?? entry.width, facts.defaultCardSize),
@@ -219,7 +218,7 @@ export function panelsBack(
           }
         : { ...facts, closedThreadIds: [...facts.closedThreadIds, entry.id] };
     const alone = entryView(entry, past, shut);
-    // A past or ended card's thread cannot collapse, so it gives nothing up.
+    // A past card's thread cannot collapse, so it gives nothing up.
     if (!alone.threadOpen) {
       given = shut;
       thread = true;

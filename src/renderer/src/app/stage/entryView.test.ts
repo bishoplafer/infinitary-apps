@@ -94,7 +94,8 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
     expect(givenUp(crewCard("wide"), tasksDocked(1200), false, true)).toBeNull();
   });
 
-  it("an ended card keeps its thread, so it gives up nothing", () => {
+  // The captain approved that an ended card's thread hides as an open card's does.
+  it("an ended card with its thread open collapses the thread, as an open card does", () => {
     const reason = "The costs moved to the settings screen."; // i18n-exempt: not shown, test data
     const ended = crewCard("regular", {
       ended: {
@@ -104,6 +105,7 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
         ...endedLineOf("crewmate", reason),
       },
     });
-    expect(givenUp(ended, tasksDocked(1200), true)).toBeNull();
+    const expected: PanelsBack = { thread: true, regular: false };
+    expect(givenUp(ended, tasksDocked(1200), true)).toEqual(expected);
   });
 });

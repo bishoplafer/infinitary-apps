@@ -909,6 +909,12 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const reconciled = reconcileStack(s, cards, holdOf(s), typingInShownCard());
         noticed = reconciled.noticed;
         const present = new Set(cards.map((card) => card.id));
+        // A card that ends opens its collapsed thread, so its ended line is seen.
+        const justEnded = new Set(
+          cards
+            .filter((card) => card.ended && s.cards.some((was) => was.id === card.id && !was.ended))
+            .map((card) => card.id),
+        );
         return {
           cards,
           ...reconciled.state,
@@ -929,7 +935,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
               ([id]) => present.has(id) || s.records.some((r) => id === heldEntryId(r)),
             ),
           ),
-          closedThreadIds: s.closedThreadIds.filter((id) => present.has(id)),
+          closedThreadIds: s.closedThreadIds.filter((id) => present.has(id) && !justEnded.has(id)),
           openedThreadIds: s.openedThreadIds.filter((id) => present.has(id)),
           requestColumns: Object.fromEntries(
             Object.entries(s.requestColumns).filter(

@@ -9,12 +9,15 @@ export const KEY_COMMAND_ATTRIBUTE = "data-key-command";
 
 /**
  * The command a mouse click pressed, when it pressed a control marked with
- * one: never a click a key or a script made, nor one on a control marked
- * off. The window's page and a panel's page read their own clicks with it.
+ * one: never a click a key, a script or a finger made, nor one on a control
+ * marked off. A finger's tap names no key, since a touch screen may have no
+ * keyboard, where the reminder could never be stopped. The window's page and
+ * a panel's page read their own clicks with it.
  */
 export function clickedCommand(event: MouseEvent): string | null {
   // A pointer's click counts its presses; Enter, Space and a command's own press count none.
   if (!event.isTrusted || event.detail === 0) return null;
+  if ((event as PointerEvent).pointerType === "touch") return null;
   const target = event.target instanceof Element ? event.target : null;
   const control = target?.closest<HTMLElement>(`[${KEY_COMMAND_ATTRIBUTE}]`);
   if (!control || control.closest('[aria-disabled="true"]')) return null;

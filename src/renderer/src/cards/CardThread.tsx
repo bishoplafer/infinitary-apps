@@ -752,7 +752,7 @@ export function ThreadCue({
   onOpen,
 }: {
   cardId: string;
-  card: Pick<Card, "author" | "awaiting" | "taskId">;
+  card: Pick<Card, "author" | "awaiting" | "taskId" | "ended">;
   working?: boolean;
   /** Opens the thread; `byKey` when a key pressed the row. */
   onOpen: (byKey: boolean) => void;
@@ -780,6 +780,7 @@ export function ThreadCue({
       working={working}
       doing={doing}
       waiting={waiting}
+      ended={card.ended}
       keyShortcuts={keys["aria-keyshortcuts"]}
       onOpen={onOpen}
     />
@@ -793,7 +794,8 @@ export function ThreadCue({
  * message on one line, or the waiting line's sentence with no who, and how
  * many messages there are, or `working` while the author's turn runs - the
  * same tail the message list ends with, so what the crewmate is doing on
- * the reply stands in for the newest message while it works.
+ * the reply stands in for the newest message while it works. An ended card
+ * with no message shows its app line, so its thread can be opened again.
  */
 export function LatestLine({
   cardId,
@@ -801,6 +803,7 @@ export function LatestLine({
   working = false,
   doing,
   waiting,
+  ended,
   keyShortcuts,
   onOpen,
 }: {
@@ -811,20 +814,23 @@ export function LatestLine({
   doing?: string | undefined;
   /** The waiting line; `working` wins while a turn runs. */
   waiting?: ThreadWaitLine;
+  /** How the card ended, when it has. */
+  ended?: Card["ended"];
   /** Every key of the command that does the same, for assistive technology. */
   keyShortcuts?: string | undefined;
   onOpen: (byKey: boolean) => void;
 }) {
   const last = messages.at(-1);
-  if (!last) return null;
+  if (!last && !ended) return null;
   const waitingText = working ? doing : waiting?.text;
-  const who = WHO[last.who];
-  const count = messageCountWords(messages.length);
+  const who = WHO[last?.who ?? "host"];
+  const count = last ? messageCountWords(messages.length) : undefined;
   return (
     <button
       type="button"
       data-thread-cue={cardId}
-      aria-label={threadCueLabel(count, working)}
+      // With no message to count, the line's own words name the row.
+      aria-label={count === undefined ? undefined : threadCueLabel(count, working)}
       aria-keyshortcuts={keyShortcuts}
       onClick={(event) => onOpen(byKey(event))}
     >
@@ -833,9 +839,10 @@ export function LatestLine({
       </span>
       <span
         data-thread-cue-said=""
-        data-quiet={waitingText !== undefined || last.who === "host" ? "" : undefined}
+        data-quiet={waitingText !== undefined || !last || last.who === "host" ? "" : undefined}
       >
-        {waitingText ?? (shownText(last) || pictureOnly(last))}
+        {waitingText ??
+          (last ? shownText(last) || pictureOnly(last) : ended && endedLineWords(ended))}
       </span>
       <span data-thread-cue-state="">{working ? m.cardThreadWorking() : count}</span>
       {openIcon}

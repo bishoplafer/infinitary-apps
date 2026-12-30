@@ -6,6 +6,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { runJoinCommand } from "../../src/main/joinCommand";
+import { endedLineOf } from "../../src/shared/endedCard";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardArrived } from "./cardArrival";
@@ -13,6 +14,7 @@ import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { seedQuotaFixture } from "./quotaFixtures";
+import { showCard, shownEntry } from "./stack";
 import { type Finger, touchscreen } from "./touch";
 
 /**
@@ -26,6 +28,7 @@ async function home(
   moreCards: { id: string; title: string; body: string }[] = [],
   answered?: { text: string; reply: string },
   claude = false,
+  seed?: (cards: CardStore) => void,
 ): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-wall-home-");
   const db = openDatabase(dir);
@@ -67,6 +70,7 @@ async function home(
     capture.closeAsk("typed", "closed");
     capture.markAnswered("typed", null);
   }
+  seed?.(new CardStore(db));
   db.close();
   const env = { INFINITARY_DEVICE_NAME: "Home Mac" };
   if (!claude) return launchApp({ userDataDir: dir, env });
@@ -380,6 +384,77 @@ test("a tap on N new shows a card from the conversation and over the last turn",
     await expect(view.page.locator("[data-last-turn-slot]")).toContainText(TYPED);
     await finger.tap(badge);
     await expect(pager).toHaveAttribute("data-pager-position", "3");
+  } finally {
+    for (const app of opened.reverse()) await app.close();
+  }
+});
+
+/** A thread on the open card, and two ended cards: one talked about, one with only its ended line. */
+function seedThreads(cards: CardStore): void {
+  cards.appendMessage({ cardId: "flaky", who: "captain", text: "Which test is it?" });
+  for (const [id, title] of [
+    ["tides", "Tide tables are filed"],
+    ["lamp", "The harbour lamp is fixed"],
+  ] as const) {
+    cards.upsert({
+      id,
+      title,
+      author: "firstmate",
+      priority: 30,
+      meta: "harbour",
+      status: "ready",
+      createdAt: Date.now(),
+      body: "<p>The work on the north side is finished.</p>",
+      seen: true,
+      actions: [{ id: "ok", label: "Got it", default: true }],
+    });
+    if (id === "tides") cards.appendMessage({ cardId: id, who: "captain", text: "Both sides?" });
+    cards.resolve(id, "withdrawn");
+    cards.markEnded(id, {
+      by: "firstmate",
+      reason: "The work is done",
+      at: Date.now(),
+      ...endedLineOf("firstmate", "The work is done"),
+    });
+  }
+}
+
+/**
+ * The reported fault: on a small touch screen show or hide of a card's thread
+ * did nothing. An ended card ignored its arrow, and a finger's tap brought up
+ * the key reminder, whose words name the command and take no tap.
+ */
+test("a finger hides and shows a card's thread, ended or not, with no key reminder", async () => {
+  const opened: LaunchedApp[] = [];
+  try {
+    const pro = await home([], undefined, false, seedThreads);
+    opened.push(pro);
+    const view = await wallViewOf(pro);
+    opened.push(view);
+    await sizeWindow(view, 1024, 600);
+    const finger = await touchscreen(view.page);
+    const thread = shownEntry(view.page).locator("[data-card-thread]");
+    const arrow = shownEntry(view.page).locator("[data-thread-collapse]");
+    const line = shownEntry(view.page).locator("[data-thread-cue]");
+    const reminder = view.page.locator('[data-key-reminder="cards.thread"]');
+    for (const [title, latest] of [
+      ["Two ways to fix the flaky test", "Which test is it?"],
+      ["Tide tables are filed", "Both sides?"],
+      ["The harbour lamp is fixed", "The work is done"],
+    ] as const) {
+      await showCard(view.page, title);
+      await cardArrived(view.page);
+      await finger.tap(arrow);
+      await expect(thread, `${title}: the arrow hides the thread`).toHaveCount(0);
+      await expect(line).toContainText(latest);
+      await expect(reminder).toHaveCount(0);
+      await finger.tap(line);
+      await expect(thread, `${title}: its latest line shows the thread`).toHaveCount(1);
+      await expect(reminder).toHaveCount(0);
+    }
+    // A mouse's click still names the key, so the taps above could have.
+    await arrow.click();
+    await expect(reminder).toBeVisible();
   } finally {
     for (const app of opened.reverse()) await app.close();
   }

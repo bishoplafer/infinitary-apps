@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "ended-card-thread-and-tap-reminder",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Show or hide works on an ended card's thread, and a finger's tap shows no key hint",
+      "body": "A card its author had ended ignored the control that hides its thread; it now hides and shows it like any other card. Tapping a control with a finger no longer brings up the hint naming its keyboard key, which covered the message box on small touch screens. A click with a mouse still shows it.",
+      "noPicture": "Nothing new is drawn: a hidden thread looks as other hidden threads do, and the change is which presses hide it or show a hint.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

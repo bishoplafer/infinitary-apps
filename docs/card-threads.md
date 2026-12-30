@@ -536,6 +536,8 @@ A request card for the captain's help in a task's browser has a second place: be
 
 The captain folds an open thread back into its card (FI3-1130): the thread head's Collapse thread, ⌘\ or command search's "Show or hide the card's thread" (`cards.thread`, `docs/keyboard.md`).
 The shell's `closedThreadIds` holds the cards collapsed in this window, and `entryView` (`src/renderer/src/app/stage/entryView.ts`) draws such a card lone, its field above its buttons with the thread's latest line above it (`ThreadCue` in `CardThread.tsx`); a click or Enter on that line, or ⌘\ again, opens the thread (`openThread`).
+An ended card's thread collapses the same way, its app line counting as a line of it: with no message, the latest line is that app line, and the card's thread opens again when it ends (`applyCards`), so the line is seen.
+A past card's thread does not collapse.
 The draft, pictures and chips belong to the card's id in the shell, so they survive both moves, and so does the body's state.
 A focused field keeps the focus in its new place (`ReplyRow` carries it across the move); otherwise the card layer focuses what undoes the move, the latest line or the collapse, ringed when a key moved it.
 Collapsing gives up what folded the docks, so in a narrow window they come back, and the folded docks' edge tabs collapse the thread the same way.
