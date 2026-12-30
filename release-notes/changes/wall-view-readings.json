@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-readings",
+      "kind": "improvement",
+      "title": "The wall view shows what your computer and Claude accounts have left",
+      "body": "In the wall view, the column beside the cards now shows the processor, memory and disk left on your first mate's computer, and the session and weekly allowance left on each Claude account. It takes the place of the Tasks list there; other windows are unchanged, and the counts in the top bar stay.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

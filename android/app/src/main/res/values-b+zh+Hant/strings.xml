@@ -9005,6 +9005,14 @@
     <string name="viewReturnPasteSend">傳送到 %1$s</string>
     <string name="viewSecretsUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡管理機密。</string>
     <string name="viewSignInAnotherUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。</string>
+    <string name="viewWallClaude">Claude 用量</string>
+    <string name="viewWallDisk">磁碟</string>
+    <string name="viewWallFree">可用 %1$s</string>
+    <string name="viewWallMemory">記憶體</string>
+    <string name="viewWallProcessor">處理器</string>
+    <string name="viewWallReadings">電腦和 Claude 用量</string>
+    <string name="viewWallSession">時段</string>
+    <string name="viewWallWeekly">每週</string>
     <string name="viewWorkAppPlace">這台電腦無法為 %1$s 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。</string>
     <string name="viewWorkBackgroundOff">這台電腦無法為 %1$s 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。</string>
     <string name="viewWorkFolded">這裡不接新工作</string>

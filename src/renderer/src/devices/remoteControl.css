@@ -50,6 +50,13 @@
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
+/* The wall view's readings hold the window's left, so the line keeps to the
+   stage and covers none of them. */
+html[data-wall] .fm-remote-pill {
+  left: var(--stage-centre); /* physical, as above */
+  max-width: calc(100% - var(--stage-rails) - 2 * var(--space-3));
+}
+
 .fm-remote-pill[data-fading="true"] {
   opacity: 0;
 }

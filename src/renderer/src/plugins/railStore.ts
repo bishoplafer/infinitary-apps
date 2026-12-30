@@ -56,8 +56,6 @@ export const DEFAULT_COLLAPSED_PANELS: ReadonlySet<string> = new Set([
 
 /** null means not hydrated yet; DEFAULT_LAYOUT means every key uses its default. */
 let layout: Layout | null = null;
-/** The panel this window shows open until a person folds it, whatever its usual default. */
-let openPanel: string | null = null;
 /** How many times each panel was asked to put focus in its body (`askBodyFocus`). */
 const bodyFocusAsks = new Map<string, number>();
 const listeners = new Set<() => void>();
@@ -147,16 +145,7 @@ export const railStore = {
   isCollapsed(panelId: string): boolean {
     const stored = current().collapsedPanels;
     if (Object.hasOwn(stored, panelId)) return stored[panelId] === true;
-    return panelId !== openPanel && DEFAULT_COLLAPSED_PANELS.has(panelId);
-  },
-  /**
-   * The wall view's Tasks panel. Held here, not in the saved record, so the
-   * record keeps only what a person chose and leaving the wall view restores
-   * the usual default.
-   */
-  openByDefault(panelId: string | null): void {
-    openPanel = panelId;
-    notify();
+    return DEFAULT_COLLAPSED_PANELS.has(panelId);
   },
   /** Where every panel sits, given the panels this window has registered. */
   arrangement(known: readonly ArrangedPanel[]): PanelArrangement {
@@ -304,7 +293,6 @@ export const railStore = {
   /** Tests only: forget every choice so defaults apply. */
   reset(): void {
     layout = null;
-    openPanel = null;
     notify();
   },
 };

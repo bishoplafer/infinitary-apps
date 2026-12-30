@@ -223,6 +223,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
 | send back (a change out of a batch) | renvoyer | "Renvoyer avec un motif". |
 | server, address (a custom API's) | serveur, adresse | Said only where English names the person's own server and its address. |
+| session (a provider's allowance window, such as Claude's five hours) | session |  |
 | session, transcript (never said) | conversation | |
 | Set by your organization | Défini par votre organisation | Settings → General's heading on a managed computer. |
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |

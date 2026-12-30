@@ -9869,6 +9869,14 @@
     <string name="viewReturnPasteSend">Отправить на компьютер %1$s</string>
     <string name="viewSecretsUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы управлять Секретами отсюда.</string>
     <string name="viewSignInAnotherUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы отсюда менять аккаунт Google другого компьютера.</string>
+    <string name="viewWallClaude">Использование Claude</string>
+    <string name="viewWallDisk">Диск</string>
+    <string name="viewWallFree">%1$s свободно</string>
+    <string name="viewWallMemory">Память</string>
+    <string name="viewWallProcessor">Процессор</string>
+    <string name="viewWallReadings">Использование компьютера и Claude</string>
+    <string name="viewWallSession">Сеанс</string>
+    <string name="viewWallWeekly">Неделя</string>
     <string name="viewWorkAppPlace">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.</string>
     <string name="viewWorkBackgroundOff">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.</string>
     <string name="viewWorkFolded">Новая работа здесь не принимается</string>

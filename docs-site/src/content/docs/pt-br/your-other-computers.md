@@ -122,7 +122,7 @@ Um computador que só controla seu imediato precisa de um novo link para voltar.
 
 ## Usar uma tela de toque pequena como painel de parede {#use-a-small-touch-screen-as-a-wall-display}
 
-Um computador que apenas controla seu primeiro oficial pode mostrar uma visão de parede: a tela inteira, suas tarefas em espera e em andamento ao lado dos cartões, botões maiores e uma tela que fica acesa.
+Um computador que apenas controla seu primeiro oficial pode mostrar uma visão de parede: a tela inteira, ao lado dos cartões, o que resta ao computador dele e às suas contas do Claude, botões maiores e uma tela que fica acesa.
 Ative em Ajustes → Aparência → Visão de parede, ou entre com `infinitary join --wall`, que lê um link da entrada padrão. Acrescente `--size=90` para uma tela pequena começar com um tamanho menor.
 Desative no mesmo lugar para voltar à janela comum.
 

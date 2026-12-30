@@ -122,7 +122,7 @@ Một máy tính chỉ dùng để điều khiển thuyền phó cần một li�
 
 ## Dùng màn hình cảm ứng nhỏ làm màn hình treo tường {#use-a-small-touch-screen-as-a-wall-display}
 
-Một máy tính chỉ điều khiển thuyền phó của bạn có thể hiện chế độ xem treo tường: toàn màn hình, các tác vụ đang chờ và đang chạy cạnh các thẻ, nút lớn hơn và màn hình luôn sáng.
+Một máy tính chỉ điều khiển thuyền phó của bạn có thể hiện chế độ xem treo tường: toàn màn hình, phần còn lại của máy tính đó và các tài khoản Claude của bạn cạnh các thẻ, nút lớn hơn và màn hình luôn sáng.
 Bật trong Cài đặt → Giao diện → Chế độ xem treo tường, hoặc tham gia bằng `infinitary join --wall`, lệnh đọc một liên kết từ đầu vào chuẩn. Thêm `--size=90` để màn hình nhỏ bắt đầu với kích thước nhỏ hơn.
 Tắt ở cùng chỗ để quay lại cửa sổ thông thường.
 

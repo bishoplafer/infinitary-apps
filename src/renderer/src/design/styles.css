@@ -241,6 +241,11 @@ html:has(
 ) {
   --rail-docked-right: var(--rail-width);
 }
+/* The wall view's readings stand on the left rail and dock it, as an open
+   panel would (docs/view.md, "The wall view"). */
+html:has([data-wall-readings]) {
+  --rail-docked-left: var(--rail-width);
+}
 /* The fold (cards-as-threads phase 1, the captain's tweak 2): while a
    card's thread is open beside it and the pair would leave the card under
    400px, the docked rails give their width back and the stage becomes the
@@ -294,10 +299,25 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
   pointer-events: auto;
 }
 [data-rail]:not(
+  [data-wall-readings],
   :has(> :is([data-side-panel], [data-create-panel-slot], [data-rail-more]):not([hidden]))
 ) {
   width: 0;
   padding: 0;
+}
+[data-wall-readings][data-rail] {
+  width: var(--rail-width);
+  /* The top bar's name stands over the column's head; the rest is kept tight
+     so two accounts fit a 600px screen. */
+  padding: var(--space-7) var(--space-3) var(--space-2);
+  gap: var(--space-3);
+  overflow: hidden auto;
+  pointer-events: auto;
+}
+html[data-rails-folded]:not([data-rails-folded-for-settings]) [data-wall-readings][data-rail] {
+  width: 0;
+  padding: 0;
+  visibility: hidden;
 }
 /* Settings folds the rails another way (app/App.tsx, outside request
    #2080): out of the row, so Settings keeps its own centred composition,

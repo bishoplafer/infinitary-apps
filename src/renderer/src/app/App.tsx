@@ -14,7 +14,7 @@ import { placeSidePanels, pluginHost, useContributions } from "../plugins/host";
 import { PanelRemoveBar } from "../plugins/PanelRemoveBar";
 import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
-import { railStore, useRailLayout } from "../plugins/railStore";
+import { useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
@@ -52,7 +52,7 @@ import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
-import { WALL_PANEL, wallRails } from "./wallLayout";
+import { WallReadings } from "./WallReadings";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
@@ -83,12 +83,10 @@ export function App() {
   // The wall view (docs/view.md): only a window that controls another's first
   // mate draws it, whatever a look says.
   const wall = useShellStore((s) => s.thisMac?.role === "view" && s.wallView);
-  const rails = wall ? wallRails(placed) : placed;
-  // Before paint, so the wall view is never drawn with Tasks still folded.
+  // Before paint, so the wall view is never drawn without its rules.
   useLayoutEffect(() => {
     if (wall) document.documentElement.setAttribute("data-wall", "");
     else document.documentElement.removeAttribute("data-wall");
-    railStore.openByDefault(wall ? WALL_PANEL : null);
     return () => document.documentElement.removeAttribute("data-wall");
   }, [wall]);
 
@@ -304,7 +302,12 @@ export function App() {
           pointerEvents: "none",
         }}
       >
-        {!controlOff && <Rail side="left" panels={rails.left} theme={theme} away={away} />}
+        {!controlOff &&
+          (wall ? (
+            <WallReadings away={away} />
+          ) : (
+            <Rail side="left" panels={placed.left} theme={theme} away={away} />
+          ))}
         <div
           data-stage=""
           tabIndex={-1}
@@ -322,7 +325,9 @@ export function App() {
           {board && <HomeScreen />}
           {view === "settings" && <SettingsScreen />}
         </div>
-        {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
+        {!controlOff && !wall && (
+          <Rail side="right" panels={placed.right} theme={theme} away={away} />
+        )}
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}

@@ -18,6 +18,10 @@ export type QuotaMeterProps = {
    */
   clockPercent?: number;
   style?: React.CSSProperties;
+  /** Leaves the pace word off; the bar's color still carries it, and "low" is still said. */
+  hidePace?: boolean;
+  /** In a narrow column, drops the value under its label rather than cutting off the reset. */
+  wrapValue?: boolean;
 };
 
 /**
@@ -47,6 +51,8 @@ export function QuotaMeter({
   resetText,
   clockPercent,
   style,
+  hidePace,
+  wrapValue,
 }: QuotaMeterProps) {
   const known = typeof percentRemaining === "number";
   const low = known && percentRemaining <= 10;
@@ -54,7 +60,7 @@ export function QuotaMeter({
   const clock =
     typeof clockPercent === "number" ? Math.max(0, Math.min(100, clockPercent)) : undefined;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, ...style }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: wrapValue ? 4 : 6, ...style }}>
       {/* The label holds its ground; a cramped host truncates the value's
           tail (the reset note) with an ellipsis instead of overlapping
           neighbors (design skill QuotaMeter rule). */}
@@ -64,6 +70,7 @@ export function QuotaMeter({
           alignItems: "baseline",
           justifyContent: "space-between",
           gap: 12,
+          ...(wrapValue ? { flexWrap: "wrap", rowGap: 2 } : {}),
         }}
       >
         <span
@@ -87,6 +94,7 @@ export function QuotaMeter({
             minWidth: 0,
             overflow: "hidden",
             textOverflow: "ellipsis",
+            ...(wrapValue ? { marginInlineStart: "auto" } : {}),
           }}
         >
           {known ? (
@@ -97,7 +105,7 @@ export function QuotaMeter({
             m.uiQuotaNoData()
           )}
           {/* An unknown pace says nothing - no placeholder glyph. */}
-          {known && (low || pace !== "unknown") && (
+          {known && (low || (!hidePace && pace !== "unknown")) && (
             <span>
               {" "}
               · <span style={{ color }}>{low ? m.uiQuotaLow() : paceLabels[pace]()}</span>

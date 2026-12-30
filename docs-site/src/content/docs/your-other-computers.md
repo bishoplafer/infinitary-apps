@@ -79,7 +79,7 @@ A computer that only controls your first mate needs a new link to come back.
 
 ## Use a small touch screen as a wall display
 
-A computer that only controls your first mate can show a wall view: the whole screen, your Waiting and Working tasks beside the cards, larger buttons, and a display that stays awake.
+A computer that only controls your first mate can show a wall view: the whole screen, what its computer and your Claude accounts have left beside the cards, larger buttons, and a display that stays awake.
 Turn it on in Settings → Appearance → Wall view, or join with `infinitary join --wall`, which reads a link from standard input. Add `--size=90` to start a small screen at a smaller Size.
 Turn it off in the same place to get the ordinary window back.
 

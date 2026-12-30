@@ -8138,6 +8138,14 @@
 "viewReturnPasteSend" = "Enviar a %1$@";
 "viewSecretsUpdateThere" = "Actualiza Infinitary en %1$@ para gestionar Secretos desde aquí.";
 "viewSignInAnotherUpdateThere" = "Actualiza Infinitary en %1$@ para cambiar desde aquí la cuenta de Google de otra computadora.";
+"viewWallClaude" = "Uso de Claude";
+"viewWallDisk" = "Disco";
+"viewWallFree" = "%1$@ libres";
+"viewWallMemory" = "Memoria";
+"viewWallProcessor" = "Procesador";
+"viewWallReadings" = "Uso del ordenador y de Claude";
+"viewWallSession" = "Sesión";
+"viewWallWeekly" = "Semanal";
 "viewWorkAppPlace" = "Esta computadora no puede hacer trabajo para %1$@: Infinitary se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo a Aplicaciones, ábrelo desde allí y vuelve a intentarlo.";
 "viewWorkBackgroundOff" = "Esta computadora no puede hacer trabajo para %1$@: Infinitary no tiene permiso para funcionar en segundo plano. En una Mac, actívalo en Configuración del Sistema › General › Ítems de inicio y vuelve a intentarlo.";
 "viewWorkFolded" = "Sin trabajo nuevo aquí";

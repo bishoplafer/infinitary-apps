@@ -10445,6 +10445,14 @@
     <string name="viewReturnPasteSend">إرسال إلى %1$s</string>
     <string name="viewSecretsUpdateThere">حدّث Infinitary على %1$s لإدارة الأسرار من هنا.</string>
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
+    <string name="viewWallClaude">استخدام Claude</string>
+    <string name="viewWallDisk">القرص</string>
+    <string name="viewWallFree">%1$s متاحة</string>
+    <string name="viewWallMemory">الذاكرة</string>
+    <string name="viewWallProcessor">المعالج</string>
+    <string name="viewWallReadings">استخدام الكمبيوتر وClaude</string>
+    <string name="viewWallSession">الفترة</string>
+    <string name="viewWallWeekly">أسبوعيًا</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">لا عمل جديد هنا</string>

@@ -7,21 +7,25 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { runJoinCommand } from "../../src/main/joinCommand";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardArrived } from "./cardArrival";
+import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
+import { seedQuotaFixture } from "./quotaFixtures";
 import { type Finger, touchscreen } from "./touch";
 
 /**
  * The wall view on a small touch screen (docs/view.md, "The wall view"):
- * after `join --wall` the Tasks panel is open beside the card stack, at
- * 1280 x 720 and at 1024 x 600, unless the person folded it, and the
- * window's buttons stay on the screen.
+ * after `join --wall` the readings of the first mate's computer and its Claude
+ * accounts stand beside the card stack, at 1280 x 720 and at 1024 x 600, and
+ * the window's buttons stay on the screen.
  */
 
 async function home(
   moreCards: { id: string; title: string; body: string }[] = [],
   answered?: { text: string; reply: string },
+  claude = false,
 ): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-wall-home-");
   const db = openDatabase(dir);
@@ -64,7 +68,60 @@ async function home(
     capture.markAnswered("typed", null);
   }
   db.close();
-  return launchApp({ userDataDir: dir, env: { INFINITARY_DEVICE_NAME: "Home Mac" } });
+  const env = { INFINITARY_DEVICE_NAME: "Home Mac" };
+  if (!claude) return launchApp({ userDataDir: dir, env });
+  return launchSignedInClaude(CLAUDE_ACCOUNTS[0].id, {
+    userDataDir: dir,
+    withMockProvider: true,
+    env: { ...env, INFINITARY_QUOTA_FIXTURE_DIR: seedClaude(dir) },
+  });
+}
+
+/** Two accounts, each with a one-model limit below its weekly: the tallest the readings get. */
+const CLAUDE_ACCOUNTS = [
+  { id: "acct_claude1", email: "first@example.com", left: [68, 31, 12] },
+  { id: "acct_claude2", email: "second@example.com", left: [93, 57, 20] },
+] as const;
+
+function seedClaude(dir: string): string {
+  for (const { id } of CLAUDE_ACCOUNTS) seedAccountStore(dir, "anthropic-claude", id);
+  seedAccountRegistry(
+    dir,
+    CLAUDE_ACCOUNTS.map(({ id, email }, n) => ({
+      id,
+      providerId: "anthropic-claude",
+      kind: "subscription_oauth",
+      label: email,
+      enabled: true,
+      createdAt: Date.parse("2026-08-04T00:00:00Z") + n,
+    })),
+  );
+  const now = Date.now();
+  const window = (id: string, label: string, percentRemaining: number, hours: number) => ({
+    id,
+    label,
+    percentRemaining,
+    resetsAtMs: now + hours * 3_600_000,
+    pace: "behind" as const,
+  });
+  return seedQuotaFixture(scratchDir("infinitary-wall-quota-"), {
+    generatedAt: new Date(now).toISOString(),
+    fetchedAt: now,
+    providers: CLAUDE_ACCOUNTS.map(({ id, email, left }) => ({
+      provider: "claude",
+      label: "Claude",
+      accountId: id,
+      accountLabel: email,
+      status: "ok",
+      stale: false,
+      measuredAt: now,
+      windows: [
+        window("five_hour", "session", left[0], 2),
+        window("seven_day", "weekly", left[1], 62),
+        window("model:opus", "Opus weekly", left[2], 62),
+      ],
+    })),
+  });
 }
 
 /**
@@ -136,15 +193,15 @@ const edges = (page: Page, selector: string) =>
     }),
   );
 
-test("the wall view shows Tasks beside the card until the person folds it", async () => {
+test("the wall view shows what is left beside the card, in place of Tasks", async () => {
   const opened: LaunchedApp[] = [];
   try {
-    const pro = await home();
+    const pro = await home([], undefined, true);
     opened.push(pro);
     const view = await wallViewOf(pro);
     opened.push(view);
-    const panel = view.page.locator('[data-side-panel="now"]');
-    const body = panel.locator("[data-side-panel-body]");
+    const readings = view.page.locator("[data-wall-readings]");
+    const tasks = view.page.locator('[data-side-panel="now"]');
     const card = view.page.locator("[data-card-surface]").first();
 
     for (const [width, height] of [
@@ -153,20 +210,30 @@ test("the wall view shows Tasks beside the card until the person folds it", asyn
     ] as const) {
       await sizeWindow(view, width, height);
       await expect(card).toBeVisible();
-      await expect(body).toBeVisible();
-      await expect(
-        panelBody(view.page, "now").getByRole("button", { name: /backlog/i }),
-      ).toBeVisible();
-      // The card and the message box stand wholly right of the panel.
+      await expect(tasks).toHaveCount(0);
+      await expect(readings.getByRole("heading")).toHaveText([
+        "Home Mac",
+        "Claude · Account 1",
+        "Claude · Account 2",
+      ]);
+      for (const text of ["Processor", "Memory", "Disk", "12% left", "20% left"])
+        await expect(readings).toContainText(text);
+      await expect(readings).not.toContainText("@example.com");
+      // Nothing is out of sight below the column's foot.
+      await expect
+        .poll(() => readings.evaluate((column) => column.scrollHeight - column.clientHeight))
+        .toBe(0);
+      // The card and the message box stand wholly right of the readings.
       await expect(async () => {
-        const [tasks] = await edges(view.page, '[data-side-panel="now"]');
+        const [column] = await edges(view.page, "[data-wall-readings]");
         const beside = [
           ...(await edges(view.page, "[data-card-surface]")),
           ...(await edges(view.page, "[data-prompt-dock]")),
         ];
+        expect(column!.right).toBeGreaterThan(0);
         expect(beside.length).toBeGreaterThanOrEqual(2);
         for (const box of beside) {
-          expect(box.left).toBeGreaterThanOrEqual(tasks!.right);
+          expect(box.left).toBeGreaterThanOrEqual(column!.right);
           expect(box.right).toBeLessThanOrEqual(width);
         }
       }).toPass();
@@ -175,15 +242,12 @@ test("the wall view shows Tasks beside the card until the person folds it", asyn
       for (const button of buttons) expect(button.right).toBeLessThanOrEqual(width);
     }
 
-    await panel.locator("[data-side-panel-chevron]").click();
-    await expect(body).toBeHidden();
+    // Any other window keeps Tasks and gains no panel.
     await setWallView(view.page, false);
-    await setWallView(view.page, true);
-    await expect(panel.locator("[data-side-panel-chevron]")).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
-    await expect(body).toBeHidden();
+    // Wide enough that the message box covers no panel header.
+    await sizeWindow(view, 1600, 900);
+    await expect(tasks).toBeVisible();
+    await expect(readings).toHaveCount(0);
   } finally {
     for (const app of opened.reverse()) await app.close();
   }

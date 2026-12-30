@@ -8425,6 +8425,14 @@ viewReturnPasteRefused
 viewReturnPasteSend	mac	
 viewSecretsUpdateThere	mac	
 viewSignInAnotherUpdateThere	mac	
+viewWallClaude		
+viewWallDisk		
+viewWallFree	size	
+viewWallMemory		
+viewWallProcessor		
+viewWallReadings		
+viewWallSession		
+viewWallWeekly		
 viewWorkAppPlace	home	
 viewWorkBackgroundOff	home	
 viewWorkFolded		
