@@ -53,7 +53,7 @@
 /* The wall view's readings hold the window's left, so the line keeps to the
    stage and covers none of them. */
 html[data-wall] .fm-remote-pill {
-  left: var(--stage-centre); /* physical, as above */
+  left: var(--stage-centre); /* physical: centred with translateX(-50%), as above */
   max-width: calc(100% - var(--stage-rails) - 2 * var(--space-3));
 }
 

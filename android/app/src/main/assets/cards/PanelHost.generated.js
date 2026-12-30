@@ -260334,6 +260334,271 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to switch another computer's Google account from here.`;
   }
+  function viewWallClaude() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام Claude`;
+      case "de":
+        return `Claude-Nutzung`;
+      case "es":
+        return `Uso de Claude`;
+      case "fr":
+        return `Utilisation de Claude`;
+      case "ja":
+        return `Claude の使用状況`;
+      case "ko":
+        return `Claude 사용량`;
+      case "pl":
+        return `Użycie Claude`;
+      case "pt-BR":
+        return `Uso do Claude`;
+      case "ru":
+        return `Использование Claude`;
+      case "vi":
+        return `Mức dùng Claude`;
+      case "zh-Hans":
+        return `Claude 用量`;
+      case "zh-Hant":
+        return `Claude 用量`;
+      case "en-XA":
+        return `[Çļáûðé ûšáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮Claude usage‬`;
+    }
+    return `Claude usage`;
+  }
+  function viewWallDisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرص`;
+      case "de":
+        return `Festplatte`;
+      case "es":
+        return `Disco`;
+      case "fr":
+        return `Disque`;
+      case "ja":
+        return `ディスク`;
+      case "ko":
+        return `디스크`;
+      case "pl":
+        return `Dysk`;
+      case "pt-BR":
+        return `Disco`;
+      case "ru":
+        return `Диск`;
+      case "vi":
+        return `Ổ đĩa`;
+      case "zh-Hans":
+        return `磁盘`;
+      case "zh-Hant":
+        return `磁碟`;
+      case "en-XA":
+        return `[Ðîšķ ~~]`;
+      case "ar-XB":
+        return `‮Disk‬`;
+    }
+    return `Disk`;
+  }
+  function viewWallFree(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${size} متاحة`;
+      case "de":
+        return `${size} frei`;
+      case "es":
+        return `${size} libres`;
+      case "fr":
+        return `${size} libres`;
+      case "ja":
+        return `空き ${size}`;
+      case "ko":
+        return `${size} 남음`;
+      case "pl":
+        return `${size} wolne`;
+      case "pt-BR":
+        return `${size} livres`;
+      case "ru":
+        return `${size} свободно`;
+      case "vi":
+        return `còn trống ${size}`;
+      case "zh-Hans":
+        return `可用 ${size}`;
+      case "zh-Hant":
+        return `可用 ${size}`;
+      case "en-XA":
+        return `[${size} ƒŕéé ~~]`;
+      case "ar-XB":
+        return `${size}‮ free‬`;
+    }
+    return `${size} free`;
+  }
+  function viewWallMemory() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الذاكرة`;
+      case "de":
+        return `Arbeitsspeicher`;
+      case "es":
+        return `Memoria`;
+      case "fr":
+        return `Mémoire`;
+      case "ja":
+        return `メモリ`;
+      case "ko":
+        return `메모리`;
+      case "pl":
+        return `Pamięć`;
+      case "pt-BR":
+        return `Memória`;
+      case "ru":
+        return `Память`;
+      case "vi":
+        return `Bộ nhớ`;
+      case "zh-Hans":
+        return `内存`;
+      case "zh-Hant":
+        return `記憶體`;
+      case "en-XA":
+        return `[Ṁéɱöŕý ~~]`;
+      case "ar-XB":
+        return `‮Memory‬`;
+    }
+    return `Memory`;
+  }
+  function viewWallProcessor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المعالج`;
+      case "de":
+        return `Prozessor`;
+      case "es":
+        return `Procesador`;
+      case "fr":
+        return `Processeur`;
+      case "ja":
+        return `プロセッサ`;
+      case "ko":
+        return `프로세서`;
+      case "pl":
+        return `Procesor`;
+      case "pt-BR":
+        return `Processador`;
+      case "ru":
+        return `Процессор`;
+      case "vi":
+        return `Bộ xử lý`;
+      case "zh-Hans":
+        return `处理器`;
+      case "zh-Hant":
+        return `處理器`;
+      case "en-XA":
+        return `[Þŕöçéššöŕ ~~~]`;
+      case "ar-XB":
+        return `‮Processor‬`;
+    }
+    return `Processor`;
+  }
+  function viewWallReadings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام الكمبيوتر وClaude`;
+      case "de":
+        return `Computer- und Claude-Nutzung`;
+      case "es":
+        return `Uso del ordenador y de Claude`;
+      case "fr":
+        return `Utilisation de l’ordinateur et de Claude`;
+      case "ja":
+        return `コンピュータと Claude の使用状況`;
+      case "ko":
+        return `컴퓨터 및 Claude 사용량`;
+      case "pl":
+        return `Użycie komputera i Claude`;
+      case "pt-BR":
+        return `Uso do computador e do Claude`;
+      case "ru":
+        return `Использование компьютера и Claude`;
+      case "vi":
+        return `Mức dùng máy tính và Claude`;
+      case "zh-Hans":
+        return `电脑和 Claude 用量`;
+      case "zh-Hant":
+        return `電腦和 Claude 用量`;
+      case "en-XA":
+        return `[Çöɱþûţéŕ áñð Çļáûðé ûšáĝé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Computer and Claude usage‬`;
+    }
+    return `Computer and Claude usage`;
+  }
+  function viewWallSession() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفترة`;
+      case "de":
+        return `Sitzung`;
+      case "es":
+        return `Sesión`;
+      case "fr":
+        return `Session`;
+      case "ja":
+        return `セッション`;
+      case "ko":
+        return `세션`;
+      case "pl":
+        return `Sesja`;
+      case "pt-BR":
+        return `Sessão`;
+      case "ru":
+        return `Сеанс`;
+      case "vi":
+        return `Phiên`;
+      case "zh-Hans":
+        return `时段`;
+      case "zh-Hant":
+        return `時段`;
+      case "en-XA":
+        return `[Šéššîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Session‬`;
+    }
+    return `Session`;
+  }
+  function viewWallWeekly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسبوعيًا`;
+      case "de":
+        return `Wöchentlich`;
+      case "es":
+        return `Semanal`;
+      case "fr":
+        return `Hebdomadaire`;
+      case "ja":
+        return `週間`;
+      case "ko":
+        return `주간`;
+      case "pl":
+        return `Tygodniowo`;
+      case "pt-BR":
+        return `Semanal`;
+      case "ru":
+        return `Неделя`;
+      case "vi":
+        return `Hằng tuần`;
+      case "zh-Hans":
+        return `每周`;
+      case "zh-Hant":
+        return `每週`;
+      case "en-XA":
+        return `[Ŵééķļý ~~]`;
+      case "ar-XB":
+        return `‮Weekly‬`;
+    }
+    return `Weekly`;
+  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -270319,6 +270584,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewReturnPasteSend,
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
+    viewWallClaude,
+    viewWallDisk,
+    viewWallFree,
+    viewWallMemory,
+    viewWallProcessor,
+    viewWallReadings,
+    viewWallSession,
+    viewWallWeekly,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -277438,6 +277711,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewReturnPasteSend": ["mac"],
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
+    "viewWallClaude": [],
+    "viewWallDisk": [],
+    "viewWallFree": ["size"],
+    "viewWallMemory": [],
+    "viewWallProcessor": [],
+    "viewWallReadings": [],
+    "viewWallSession": [],
+    "viewWallWeekly": [],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],

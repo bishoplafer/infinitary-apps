@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "60793b3e89e804cf"
+    "6609f14f0f90524c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
