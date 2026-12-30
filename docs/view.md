@@ -432,6 +432,7 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 - **Nothing to type on a card.**
   Such a screen has no keyboard, so a card draws its buttons and no reply field or Chat button, and a browser request's docked card draws none either.
   The buttons that step between cards, their count and N new stand in the bottom bar beside Talk (`talkPagerSlot.ts`), larger than under a card, and a maximized card, which hides that bar, keeps them under it.
+  A thread's Collapse control leads its header instead of ending it, so hiding the thread leaves no button where the finger pressed.
 - **Large controls.**
   Every button, switch, tab, link, field and summary is at least 48 px tall, and a button at least 48 px wide, in the window (`html[data-wall]`, `src/renderer/src/design/styles.css`) and in each frame, which gets the same rule with its theme sheet (`WALL_FRAME_RULE`, `FrameMount`).
   Where the app draws the window's own buttons, the top bar keeps their larger width clear.

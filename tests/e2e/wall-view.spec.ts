@@ -331,6 +331,24 @@ test("a tap on N new shows a card from the conversation and over the last turn",
   }
 });
 
+/** The names of the buttons a tap anywhere in `box` would press. */
+function buttonsUnder(
+  page: Page,
+  box: { x: number; y: number; width: number; height: number },
+): Promise<string[]> {
+  return page.evaluate(({ x, y, width, height }) => {
+    const names = new Set<string>();
+    for (const across of [0.05, 0.5, 0.95])
+      for (const down of [0.05, 0.5, 0.95]) {
+        const button = document
+          .elementFromPoint(x + width * across, y + height * down)
+          ?.closest("button");
+        if (button) names.add(button.getAttribute("aria-label") ?? button.textContent ?? "");
+      }
+    return [...names];
+  }, box);
+}
+
 /** A thread on the open card, and two ended cards: one talked about, one with only its ended line. */
 function seedThreads(cards: CardStore): void {
   cards.appendMessage({ cardId: "flaky", who: "captain", text: "Which test is it?" });
@@ -364,7 +382,9 @@ function seedThreads(cards: CardStore): void {
 /**
  * The reported fault: on a small touch screen show or hide of a card's thread
  * did nothing. An ended card ignored its arrow, and a finger's tap brought up
- * the key reminder, whose words name the command and take no tap.
+ * the key reminder, whose words name the command and take no tap. The
+ * captain's steer on the bottom bar adds that no button lands where the arrow
+ * was, where a quick second tap would press it.
  */
 test("a finger hides and shows a card's thread, ended or not, with no key reminder", async () => {
   const opened: LaunchedApp[] = [];
@@ -386,9 +406,14 @@ test("a finger hides and shows a card's thread, ended or not, with no key remind
     ] as const) {
       await showCard(view.page, title);
       await cardArrived(view.page);
+      const spot = (await arrow.boundingBox())!;
       await finger.tap(arrow);
       await expect(thread, `${title}: the arrow hides the thread`).toHaveCount(0);
       await expect(line).toContainText(latest);
+      await cardArrived(view.page);
+      expect(await buttonsUnder(view.page, spot), `${title}: a second tap presses nothing`).toEqual(
+        [],
+      );
       await expect(reminder).toHaveCount(0);
       await finger.tap(line);
       await expect(thread, `${title}: its latest line shows the thread`).toHaveCount(1);
