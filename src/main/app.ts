@@ -60,7 +60,10 @@ import { macVersionArgument, majorVersion, platformArgument } from "@shared/plat
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { remoteAllowed } from "@shared/remoteAccess";
+import { voiceModelStandIn } from "@shared/voice";
+import { speechEngine } from "@shared/voiceRecognizer";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
+import { loadSpeechModel, speechModelPath } from "../core/call/speechDetector";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
 import { nameAppMenu } from "./appMenu";
@@ -148,8 +151,10 @@ import {
   readPackageJsonAt,
   windowStaysHidden,
 } from "./userDataDir";
+import { hasGraphicsCard } from "./voice/graphicsCard";
+import { createTalkEar } from "./voice/talkEar";
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
-import { VoiceModelService } from "./voice/voiceModelService";
+import { PARAKEET_MODEL, VoiceModelService, WHISPER_MODEL } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
@@ -957,12 +962,16 @@ export async function startApp(
         ...(desktop.closeToIcon ? { openWindow: () => reopen() } : {}),
       });
       // Voice models live in the data folder, which the window beside a run reads too.
-      const voiceModel = new VoiceModelService(join(dataDir, "models"));
-      // The voice helper (docs/architecture.md section 8): Whisper in a
-      // process of its own, started on the first recording. A development
-      // run may name another entry that speaks its messages, as the
-      // end-to-end suite does in place of the 1.6 GB model.
+      const engine = speechEngine(hasGraphicsCard());
+      const voiceModel = new VoiceModelService(join(dataDir, "models"), {
+        model: engine === "parakeet" ? PARAKEET_MODEL : WHISPER_MODEL,
+      });
+      // The voice helper (docs/architecture.md section 8): the speech model
+      // in a process of its own, started on the first recording. A
+      // development run may name another entry that speaks its messages, as
+      // the end-to-end suite does in place of the real model.
       const voiceHelperOptions = {
+        engine,
         entryPath:
           (isDev && settingFrom(process.env, "VOICE_HELPER_ENTRY")) ||
           join(mainDir, "voiceHelper.js"),
@@ -976,17 +985,20 @@ export async function startApp(
       const voicePlace = speechPlace(voiceHelperOptions);
       // A run has nobody to speak to it.
       if (!windowless) void voicePlace();
+      // The end-to-end suite and development call a model ready that is not on disk.
+      const voiceModelOwn = {
+        modelReady: async () =>
+          voiceModelStandIn(!isDev, process.env) || (await voiceModel.modelReady()),
+        ensureModel: (progress: Parameters<VoiceModelService["ensureModel"]>[0]) =>
+          voiceModel.ensureModel(progress),
+      };
       const voiceHost = {
         ...host,
         // The shell is made below, before any core starts.
         get notifications() {
           return shell.ownNotifications;
         },
-        voice: {
-          modelReady: () => voiceModel.modelReady(),
-          ensureModel: (progress: Parameters<VoiceModelService["ensureModel"]>[0]) =>
-            voiceModel.ensureModel(progress),
-        },
+        voice: voiceModelOwn,
       };
       // This Mac's own name, which a device says it joined from and a paired
       // view says it controls (docs/devices.md). A development run may stand
@@ -1072,6 +1084,7 @@ export async function startApp(
       // Loaded by the core's start alone, so a window that starts no core never evaluates it.
       let coreCode: typeof import("./coreCode") | undefined;
       const shell: Shell = new Shell({
+        voice: voiceModelOwn,
         keyReminders: () => keyReminders,
         keySystem: desktop.keys,
         policy,
@@ -1459,7 +1472,11 @@ export async function startApp(
         host,
         frameMounts,
         fileViews,
-        voice: { place: voicePlace, helper: voiceHelper },
+        voice: {
+          place: voicePlace,
+          helper: voiceHelper,
+          ear: createTalkEar(() => loadSpeechModel(speechModelPath(host.app))),
+        },
         reset: resets.inApp(shell, secrets?.authentication),
       });
       handleVoiceModelProtocol(voiceModel);

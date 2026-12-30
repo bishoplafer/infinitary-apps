@@ -5,8 +5,8 @@ import { RecognizerClient, type RecognizerPlace } from "@shared/voiceRecognizer"
  * section 8, "Where speech runs"). Where this computer's speech library can
  * use its graphics card the voice helper, a process of its own, holds the
  * model, and the window only hands it each recording; where it cannot, a Web
- * Worker in the window does; with no graphics card, nothing does. Asked once
- * per window.
+ * Worker in the window does; with no graphics card only the wall view's Talk
+ * button records, and the helper takes it. Asked once per window.
  */
 let place: Promise<RecognizerPlace> | null = null;
 
@@ -35,7 +35,7 @@ const inWindow = new RecognizerClient((events) => {
 
 /** Loads the model and primes WebGPU once per recognizer. Safe to call repeatedly. */
 export async function warmUpWhisper(): Promise<void> {
-  if ((await recognizerPlace()) === "helper") {
+  if ((await recognizerPlace()) !== "window") {
     await window.infinitary.voice.warmUp();
     return;
   }
@@ -44,7 +44,7 @@ export async function warmUpWhisper(): Promise<void> {
 
 /** Transcribes 16kHz mono PCM to text. */
 export async function transcribeAudio(audio: Float32Array): Promise<string> {
-  if ((await recognizerPlace()) === "helper") {
+  if ((await recognizerPlace()) !== "window") {
     return (await window.infinitary.voice.transcribe(audio)).text;
   }
   return inWindow.transcribe(audio);

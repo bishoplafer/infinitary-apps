@@ -1,7 +1,7 @@
 import { mkdir, open, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import type { VoiceDownloadProgress } from "@shared/voice";
-import { WHISPER_MODEL_ID } from "@shared/voiceRecognizer";
+import { PARAKEET_FILES, PARAKEET_MODEL_ID, WHISPER_MODEL_ID } from "@shared/voiceRecognizer";
 
 /** The transformers.js model id; also the on-disk folder name under `modelsDir`. */
 export const VOICE_MODEL_ID = WHISPER_MODEL_ID;
@@ -48,6 +48,35 @@ export const VOICE_MODEL_FILE_BYTES: Readonly<Record<VoiceModelFile, number>> = 
   "onnx/decoder_model_merged_q4.onnx": 334_147_222,
 };
 
+/** A model this service downloads: where from, and each file's exact size at that revision. */
+export type VoiceModel = {
+  /** The on-disk folder name under `modelsDir`. */
+  id: string;
+  repo: string;
+  revision: string;
+  bytes: Readonly<Record<string, number>>;
+};
+
+export const WHISPER_MODEL: VoiceModel = {
+  id: VOICE_MODEL_ID,
+  repo: VOICE_MODEL_REPO,
+  revision: VOICE_MODEL_REVISION,
+  bytes: VOICE_MODEL_FILE_BYTES,
+};
+
+/** Parakeet (CC-BY-4.0, NVIDIA) as sherpa-onnx's maintainer converted it, pinned like Whisper. */
+export const PARAKEET_MODEL: VoiceModel = {
+  id: PARAKEET_MODEL_ID,
+  repo: "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+  revision: "c71fb9dd741f3f98f5149db796c59affd29341f3",
+  bytes: {
+    [PARAKEET_FILES.encoder]: 652_282_309,
+    [PARAKEET_FILES.decoder]: 7_257_753,
+    [PARAKEET_FILES.joiner]: 1_739_080,
+    [PARAKEET_FILES.tokens]: 9_384,
+  },
+};
+
 /**
  * The share of the run's bytes between two progress events. An event per
  * network chunk would send the window about 20,000 messages for the whole
@@ -59,13 +88,15 @@ type FetchImpl = (url: string) => Promise<Response>;
 
 type VoiceModelDeps = {
   fetchImpl?: FetchImpl;
+  /** The model to download; Whisper when unnamed. */
+  model?: VoiceModel;
   /** The sizes the bar counts against; tests serve files smaller than the model's. */
-  fileBytes?: Readonly<Record<VoiceModelFile, number>>;
+  fileBytes?: Readonly<Record<string, number>>;
 };
 
 /**
- * Owns the on-disk Whisper model: knows whether it is
- * fully present, downloads it once from the pinned HuggingFace revision into
+ * Owns one on-disk speech model: knows whether it is
+ * fully present, downloads it once from its pinned HuggingFace revision into
  * `userData/models/`, and resolves `app-model://` requests to safe on-disk
  * paths. Only the main process touches the network; the voice helper reads
  * the files from disk, and the window's worker (an Intel Mac) over the
@@ -74,7 +105,9 @@ type VoiceModelDeps = {
  */
 export class VoiceModelService {
   private readonly fetchImpl: FetchImpl;
-  private readonly fileBytes: Readonly<Record<VoiceModelFile, number>>;
+  private readonly model: VoiceModel;
+  private readonly files: readonly string[];
+  private readonly fileBytes: Readonly<Record<string, number>>;
   // One shared download at a time; concurrent callers await the same run.
   private inFlight: Promise<void> | null = null;
   private readonly progressListeners = new Set<(progress: VoiceDownloadProgress) => void>();
@@ -84,15 +117,17 @@ export class VoiceModelService {
     deps: VoiceModelDeps = {},
   ) {
     this.fetchImpl = deps.fetchImpl ?? ((url) => fetch(url));
-    this.fileBytes = deps.fileBytes ?? VOICE_MODEL_FILE_BYTES;
+    this.model = deps.model ?? WHISPER_MODEL;
+    this.files = Object.keys(this.model.bytes);
+    this.fileBytes = deps.fileBytes ?? this.model.bytes;
   }
 
   modelDir(): string {
-    return join(this.modelsDir, VOICE_MODEL_ID);
+    return join(this.modelsDir, this.model.id);
   }
 
   async modelReady(): Promise<boolean> {
-    for (const file of VOICE_MODEL_FILES) {
+    for (const file of this.files) {
       try {
         const info = await stat(join(this.modelDir(), file));
         if (!info.isFile() || info.size === 0) return false;
@@ -147,8 +182,8 @@ export class VoiceModelService {
    * file's end reads exactly 1 whatever the host sent.
    */
   private async runDownload(): Promise<void> {
-    const missing: VoiceModelFile[] = [];
-    for (const file of VOICE_MODEL_FILES) {
+    const missing: string[] = [];
+    for (const file of this.files) {
       try {
         const info = await stat(join(this.modelDir(), file));
         if (info.isFile() && info.size > 0) continue;
@@ -157,10 +192,11 @@ export class VoiceModelService {
     }
     if (missing.length === 0) return;
 
-    const runBytes = missing.reduce((sum, file) => sum + this.fileBytes[file], 0);
+    const size = (file: string) => this.fileBytes[file] ?? 0;
+    const runBytes = missing.reduce((sum, file) => sum + size(file), 0);
     let doneBytes = 0;
     let shown = 0;
-    const report = (file: VoiceModelFile, fileIndex: number, bytes: number, fileEnd: boolean) => {
+    const report = (file: string, fileIndex: number, bytes: number, fileEnd: boolean) => {
       const fraction = bytes / runBytes;
       if (fileEnd ? fraction === shown : fraction - shown < VOICE_PROGRESS_STEP) return;
       shown = fraction;
@@ -173,18 +209,17 @@ export class VoiceModelService {
     };
 
     for (let i = 0; i < missing.length; i++) {
-      const file = missing[i] as VoiceModelFile;
-      const size = this.fileBytes[file];
+      const file = missing[i] as string;
       await this.downloadFile(file, (received) =>
-        report(file, i, doneBytes + Math.min(received, size), false),
+        report(file, i, doneBytes + Math.min(received, size(file)), false),
       );
-      doneBytes += size;
+      doneBytes += size(file);
       report(file, i, doneBytes, true);
     }
   }
 
   private async downloadFile(file: string, onReceived: (bytes: number) => void): Promise<void> {
-    const url = `https://huggingface.co/${VOICE_MODEL_REPO}/resolve/${VOICE_MODEL_REVISION}/${file}`;
+    const url = `https://huggingface.co/${this.model.repo}/resolve/${this.model.revision}/${file}`;
     const response = await this.fetchImpl(url);
     if (!response.ok) {
       throw new Error(`Could not download ${file} (HTTP ${response.status}).`);

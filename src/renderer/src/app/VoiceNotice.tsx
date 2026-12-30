@@ -38,6 +38,7 @@ export function VoiceNotice({
     window.addEventListener("focus", recheckMicAccess);
     return () => window.removeEventListener("focus", recheckMicAccess);
   }, [accessShut, recheckMicAccess]);
+  const parakeet = useShellStore((s) => s.speechPlace === "none");
   if (!notice) return null;
   // A Mac and Windows name their own settings and open them; another
   // desktop's differ by desktop, so the line names them and opens nothing.
@@ -54,7 +55,7 @@ export function VoiceNotice({
           <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
             {beforeSize}
             <span style={{ fontFamily: "var(--font-mono)", color: "var(--fg-1)" }}>
-              {m.shellVoiceModelSize()}
+              {parakeet ? m.talkModelSize() : m.shellVoiceModelSize()}
             </span>
             {afterSize}
           </span>

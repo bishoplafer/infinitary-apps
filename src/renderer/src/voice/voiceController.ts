@@ -15,6 +15,8 @@ export type Listening = {
   onPieceFailed: () => void;
   /** The recording guard ended capture; finish it like a release. */
   onLimit: () => void;
+  /** Each captured frame, for a recording that ends on a pause. */
+  onFrame?: (frame: Float32Array, rate: number) => void;
 };
 
 /**
@@ -40,6 +42,7 @@ class VoiceController {
     this.pieces = null;
     const recorder = new MicRecorder();
     recorder.onLimitReached = listening.onLimit;
+    recorder.onFrame = listening.onFrame ?? null;
     recorder.onPiece = (clip) => {
       const earlier = this.pieces ?? Promise.resolve();
       this.pieces = earlier.then(() => this.transcribePiece(clip, recording, listening));

@@ -1523,6 +1523,8 @@ commandSettingsUsageWords
 commandSizeLarger		
 commandSizeReset		
 commandSizeSmaller		
+commandTalkToggle		
+commandTalkToggleWords		
 commandTaskCloseDone		
 commandTaskCloseDoneWords		
 commandTaskEditTags		
@@ -4651,6 +4653,7 @@ refuseNoCardIsShown
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
+refuseNoMessageBox		
 refuseNoMessageToRevert		
 refuseNoOtherCardIsNew		
 refuseNoPageToPointAt		
@@ -4675,6 +4678,9 @@ refuseShowAStartedTaskThatCanSwitchModel
 refuseShowAStartedTasksRecordFirst		
 refuseShowATaggableTasksRecordFirst		
 refuseTabIsOnComputer	computer,tab	
+refuseTalkOnCall		
+refuseTalkStillSending		
+refuseTalkWallViewOnly		
 refuseThatTabIsAlreadyShown		
 refuseThereIsNoOtherTabToGo		
 refuseThereIsOnlyOneProject		
@@ -7973,6 +7979,15 @@ shellVoiceOpenWindowsSettings
 starAskButton		
 starAskLabel		
 starAskWords		
+talkButton		
+talkCancel		
+talkListening		
+talkModelSize		
+talkNoMicrophone		
+talkNotSent		
+talkSendAgain		
+talkSending		
+talkWriting		
 taskBacklogCrewStopped	until,why	
 taskBacklogReviewStopped	review,until,why	
 taskBacklogStartedOnReason	reason	

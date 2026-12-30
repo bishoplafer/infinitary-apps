@@ -15,6 +15,7 @@ import { scrollShownCard } from "../cardStage";
 import { mainMessageRefusal } from "../composer";
 import type { StackEntry } from "../stack";
 import { useShellStore } from "../store";
+import { talkMode } from "../voice";
 import { BrowserRequestColumn, BrowserRequestLine } from "./BrowserRequestColumn";
 import type { EntryView } from "./entryView";
 import { StackedCard, type StackedCardProps } from "./StackedCard";
@@ -149,6 +150,9 @@ export function EntrySurface({
         ? cardPresentation(entry)
         : "",
   );
+  // The wall view has no keyboard: its cards keep the thread and their
+  // buttons, and draw no field to type in (docs/view.md, "The wall view").
+  const wall = useShellStore(talkMode);
   const id = entry.id;
   const key = useRef(drawKey);
   key.current = drawKey;
@@ -324,6 +328,8 @@ export function EntrySurface({
   // while no thread is open beside it, and the foot of the thread column
   // once one is. The same draft either way; the focus follows the field.
   const replyable = view.replyable && !prepared;
+  const typeable = replyable && !wall;
+  const cueOnly = replyable && !beside && (wall || view.chatFirst);
   const collect: CollectAnswers = (focusUnpicked) =>
     collectRef.current?.(focusUnpicked) ??
     Promise.resolve(useShellStore.getState().cardAnswers[id]);
@@ -342,9 +348,10 @@ export function EntrySurface({
           bare={prepared}
           active={active}
           reply={
-            replyable && !beside && view.chatFirst ? (
-              // No field under masked ones: the collapsed thread's latest
-              // line alone, and Chat opens the thread beside the card.
+            cueOnly ? (
+              // No field, in the wall view and under masked ones: the
+              // collapsed thread's latest line alone, and Chat, where there
+              // is a keyboard, opens the thread beside the card.
               view.collapsed && !inPlace ? (
                 <ThreadCue
                   cardId={id}
@@ -353,7 +360,7 @@ export function EntrySurface({
                   onOpen={(byKey) => onThread?.(true, byKey)}
                 />
               ) : undefined
-            ) : replyable && !beside ? (
+            ) : typeable && !beside ? (
               <ReplyRow
                 cardId={id}
                 onScrollCard={scrollShownCard}
@@ -371,9 +378,10 @@ export function EntrySurface({
               />
             ) : undefined
           }
-          {...(replyable && !beside && view.chatFirst
+          {...(typeable && !beside && view.chatFirst
             ? { chatOpens: () => onThread?.(true, false) }
             : {})}
+          typed={!wall}
           collectRef={collectRef}
           collect={collect}
           size={shownCardSize(view.card)}
@@ -386,11 +394,11 @@ export function EntrySurface({
           onInteraction={onInteraction}
           inPlaceThread={inPlace}
           // Wherever its field is drawn: under it, or at the thread's foot.
-          pointAt={replyable && (beside || !view.chatFirst)}
+          pointAt={typeable && (beside || !view.chatFirst)}
           threadWorking={working}
           // A card with masked fields keeps its choices under them, the
           // fields its Save sends.
-          choicesIn={replyable && beside && !view.chatFirst ? choicesSlot : null}
+          choicesIn={typeable && beside && !view.chatFirst ? choicesSlot : null}
           style={{ gridColumn: 1, gridRow: beside ? "1 / span 2" : 1 }}
         />
         {beside && !prepared && (
@@ -402,7 +410,7 @@ export function EntrySurface({
             style={{ gridColumn: 2, gridRow: 1 }}
           />
         )}
-        {replyable && beside && (
+        {typeable && beside && (
           <div
             data-card-reply-slot=""
             style={{

@@ -1677,6 +1677,8 @@
     <string name="commandSizeLarger">放大所有内容</string>
     <string name="commandSizeReset">恢复为默认大小</string>
     <string name="commandSizeSmaller">缩小所有内容</string>
+    <string name="commandTalkToggle">对大副说话</string>
+    <string name="commandTalkToggleWords">说话、语音、声音、麦克风、墙</string>
     <string name="commandTaskCloseDone">将任务关闭为已完成</string>
     <string name="commandTaskCloseDoneWords">完成, 结束, 已完成, 做完, 关闭, 记录, 任务</string>
     <string name="commandTaskEditTags">编辑任务的标签</string>
@@ -5045,6 +5047,7 @@
     <string name="refuseNoCardIsShownOrPutAside">没有显示或放到一边的卡片</string>
     <string name="refuseNoCardThreadIsReadAboveIts">没有哪张卡片的讨论停在最新消息之上</string>
     <string name="refuseNoCardsAreOpen">没有打开的卡片</string>
+    <string name="refuseNoMessageBox">墙面视图没有消息框。请使用“说话”</string>
     <string name="refuseNoMessageToRevert">没有可撤回的消息：已超过一分钟或已经撤回</string>
     <string name="refuseNoOtherCardIsNew">没有其他新卡片</string>
     <string name="refuseNoPageToPointAt">没有可指向的页面</string>
@@ -5069,6 +5072,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">请先显示一个已开始任务的记录</string>
     <string name="refuseShowATaggableTasksRecordFirst">请先显示一个所在项目有标签的任务的记录</string>
     <string name="refuseTabIsOnComputer">%2$s 在 %1$s 上</string>
+    <string name="refuseTalkOnCall">正在通话中，大副已经能听到你</string>
+    <string name="refuseTalkStillSending">你刚才的话还在发送中</string>
+    <string name="refuseTalkWallViewOnly">“说话”仅在墙面视图中可用</string>
     <string name="refuseThatTabIsAlreadyShown">该标签页已在显示</string>
     <string name="refuseThereIsNoOtherTabToGo">没有其他标签页可前往</string>
     <string name="refuseThereIsOnlyOneProject">只有一个项目</string>
@@ -8527,6 +8533,15 @@
     <string name="starAskButton">在 GitHub 上点星</string>
     <string name="starAskLabel">开源</string>
     <string name="starAskWords">Infinitary 是开源的。如果你觉得它有用，在 GitHub 上点一颗星能帮助更多人发现它。</string>
+    <string name="talkButton">说话</string>
+    <string name="talkCancel">取消</string>
+    <string name="talkListening">正在听。说完后点按</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">未连接麦克风。</string>
+    <string name="talkNotSent">没有发送成功</string>
+    <string name="talkSendAgain">重新发送</string>
+    <string name="talkSending">即将发送</string>
+    <string name="talkWriting">正在转成文字</string>
     <string name="taskBacklogCrewStopped">它的船员停止了这个任务并移到待办列表：%2$s。它在等待：%1$s。工作已保留。</string>
     <string name="taskBacklogReviewStopped">它的审查 %1$s 停止了这个任务并移到待办列表：%3$s。它在等待：%2$s。工作已保留。</string>
     <string name="taskBacklogStartedOnReason">你的大副从待办列表重新开始了这个任务：%1$s。它的船员在同一对话中继续。</string>

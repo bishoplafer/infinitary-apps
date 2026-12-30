@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "تكبير كل شيء";
 "commandSizeReset" = "العودة إلى الحجم المعتاد";
 "commandSizeSmaller" = "تصغير كل شيء";
+"commandTalkToggle" = "تحدّث إلى نائب القبطان";
+"commandTalkToggleWords" = "تحدث، كلام، صوت، ميكروفون، حائط";
 "commandTaskCloseDone" = "إغلاق المهمة كمنجزة";
 "commandTaskCloseDoneWords" = "تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة";
 "commandTaskEditTags" = "تعديل وسوم المهمة";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "لا توجد بطاقة معروضة أو موضوعة جانبًا";
 "refuseNoCardThreadIsReadAboveIts" = "لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها";
 "refuseNoCardsAreOpen" = "لا توجد بطاقات مفتوحة";
+"refuseNoMessageBox" = "لا يوجد مربع رسائل في عرض الحائط. استخدم التحدث";
 "refuseNoMessageToRevert" = "لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها";
 "refuseNoOtherCardIsNew" = "لا توجد بطاقة جديدة أخرى";
 "refuseNoPageToPointAt" = "لا توجد صفحة معروضة للإشارة إليها";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";
 "refuseShowATaggableTasksRecordFirst" = "اعرض أولًا سجل مهمة لمشروعها وسوم";
 "refuseTabIsOnComputer" = "%2$@ على %1$@";
+"refuseTalkOnCall" = "أنت في مكالمة، ونائب القبطان يسمعك بالفعل";
+"refuseTalkStillSending" = "كلماتك الأخيرة لا تزال في طريقها";
+"refuseTalkWallViewOnly" = "زر التحدث متاح في عرض الحائط فقط";
 "refuseThatTabIsAlreadyShown" = "علامة التبويب هذه معروضة بالفعل";
 "refuseThereIsNoOtherTabToGo" = "لا توجد علامة تبويب أخرى للانتقال إليها";
 "refuseThereIsOnlyOneProject" = "يوجد مشروع واحد فقط";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "ضع نجمة على GitHub";
 "starAskLabel" = "مفتوح المصدر";
 "starAskWords" = "Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.";
+"talkButton" = "تحدّث";
+"talkCancel" = "إلغاء";
+"talkListening" = "أستمع. انقر عند الانتهاء";
+"talkModelSize" = "660 ميغابايت";
+"talkNoMicrophone" = "لا يوجد ميكروفون متصل.";
+"talkNotSent" = "لم يُرسل";
+"talkSendAgain" = "أرسل مجددًا";
+"talkSending" = "سيُرسل بعد لحظة";
+"talkWriting" = "جارٍ تدوين كلامك";
 "taskBacklogCrewStopped" = "أوقف فرد الطاقم هذه المهمة ونقلها إلى المهام المؤجلة: %2$@. تنتظر: %1$@. عملها محفوظ.";
 "taskBacklogReviewStopped" = "أوقفت المراجعة %1$@ هذه المهمة ونقلتها إلى المهام المؤجلة: %3$@. تنتظر: %2$@. عملها محفوظ.";
 "taskBacklogStartedOnReason" = "بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة: %1$@. يواصل فرد الطاقم في المحادثة نفسها.";

@@ -1,0 +1,11 @@
+{
+  "talkButton": "Nói",
+  "talkCancel": "Hủy",
+  "talkListening": "Đang nghe. Chạm khi nói xong",
+  "talkModelSize": "660 MB",
+  "talkNoMicrophone": "Chưa kết nối micrô.",
+  "talkNotSent": "Chưa gửi được",
+  "talkSendAgain": "Gửi lại",
+  "talkSending": "Sắp gửi",
+  "talkWriting": "Đang chép lại"
+}

@@ -39,6 +39,7 @@ import { pressInputOf } from "../app/pressInput";
 import { useShellStore } from "../app/store";
 import { useTypingMark } from "../app/typingMarkState";
 import { VoiceNotice } from "../app/VoiceNotice";
+import { talkMode } from "../app/voice";
 import { replyDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { prefersReducedMotion } from "../character/reducedMotion";
@@ -699,6 +700,21 @@ export function CardThread({
 }) {
   const messages = useShellStore((s) => s.threads[cardId]) ?? [];
   const keys = useCommandKeys("cards.thread");
+  const wall = useShellStore(talkMode);
+  // The wall view leads with it: at the end of this row a hidden thread leaves
+  // Put aside under the finger that pressed, on a small screen.
+  const collapse = onCollapse && (
+    <IconButton
+      label={m.cardThreadCollapse()}
+      {...keys}
+      size={28}
+      data-thread-collapse=""
+      onClick={(event) => onCollapse(byKey(event))}
+      style={{ marginInlineStart: wall ? undefined : "auto" }}
+    >
+      {collapseIcon}
+    </IconButton>
+  );
   return (
     <div
       data-card-thread={cardId}
@@ -719,22 +735,13 @@ export function CardThread({
           // The collapse control's height, so the label stays level with
           // the card's head beside it.
           minHeight: 28,
-          padding: "14px 8px 8px 16px",
+          // Leading, the control's own inset stands the icon over the messages.
+          padding: wall ? "14px 8px 8px 0" : "14px 8px 8px 16px",
         }}
       >
+        {wall && collapse}
         <MicroLabel>{m.cardThreadLabel()}</MicroLabel>
-        {onCollapse && (
-          <IconButton
-            label={m.cardThreadCollapse()}
-            {...keys}
-            size={28}
-            data-thread-collapse=""
-            onClick={(event) => onCollapse(byKey(event))}
-            style={{ marginInlineStart: "auto" }}
-          >
-            {collapseIcon}
-          </IconButton>
-        )}
+        {!wall && collapse}
       </div>
       <LiveMessageList card={card} messages={messages} working={working} />
     </div>

@@ -56861,6 +56861,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make everything smaller`;
   }
+  function commandTalkToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدّث إلى نائب القبطان`;
+      case "de":
+        return `Mit deinem ersten Offizier sprechen`;
+      case "es":
+        return `Hablar con tu primer oficial`;
+      case "fr":
+        return `Parler à votre second`;
+      case "ja":
+        return `一等航海士に話しかける`;
+      case "ko":
+        return `일등항해사에게 말하기`;
+      case "pl":
+        return `Porozmawiaj z pierwszym oficerem`;
+      case "pt-BR":
+        return `Falar com seu imediato`;
+      case "ru":
+        return `Поговорить со старпомом`;
+      case "vi":
+        return `Nói với thuyền phó`;
+      case "zh-Hans":
+        return `对大副说话`;
+      case "zh-Hant":
+        return `對大副說話`;
+      case "en-XA":
+        return `[Ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Talk to your first mate‬`;
+    }
+    return `Talk to your first mate`;
+  }
+  function commandTalkToggleWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدث، كلام، صوت، ميكروفون، حائط`;
+      case "de":
+        return `sprechen, reden, Stimme, Mikrofon, Wand`;
+      case "es":
+        return `hablar, voz, micrófono, pared, decir`;
+      case "fr":
+        return `parler, voix, micro, dire, mural`;
+      case "ja":
+        return `話す、声、音声、マイク、壁`;
+      case "ko":
+        return `말하기, 음성, 목소리, 마이크, 벽`;
+      case "pl":
+        return `mów, rozmowa, głos, mikrofon, ściana`;
+      case "pt-BR":
+        return `falar, voz, microfone, parede, dizer`;
+      case "ru":
+        return `говорить, голос, микрофон, стена, сказать`;
+      case "vi":
+        return `nói, giọng nói, micrô, tường`;
+      case "zh-Hans":
+        return `说话、语音、声音、麦克风、墙`;
+      case "zh-Hant":
+        return `說話、語音、聲音、麥克風、牆`;
+      case "en-XA":
+        return `[ţáļķ, šþéáķ, ṽöîçé, ɱîçŕöþĥöñé, ŵáļļ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮talk, speak, voice, microphone, wall‬`;
+    }
+    return `talk, speak, voice, microphone, wall`;
+  }
   function commandTaskCloseDone() {
     switch (currentLanguage()) {
       case "ar":
@@ -126264,6 +126330,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No cards are open`;
   }
+  function refuseNoMessageBox() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد مربع رسائل في عرض الحائط. استخدم التحدث`;
+      case "de":
+        return `Die Wandansicht hat kein Nachrichtenfeld. Nutze Sprechen`;
+      case "es":
+        return `La vista de pared no tiene cuadro de mensaje. Usa Hablar`;
+      case "fr":
+        return `La vue murale n’a pas de zone de message. Utilisez Parler`;
+      case "ja":
+        return `ウォールビューにメッセージ欄はありません。「話す」を使ってください`;
+      case "ko":
+        return `월 보기에는 메시지 입력란이 없습니다. 말하기를 사용하세요`;
+      case "pl":
+        return `Widok ścienny nie ma pola wiadomości. Użyj przycisku Mów`;
+      case "pt-BR":
+        return `A visão de parede não tem caixa de mensagem. Use Falar`;
+      case "ru":
+        return `В настенном режиме нет поля сообщения. Нажмите «Говорить»`;
+      case "vi":
+        return `Chế độ xem tường không có ô tin nhắn. Hãy dùng nút Nói`;
+      case "zh-Hans":
+        return `墙面视图没有消息框。请使用“说话”`;
+      case "zh-Hant":
+        return `牆面檢視沒有訊息框。請使用「說話」`;
+      case "en-XA":
+        return `[Ţĥé ŵáļļ ṽîéŵ ĥáš ñö ɱéššáĝé ƀöẋ. Ûšé Ţáļķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The wall view has no message box. Use Talk‬`;
+    }
+    return `The wall view has no message box. Use Talk`;
+  }
   function refuseNoMessageToRevert() {
     switch (currentLanguage()) {
       case "ar":
@@ -127058,6 +127157,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${tab}‮ is on ‬${computer}`;
     }
     return `${tab} is on ${computer}`;
+  }
+  function refuseTalkOnCall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت في مكالمة، ونائب القبطان يسمعك بالفعل`;
+      case "de":
+        return `Du bist in einem Anruf, dein erster Offizier hört dich bereits`;
+      case "es":
+        return `Estás en una llamada, tu primer oficial ya te oye`;
+      case "fr":
+        return `Vous êtes en appel, votre second vous entend déjà`;
+      case "ja":
+        return `通話中のため、一等航海士にはもう聞こえています`;
+      case "ko":
+        return `통화 중이라 일등항해사가 이미 듣고 있습니다`;
+      case "pl":
+        return `Trwa rozmowa, pierwszy oficer już cię słyszy`;
+      case "pt-BR":
+        return `Você está em uma chamada, seu imediato já ouve você`;
+      case "ru":
+        return `Идёт звонок, старпом вас уже слышит`;
+      case "vi":
+        return `Bạn đang trong cuộc gọi, thuyền phó đã nghe thấy bạn`;
+      case "zh-Hans":
+        return `正在通话中，大副已经能听到你`;
+      case "zh-Hant":
+        return `正在通話中，大副已經聽得到你`;
+      case "en-XA":
+        return `[Ýöû áŕé öñ á çáļļ, šö ýöûŕ ƒîŕšţ ɱáţé áļŕéáðý ĥéáŕš ýöû ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You are on a call, so your first mate already hears you‬`;
+    }
+    return `You are on a call, so your first mate already hears you`;
+  }
+  function refuseTalkStillSending() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلماتك الأخيرة لا تزال في طريقها`;
+      case "de":
+        return `Deine letzten Worte sind noch unterwegs`;
+      case "es":
+        return `Tus últimas palabras aún se están enviando`;
+      case "fr":
+        return `Vos dernières paroles sont encore en cours d’envoi`;
+      case "ja":
+        return `直前の言葉を送信している途中です`;
+      case "ko":
+        return `마지막 말을 아직 보내는 중입니다`;
+      case "pl":
+        return `Twoje ostatnie słowa są jeszcze w drodze`;
+      case "pt-BR":
+        return `Suas últimas palavras ainda estão a caminho`;
+      case "ru":
+        return `Ваши последние слова ещё отправляются`;
+      case "vi":
+        return `Lời vừa rồi của bạn vẫn đang được gửi`;
+      case "zh-Hans":
+        return `你刚才的话还在发送中`;
+      case "zh-Hant":
+        return `你剛才的話還在傳送中`;
+      case "en-XA":
+        return `[Ýöûŕ ļášţ ŵöŕðš áŕé šţîļļ öñ ţĥéîŕ ŵáý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your last words are still on their way‬`;
+    }
+    return `Your last words are still on their way`;
+  }
+  function refuseTalkWallViewOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `زر التحدث متاح في عرض الحائط فقط`;
+      case "de":
+        return `Sprechen gibt es nur in der Wandansicht`;
+      case "es":
+        return `Hablar solo está en la vista de pared`;
+      case "fr":
+        return `Parler n’existe que dans la vue murale`;
+      case "ja":
+        return `「話す」はウォールビューでのみ使えます`;
+      case "ko":
+        return `말하기는 월 보기에서만 됩니다`;
+      case "pl":
+        return `Przycisk Mów jest tylko w widoku ściennym`;
+      case "pt-BR":
+        return `Falar só existe na visão de parede`;
+      case "ru":
+        return `Кнопка «Говорить» есть только в настенном режиме`;
+      case "vi":
+        return `Nút Nói chỉ có trong chế độ xem tường`;
+      case "zh-Hans":
+        return `“说话”仅在墙面视图中可用`;
+      case "zh-Hant":
+        return `「說話」僅在牆面檢視中可用`;
+      case "en-XA":
+        return `[Ţáļķ îš öñļý îñ ţĥé ŵáļļ ṽîéŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Talk is only in the wall view‬`;
+    }
+    return `Talk is only in the wall view`;
   }
   function refuseThatTabIsAlreadyShown() {
     switch (currentLanguage()) {
@@ -244047,6 +244245,303 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.`;
   }
+  function talkButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدّث`;
+      case "de":
+        return `Sprechen`;
+      case "es":
+        return `Hablar`;
+      case "fr":
+        return `Parler`;
+      case "ja":
+        return `話す`;
+      case "ko":
+        return `말하기`;
+      case "pl":
+        return `Mów`;
+      case "pt-BR":
+        return `Falar`;
+      case "ru":
+        return `Говорить`;
+      case "vi":
+        return `Nói`;
+      case "zh-Hans":
+        return `说话`;
+      case "zh-Hant":
+        return `說話`;
+      case "en-XA":
+        return `[Ţáļķ ~~]`;
+      case "ar-XB":
+        return `‮Talk‬`;
+    }
+    return `Talk`;
+  }
+  function talkCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function talkListening() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أستمع. انقر عند الانتهاء`;
+      case "de":
+        return `Ich höre zu. Tippen, wenn fertig`;
+      case "es":
+        return `Escuchando. Toca al terminar`;
+      case "fr":
+        return `J’écoute. Touchez une fois fini`;
+      case "ja":
+        return `聞いています。終わったらタップ`;
+      case "ko":
+        return `듣고 있어요. 다 말하면 누르세요`;
+      case "pl":
+        return `Słucham. Dotknij po zakończeniu`;
+      case "pt-BR":
+        return `Ouvindo. Toque ao terminar`;
+      case "ru":
+        return `Слушаю. Нажмите, когда закончите`;
+      case "vi":
+        return `Đang nghe. Chạm khi nói xong`;
+      case "zh-Hans":
+        return `正在听。说完后点按`;
+      case "zh-Hant":
+        return `正在聽。說完後點一下`;
+      case "en-XA":
+        return `[Ļîšţéñîñĝ. Ţáþ ŵĥéñ ðöñé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listening. Tap when done‬`;
+    }
+    return `Listening. Tap when done`;
+  }
+  function talkModelSize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `660 ميغابايت`;
+      case "de":
+        return `660 MB`;
+      case "es":
+        return `660 MB`;
+      case "fr":
+        return `660 Mo`;
+      case "ja":
+        return `660 MB`;
+      case "ko":
+        return `660MB`;
+      case "pl":
+        return `660 MB`;
+      case "pt-BR":
+        return `660 MB`;
+      case "ru":
+        return `660 МБ`;
+      case "vi":
+        return `660 MB`;
+      case "zh-Hans":
+        return `660 MB`;
+      case "zh-Hant":
+        return `660 MB`;
+      case "en-XA":
+        return `[660 ṀƁ ~~]`;
+      case "ar-XB":
+        return `‮660 MB‬`;
+    }
+    return `660 MB`;
+  }
+  function talkNoMicrophone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد ميكروفون متصل.`;
+      case "de":
+        return `Kein Mikrofon angeschlossen.`;
+      case "es":
+        return `No hay ningún micrófono conectado.`;
+      case "fr":
+        return `Aucun microphone connecté.`;
+      case "ja":
+        return `マイクが接続されていません。`;
+      case "ko":
+        return `연결된 마이크가 없습니다.`;
+      case "pl":
+        return `Nie podłączono mikrofonu.`;
+      case "pt-BR":
+        return `Nenhum microfone conectado.`;
+      case "ru":
+        return `Микрофон не подключён.`;
+      case "vi":
+        return `Chưa kết nối micrô.`;
+      case "zh-Hans":
+        return `未连接麦克风。`;
+      case "zh-Hant":
+        return `未連接麥克風。`;
+      case "en-XA":
+        return `[Ñö ɱîçŕöþĥöñé îš çöññéçţéð. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No microphone is connected.‬`;
+    }
+    return `No microphone is connected.`;
+  }
+  function talkNotSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُرسل`;
+      case "de":
+        return `Das wurde nicht gesendet`;
+      case "es":
+        return `No se envió`;
+      case "fr":
+        return `Cela n’a pas été envoyé`;
+      case "ja":
+        return `送信できませんでした`;
+      case "ko":
+        return `보내지 못했습니다`;
+      case "pl":
+        return `Nie udało się wysłać`;
+      case "pt-BR":
+        return `Isso não foi enviado`;
+      case "ru":
+        return `Не отправлено`;
+      case "vi":
+        return `Chưa gửi được`;
+      case "zh-Hans":
+        return `没有发送成功`;
+      case "zh-Hant":
+        return `沒有傳送成功`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ šéñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not send‬`;
+    }
+    return `That did not send`;
+  }
+  function talkSendAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل مجددًا`;
+      case "de":
+        return `Erneut senden`;
+      case "es":
+        return `Enviar de nuevo`;
+      case "fr":
+        return `Renvoyer`;
+      case "ja":
+        return `もう一度送る`;
+      case "ko":
+        return `다시 보내기`;
+      case "pl":
+        return `Wyślij ponownie`;
+      case "pt-BR":
+        return `Enviar de novo`;
+      case "ru":
+        return `Отправить снова`;
+      case "vi":
+        return `Gửi lại`;
+      case "zh-Hans":
+        return `重新发送`;
+      case "zh-Hant":
+        return `重新傳送`;
+      case "en-XA":
+        return `[Šéñð áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Send again‬`;
+    }
+    return `Send again`;
+  }
+  function talkSending() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيُرسل بعد لحظة`;
+      case "de":
+        return `Wird gleich gesendet`;
+      case "es":
+        return `Se enviará en un momento`;
+      case "fr":
+        return `Envoi dans un instant`;
+      case "ja":
+        return `まもなく送信します`;
+      case "ko":
+        return `곧 보냅니다`;
+      case "pl":
+        return `Za chwilę wyślę`;
+      case "pt-BR":
+        return `Enviando em instantes`;
+      case "ru":
+        return `Сейчас отправлю`;
+      case "vi":
+        return `Sắp gửi`;
+      case "zh-Hans":
+        return `即将发送`;
+      case "zh-Hant":
+        return `即將傳送`;
+      case "en-XA":
+        return `[Šéñðîñĝ îñ á ɱöɱéñţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sending in a moment‬`;
+    }
+    return `Sending in a moment`;
+  }
+  function talkWriting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تدوين كلامك`;
+      case "de":
+        return `Wird mitgeschrieben`;
+      case "es":
+        return `Transcribiendo`;
+      case "fr":
+        return `Transcription en cours`;
+      case "ja":
+        return `文字に起こしています`;
+      case "ko":
+        return `받아쓰는 중`;
+      case "pl":
+        return `Spisuję`;
+      case "pt-BR":
+        return `Transcrevendo`;
+      case "ru":
+        return `Записываю слова`;
+      case "vi":
+        return `Đang chép lại`;
+      case "zh-Hans":
+        return `正在转成文字`;
+      case "zh-Hant":
+        return `正在轉成文字`;
+      case "en-XA":
+        return `[Ŵŕîţîñĝ îţ ðöŵñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Writing it down‬`;
+    }
+    return `Writing it down`;
+  }
   function taskBacklogCrewStopped(input2) {
     const until = input2.until;
     const why = input2.why;
@@ -264910,6 +265405,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandSizeLarger,
     commandSizeReset,
     commandSizeSmaller,
+    commandTalkToggle,
+    commandTalkToggleWords,
     commandTaskCloseDone,
     commandTaskCloseDoneWords,
     commandTaskEditTags,
@@ -266810,6 +267307,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
+    refuseNoMessageBox,
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
@@ -266834,6 +267332,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowAStartedTasksRecordFirst,
     refuseShowATaggableTasksRecordFirst,
     refuseTabIsOnComputer,
+    refuseTalkOnCall,
+    refuseTalkStillSending,
+    refuseTalkWallViewOnly,
     refuseThatTabIsAlreadyShown,
     refuseThereIsNoOtherTabToGo,
     refuseThereIsOnlyOneProject,
@@ -270132,6 +270633,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     starAskButton,
     starAskLabel,
     starAskWords,
+    talkButton,
+    talkCancel,
+    talkListening,
+    talkModelSize,
+    talkNoMicrophone,
+    talkNotSent,
+    talkSendAgain,
+    talkSending,
+    talkWriting,
     taskBacklogCrewStopped,
     taskBacklogReviewStopped,
     taskBacklogStartedOnReason,
@@ -272037,6 +272547,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandSizeLarger": [],
     "commandSizeReset": [],
     "commandSizeSmaller": [],
+    "commandTalkToggle": [],
+    "commandTalkToggleWords": [],
     "commandTaskCloseDone": [],
     "commandTaskCloseDoneWords": [],
     "commandTaskEditTags": [],
@@ -273937,6 +274449,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
+    "refuseNoMessageBox": [],
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
@@ -273961,6 +274474,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowAStartedTasksRecordFirst": [],
     "refuseShowATaggableTasksRecordFirst": [],
     "refuseTabIsOnComputer": ["computer", "tab"],
+    "refuseTalkOnCall": [],
+    "refuseTalkStillSending": [],
+    "refuseTalkWallViewOnly": [],
     "refuseThatTabIsAlreadyShown": [],
     "refuseThereIsNoOtherTabToGo": [],
     "refuseThereIsOnlyOneProject": [],
@@ -277259,6 +277775,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "starAskButton": [],
     "starAskLabel": [],
     "starAskWords": [],
+    "talkButton": [],
+    "talkCancel": [],
+    "talkListening": [],
+    "talkModelSize": [],
+    "talkNoMicrophone": [],
+    "talkNotSent": [],
+    "talkSendAgain": [],
+    "talkSending": [],
+    "talkWriting": [],
     "taskBacklogCrewStopped": ["until", "why"],
     "taskBacklogReviewStopped": ["review", "until", "why"],
     "taskBacklogStartedOnReason": ["reason"],
@@ -277809,6 +278334,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const CALL_COMMANDS = {
+    // The wall view's Talk button (docs/composer.md, "Talk in the wall view").
+    "talk.toggle": {
+      get label() {
+        return commandTalkToggle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "t", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandTalkToggleWords());
+      },
+      section: "calls"
+    },
+    // A call with the first mate (docs/live-voice.md): the same key starts
+    // one and ends the one on.
+    "call.toggle": {
+      get label() {
+        return commandCallToggle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "c", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCallToggleWords());
+      },
+      section: "calls"
+    },
+    // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
+    // everyday key, so it has no default key of its own.
+    "call.mute": {
+      get label() {
+        return commandCallMute();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCallMuteWords());
+      },
+      section: "calls"
+    }
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -278986,38 +279560,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandFirstmateReplyWords());
       }
     },
-    // A call with the first mate (docs/live-voice.md): the same key starts
-    // one and ends the one on.
-    "call.toggle": {
-      get label() {
-        return commandCallToggle();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "navigate",
-      keys: [{ key: "c", meta: true, alt: true }],
-      get searchWords() {
-        return searchWords(commandCallToggleWords());
-      },
-      section: "calls"
-    },
-    // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
-    // everyday key, so it has no default key of its own.
-    "call.mute": {
-      get label() {
-        return commandCallMute();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandCallMuteWords());
-      },
-      section: "calls"
-    },
+    "talk.toggle": CALL_COMMANDS["talk.toggle"],
+    "call.toggle": CALL_COMMANDS["call.toggle"],
+    "call.mute": CALL_COMMANDS["call.mute"],
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.
     "message.take-back": {

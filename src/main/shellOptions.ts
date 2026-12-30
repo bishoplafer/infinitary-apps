@@ -140,6 +140,8 @@ export type ShellOptions = {
   relaunch: (how?: { startHere?: boolean; letGoJob?: boolean }) => void;
   /** This Mac's own installed app's update checker, which a view answers its update notice from. */
   updates: UpdateChecker;
+  /** This computer's own speech model, which a window showing another first mate uses. */
+  voice?: ViewBackendOptions["voice"];
   /**
    * Opens a page in this computer's browser, for a view of a first mate
    * (`ViewBackendOptions.openPage`).

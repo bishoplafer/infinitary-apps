@@ -48,6 +48,8 @@ win:
     # (pnpm-workspace.yaml's supportedArchitectures).
     - "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**"
     - "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+    # Windows leaves speech to its graphics card, so never loads sherpa-onnx.
+    - "!node_modules/sherpa-onnx*/**"
     - "!node_modules/@koromix/koffi-{darwin,linux,freebsd,openbsd}-*/**"
     - "!node_modules/@koromix/koffi-win32-arm64/**"
     - "!node_modules/better-sqlite3/prebuilds/{darwin-*,linux-*,linuxmusl-*,win32-arm64}.node"

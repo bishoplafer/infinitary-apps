@@ -413,6 +413,7 @@ Persistence:
 ## 8. Voice input (decided)
 
 - **STT**: transformers.js whisper-large-v3-turbo on WebGPU - fp16 encoder + q4 merged decoder, 30 s windows with 5 s stride.
+  The one other model is Parakeet, for the wall view's Talk button on a computer with no graphics card ("Where speech runs").
   The settings and the request handler are one module (`src/shared/voiceRecognizer.ts`), so wherever the model runs it runs the same files the same way.
 - **Language**: each recording, or each piece of a long one, is decoded in the language Whisper hears in its first 30 s, never a language the app picks.
   The library, transformers.js, has no language detection and decodes in English when it is named no language, which turned other languages into an English translation (INF-608).
@@ -428,6 +429,8 @@ Persistence:
   It first asks whether the computer has a graphics card its speech library can run on (`src/main/voice/graphicsCard.ts`).
   Every Mac has one (Metal); Linux reads the kernel's render nodes (`/sys/class/drm/renderD*`) and counts Intel's, AMD's and NVIDIA's drivers (`i915`, `xe`, `amdgpu`, `nvidia`, `nouveau`), never a virtual device or a processor standing in for a card.
   With none the answer is `none`, and dictation hides as on a Mac without WebGPU: the captain's answer was hide, not a slower processor path.
+  The wall view's Talk button is the one exception, since a wall screen may have no keyboard to type with (`docs/composer.md`, "Talk in the wall view").
+  There the voice helper runs Parakeet TDT 0.6b v2 int8 (NVIDIA, CC-BY-4.0; English) through sherpa-onnx (Apache-2.0) on up to four processor threads (`speechEngine`).
   Otherwise a helper started for this one question loads the library, answers the providers it lists (`listSupportedBackends`), opens no graphics device and ends (`askSpeechAbility`); a listed graphics provider (`SPEECH_GPU_PROVIDERS`: WebGPU, on Metal for Apple silicon and Vulkan for Linux x64) puts the recognizer in the helper, and anything else puts it in the window, whose own adapter then decides.
   Today that is the helper on Apple silicon and Linux x64, and the window on an Intel Mac, where the library ships no build, and on Linux arm64, whose build carries no graphics provider.
   Windows' build also carries DirectML (`dml`), which a Windows plan may add to `SPEECH_GPU_PROVIDERS`, with its own graphics-card check beside Linux's.
@@ -436,12 +439,15 @@ Persistence:
   One no-output AudioContext and its worklet module live for the window session; each recording still releases its microphone tracks and graph on stop.
   The PCM worker starts during microphone setup and terminates after transferring the recording's last piece, or on abandon before preparation.
 - **Model lifecycle**: core dispatch requests the host to download the **pinned HF revision** with an explicit file manifest (stream to `.partial`, rename, single-flight, progress) into `userData/models/`; download starts on first voice use with progress + consent, or on a captain-requested catalog action.
+  Each computer downloads the one model it runs: Whisper, or Parakeet's 660 MB where it has no graphics card (`WHISPER_MODEL`, `PARAKEET_MODEL` in `src/main/voice/voiceModelService.ts`).
+  A controlling window answers for its own model and runs its own helper (`src/main/view/viewBackend.ts`).
   Progress counts the bytes received against each file's size pinned beside the revision (`VOICE_MODEL_FILE_BYTES`), so it moves with the download whether or not the host sends a content-length; it goes out once per 0.1% of the download and at each file's end.
   Status and progress are core channels; the host still serves model files.
   The voice helper reads them from disk; the window's worker reads them over a privileged `app-model://` protocol, whose scoped direct file response lets Chromium stream the weights without per-chunk Node work on the main thread.
   Whichever holds the recognizer releases it after three idle minutes with no pending request - the helper process exits, the worker terminates - and the next recording starts it again without delaying microphone capture (`RecognizerClient`).
+  Parakeet's helper stays until quit, since loading it again would take longer than a sentence takes to transcribe.
 - **Quality guards**: RMS silence gate (0.006), 0.4 s minimum clip for holds (not toggled or explicitly accepted recordings), whole-transcript stock-hallucination filter (letters of every script count, so a transcript in another script is never read as empty), warm-up inference, capture-before-warm-up ordering.
-- **Graphics gate**: no graphics card or WebGPU where the model runs → the voice affordance hides entirely (the captain's answer for Linux too).
+- **Graphics gate**: no graphics card or WebGPU where the model runs → the voice affordance hides entirely (the captain's answer for Linux too), except the wall view's Talk button.
   The window asks for its own adapter only when its worker runs the model; the voice helper brings its own.
 - **Keybind (decision D-10, revised)**: **focused-window tap-to-toggle and hold-to-talk.**
   A quick press of the saved key (right ⌥ by default; right ⌘ or right ⌃ also offered) starts talking; the next press stops it.
@@ -453,7 +459,8 @@ Persistence:
   Off passes the key through, blocks capture and main-process media permission checks (read late), suppresses voice notices, and discards capture/pending transcription.
   The model and macOS permission remain; an in-flight download may finish.
 - **Build gotchas** (verified): vendor ORT's asyncify wasm/mjs locally; never inline the capture worklet, which the renderer build's no-inlining rule covers (§4); CSP allowances as in §4.
-  The `onnxruntime-node` the voice helper and a call's speech detector load is a runtime dependency kept outside the archive (`asarUnpack`), one Apple silicon copy in both universal slices (`x64ArchFiles`), with its install script off; the main build stands a refusing stub in for transformers.js's image library (`src/main/voice/noSharp.ts`).
+  The `onnxruntime-node` the voice helper and a call's speech detector load is a runtime dependency kept outside the archive (`asarUnpack`), one Apple silicon copy in both universal slices (`x64ArchFiles`), with its install script off.
+  `sherpa-onnx-node` and its Linux library ship in the Linux packages alone, the library outside the archive for the package's own chip (`electron-builder.linux.yml`); the main build stands a refusing stub in for transformers.js's image library (`src/main/voice/noSharp.ts`).
 
 ## 9. Machines and other devices (decision D-11, amended 2026-10-03)
 

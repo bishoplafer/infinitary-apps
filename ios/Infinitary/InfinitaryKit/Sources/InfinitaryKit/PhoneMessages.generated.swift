@@ -1529,6 +1529,8 @@ public enum PhoneMessages {
     public static func `commandSizeLarger`() -> String { PhoneWords.format("commandSizeLarger", []) }
     public static func `commandSizeReset`() -> String { PhoneWords.format("commandSizeReset", []) }
     public static func `commandSizeSmaller`() -> String { PhoneWords.format("commandSizeSmaller", []) }
+    public static func `commandTalkToggle`() -> String { PhoneWords.format("commandTalkToggle", []) }
+    public static func `commandTalkToggleWords`() -> String { PhoneWords.format("commandTalkToggleWords", []) }
     public static func `commandTaskCloseDone`() -> String { PhoneWords.format("commandTaskCloseDone", []) }
     public static func `commandTaskCloseDoneWords`() -> String { PhoneWords.format("commandTaskCloseDoneWords", []) }
     public static func `commandTaskEditTags`() -> String { PhoneWords.format("commandTaskEditTags", []) }
@@ -4657,6 +4659,7 @@ public enum PhoneMessages {
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
     public static func `refuseNoCardsAreOpen`() -> String { PhoneWords.format("refuseNoCardsAreOpen", []) }
+    public static func `refuseNoMessageBox`() -> String { PhoneWords.format("refuseNoMessageBox", []) }
     public static func `refuseNoMessageToRevert`() -> String { PhoneWords.format("refuseNoMessageToRevert", []) }
     public static func `refuseNoOtherCardIsNew`() -> String { PhoneWords.format("refuseNoOtherCardIsNew", []) }
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
@@ -4681,6 +4684,9 @@ public enum PhoneMessages {
     public static func `refuseShowAStartedTasksRecordFirst`() -> String { PhoneWords.format("refuseShowAStartedTasksRecordFirst", []) }
     public static func `refuseShowATaggableTasksRecordFirst`() -> String { PhoneWords.format("refuseShowATaggableTasksRecordFirst", []) }
     public static func `refuseTabIsOnComputer`(`computer`: String, `tab`: String) -> String { PhoneWords.format("refuseTabIsOnComputer", [`computer`, `tab`]) }
+    public static func `refuseTalkOnCall`() -> String { PhoneWords.format("refuseTalkOnCall", []) }
+    public static func `refuseTalkStillSending`() -> String { PhoneWords.format("refuseTalkStillSending", []) }
+    public static func `refuseTalkWallViewOnly`() -> String { PhoneWords.format("refuseTalkWallViewOnly", []) }
     public static func `refuseThatTabIsAlreadyShown`() -> String { PhoneWords.format("refuseThatTabIsAlreadyShown", []) }
     public static func `refuseThereIsNoOtherTabToGo`() -> String { PhoneWords.format("refuseThereIsNoOtherTabToGo", []) }
     public static func `refuseThereIsOnlyOneProject`() -> String { PhoneWords.format("refuseThereIsOnlyOneProject", []) }
@@ -7979,6 +7985,15 @@ public enum PhoneMessages {
     public static func `starAskButton`() -> String { PhoneWords.format("starAskButton", []) }
     public static func `starAskLabel`() -> String { PhoneWords.format("starAskLabel", []) }
     public static func `starAskWords`() -> String { PhoneWords.format("starAskWords", []) }
+    public static func `talkButton`() -> String { PhoneWords.format("talkButton", []) }
+    public static func `talkCancel`() -> String { PhoneWords.format("talkCancel", []) }
+    public static func `talkListening`() -> String { PhoneWords.format("talkListening", []) }
+    public static func `talkModelSize`() -> String { PhoneWords.format("talkModelSize", []) }
+    public static func `talkNoMicrophone`() -> String { PhoneWords.format("talkNoMicrophone", []) }
+    public static func `talkNotSent`() -> String { PhoneWords.format("talkNotSent", []) }
+    public static func `talkSendAgain`() -> String { PhoneWords.format("talkSendAgain", []) }
+    public static func `talkSending`() -> String { PhoneWords.format("talkSending", []) }
+    public static func `talkWriting`() -> String { PhoneWords.format("talkWriting", []) }
     public static func `taskBacklogCrewStopped`(`until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogCrewStopped", [`until`, `why`]) }
     public static func `taskBacklogReviewStopped`(`review`: String, `until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogReviewStopped", [`review`, `until`, `why`]) }
     public static func `taskBacklogStartedOnReason`(`reason`: String) -> String { PhoneWords.format("taskBacklogStartedOnReason", [`reason`]) }
@@ -10055,6 +10070,8 @@ extension PhoneWords {
         "commandSizeLarger": [],
         "commandSizeReset": [],
         "commandSizeSmaller": [],
+        "commandTalkToggle": [],
+        "commandTalkToggleWords": [],
         "commandTaskCloseDone": [],
         "commandTaskCloseDoneWords": [],
         "commandTaskEditTags": [],
@@ -13183,6 +13200,7 @@ extension PhoneWords {
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
         "refuseNoCardsAreOpen": [],
+        "refuseNoMessageBox": [],
         "refuseNoMessageToRevert": [],
         "refuseNoOtherCardIsNew": [],
         "refuseNoPageToPointAt": [],
@@ -13207,6 +13225,9 @@ extension PhoneWords {
         "refuseShowAStartedTasksRecordFirst": [],
         "refuseShowATaggableTasksRecordFirst": [],
         "refuseTabIsOnComputer": ["computer", "tab"],
+        "refuseTalkOnCall": [],
+        "refuseTalkStillSending": [],
+        "refuseTalkWallViewOnly": [],
         "refuseThatTabIsAlreadyShown": [],
         "refuseThereIsNoOtherTabToGo": [],
         "refuseThereIsOnlyOneProject": [],
@@ -16505,6 +16526,15 @@ extension PhoneWords {
         "starAskButton": [],
         "starAskLabel": [],
         "starAskWords": [],
+        "talkButton": [],
+        "talkCancel": [],
+        "talkListening": [],
+        "talkModelSize": [],
+        "talkNoMicrophone": [],
+        "talkNotSent": [],
+        "talkSendAgain": [],
+        "talkSending": [],
+        "talkWriting": [],
         "taskBacklogCrewStopped": ["until", "why"],
         "taskBacklogReviewStopped": ["review", "until", "why"],
         "taskBacklogStartedOnReason": ["reason"],

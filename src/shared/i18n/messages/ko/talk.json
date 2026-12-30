@@ -1,0 +1,11 @@
+{
+  "talkButton": "말하기",
+  "talkCancel": "취소",
+  "talkListening": "듣고 있어요. 다 말하면 누르세요",
+  "talkModelSize": "660MB",
+  "talkNoMicrophone": "연결된 마이크가 없습니다.",
+  "talkNotSent": "보내지 못했습니다",
+  "talkSendAgain": "다시 보내기",
+  "talkSending": "곧 보냅니다",
+  "talkWriting": "받아쓰는 중"
+}

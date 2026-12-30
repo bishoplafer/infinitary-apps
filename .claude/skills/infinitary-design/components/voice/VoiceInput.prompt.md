@@ -204,3 +204,14 @@ It is never drawn beside the row.
 **Keys**: every control is a Tab stop with the focus ring and is in command search; Esc never ends a call.
 When a control goes away while it holds focus, focus goes to the field, or in the top bar to the control beside the chip.
 **Reduced motion**: the bars rest and the working dot stands at the line's middle; only the time changes.
+
+## Talk
+
+The wall view of a controlling window has no input: one full-width primary Button, "Talk", 56 px tall, stands where it was, with the call button beside it (`TalkDock.tsx`).
+It shows its key in itself and carries no key reminder, which would lie over its own words.
+Listening turns it to the accent border on accent-dim and reads "Listening.
+Tap when done"; words coming back read "Writing it down".
+The words wait above it in one compact row, a small title over the words and the buttons at the end: "Sending in a moment" with Cancel, or "That did not send" with Cancel and Send again.
+Keep that row short, since a wall screen is 600 px tall and the card sits above it.
+With no microphone connected the button is disabled and one line above it says so.
+A card there draws no reply field or Chat button, and the pager stands in this row, before Talk, as the iPhone app's card navigation does: 48 px chevrons around a mono count, then the "N new" badge (`PagerArrows large`, `talkPagerSlot.ts`).

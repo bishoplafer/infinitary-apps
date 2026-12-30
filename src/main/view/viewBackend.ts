@@ -74,6 +74,7 @@ import type { SecretBringInput } from "@shared/secretBring";
 import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
+import type { VoiceDownloadProgress } from "@shared/voice";
 import {
   answerKeyReminders,
   answerLocalTailscale,
@@ -260,6 +261,14 @@ export type ViewBackendOptions = {
    * first mate"): the window starts over as this computer's own first mate.
    */
   onMovedHere?: () => void;
+  /**
+   * This computer's own speech model, for the wall view's Talk button
+   * (docs/view.md, "The wall view"): words are made where the window is.
+   */
+  voice?: {
+    modelReady: () => Promise<boolean>;
+    ensureModel: (progress: (progress: VoiceDownloadProgress) => void) => Promise<void>;
+  };
   /** This Mac's own installed app's update checker. */
   updates: UpdateChecker;
   /**
@@ -931,6 +940,13 @@ export class ViewBackend {
         (look) => this.ownLook(look, []),
       )) as InvokeResponse<C>;
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
+    const { voice } = this.options;
+    if (voice && channel === "inf:voice:status")
+      return { modelReady: await voice.modelReady(), firstUse: false } as InvokeResponse<C>;
+    if (voice && channel === "inf:voice:ensure-model") {
+      await voice.ensureModel((progress) => this.options.broadcast("inf:voice:progress", progress));
+      return { ok: true } as InvokeResponse<C>;
+    }
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
     if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {

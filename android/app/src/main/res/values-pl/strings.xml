@@ -1902,6 +1902,8 @@
     <string name="commandSizeLarger">Powiększ wszystko</string>
     <string name="commandSizeReset">Przywróć zwykły rozmiar</string>
     <string name="commandSizeSmaller">Pomniejsz wszystko</string>
+    <string name="commandTalkToggle">Porozmawiaj z pierwszym oficerem</string>
+    <string name="commandTalkToggleWords">mów, rozmowa, głos, mikrofon, ściana</string>
     <string name="commandTaskCloseDone">Zamknij zadanie jako gotowe</string>
     <string name="commandTaskCloseDoneWords">gotowe, zakończ, zakończone, ukończ, zamknij, dziennik, zadanie</string>
     <string name="commandTaskEditTags">Edytuj etykiety zadania</string>
@@ -5630,6 +5632,7 @@
     <string name="refuseNoCardIsShownOrPutAside">Żadna karta nie jest pokazana ani odłożona na bok</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Żaden wątek karty nie jest czytany powyżej najnowszej wiadomości</string>
     <string name="refuseNoCardsAreOpen">Żadna karta nie jest otwarta</string>
+    <string name="refuseNoMessageBox">Widok ścienny nie ma pola wiadomości. Użyj przycisku Mów</string>
     <string name="refuseNoMessageToRevert">Nie ma wiadomości do cofnięcia: ma ponad minutę albo już ją cofnięto</string>
     <string name="refuseNoOtherCardIsNew">Żadna inna karta nie jest nowa</string>
     <string name="refuseNoPageToPointAt">Nie jest pokazana żadna strona, na której można coś wskazać</string>
@@ -5654,6 +5657,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">Najpierw pokaż dziennik uruchomionego zadania</string>
     <string name="refuseShowATaggableTasksRecordFirst">Najpierw pokaż dziennik zadania, którego projekt ma etykiety</string>
     <string name="refuseTabIsOnComputer">Zakładka %2$s jest na komputerze %1$s</string>
+    <string name="refuseTalkOnCall">Trwa rozmowa, pierwszy oficer już cię słyszy</string>
+    <string name="refuseTalkStillSending">Twoje ostatnie słowa są jeszcze w drodze</string>
+    <string name="refuseTalkWallViewOnly">Przycisk Mów jest tylko w widoku ściennym</string>
     <string name="refuseThatTabIsAlreadyShown">Ta zakładka jest już pokazana</string>
     <string name="refuseThereIsNoOtherTabToGo">Nie ma innej zakładki, do której można przejść</string>
     <string name="refuseThereIsOnlyOneProject">Jest tylko jeden projekt</string>
@@ -9352,6 +9358,15 @@
     <string name="starAskButton">Dodaj gwiazdkę na GitHubie</string>
     <string name="starAskLabel">Otwarte oprogramowanie</string>
     <string name="starAskWords">Infinitary to otwarte oprogramowanie. Jeśli ci się przydaje, gwiazdka na GitHubie pomoże trafić na nie kolejnym osobom.</string>
+    <string name="talkButton">Mów</string>
+    <string name="talkCancel">Anuluj</string>
+    <string name="talkListening">Słucham. Dotknij po zakończeniu</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">Nie podłączono mikrofonu.</string>
+    <string name="talkNotSent">Nie udało się wysłać</string>
+    <string name="talkSendAgain">Wyślij ponownie</string>
+    <string name="talkSending">Za chwilę wyślę</string>
+    <string name="talkWriting">Spisuję</string>
     <string name="taskBacklogCrewStopped">Członek załogi zatrzymał to zadanie i przeniósł je do backlogu: %2$s. Czeka na: %1$s. Jego praca jest zachowana.</string>
     <string name="taskBacklogReviewStopped">Recenzja %1$s zatrzymała to zadanie i przeniosła je do backlogu: %3$s. Czeka na: %2$s. Jego praca jest zachowana.</string>
     <string name="taskBacklogStartedOnReason">Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu: %1$s. Jego członek załogi kontynuuje w tej samej rozmowie.</string>

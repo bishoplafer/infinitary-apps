@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "8f7f1b123ef46ae2"
+    "ff36fb94b637393c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,6 +123,9 @@ Một máy tính chỉ dùng để điều khiển thuyền phó cần một li�
 ## Dùng màn hình cảm ứng nhỏ làm màn hình treo tường {#use-a-small-touch-screen-as-a-wall-display}
 
 Một máy tính chỉ điều khiển thuyền phó của bạn có thể hiện chế độ xem treo tường: toàn màn hình, phần còn lại của máy tính đó và các tài khoản Claude của bạn cạnh các thẻ, nút lớn hơn và màn hình luôn sáng.
+Nút **Nói** nằm ở chỗ của ô tin nhắn: chạm vào, nói điều bạn muốn rồi ngừng một chút.
+Lời bạn nói hiện trong 3 giây kèm nút **Hủy**, rồi được gửi đến thuyền phó của bạn. Ở đó các thẻ không có ô trả lời, và các nút chuyển giữa các thẻ nằm cạnh **Nói**.
+Trên máy tính không có card đồ họa, Nói hiểu tiếng Anh, dùng một mô hình giọng nói khoảng 660 MB chỉ tải xuống một lần.
 Bật trong Cài đặt → Giao diện → Chế độ xem treo tường, hoặc tham gia bằng `infinitary join --wall`, lệnh đọc một liên kết từ đầu vào chuẩn. Thêm `--size=90` để màn hình nhỏ bắt đầu với kích thước nhỏ hơn.
 Chế độ xem này gọi mỗi tài khoản Claude bằng email dùng để đăng nhập, nên bất kỳ ai nhìn thấy màn hình đều có thể đọc email đó.
 Tắt ở cùng chỗ để quay lại cửa sổ thông thường.

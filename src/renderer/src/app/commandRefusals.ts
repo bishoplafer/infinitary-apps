@@ -31,7 +31,7 @@ import {
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
-import { callRefusal, mainMessageRefusal } from "./composer";
+import { callRefusal, mainInputHeld, mainMessageRefusal } from "./composer";
 import {
   cardFindable,
   isHeldEntry,
@@ -43,6 +43,7 @@ import {
 import { cardsPutAside } from "./stackActions";
 import type { ShellState } from "./store";
 import { revertible } from "./takeBack";
+import { talkMode } from "./voice";
 
 /**
  * Why a window command cannot run now (docs/keyboard.md), in the words
@@ -56,6 +57,9 @@ export type RefusalState = Pick<
   | "view"
   | "recording"
   | "pickingDictationKey"
+  | "transcribing"
+  | "talk"
+  | "wallView"
   | "recordingKeys"
   | "firstRun"
   | "commandSearchOpen"
@@ -159,6 +163,15 @@ function cardRefusal(s: RefusalState): string | null {
 }
 
 /** Finding words: in a card, a past card or a task's record or Crewmate tab, never a task's browser. */
+function talkRefusal(s: RefusalState, onCall: boolean | undefined): string | null {
+  if (!talkMode(s)) return m.refuseTalkWallViewOnly();
+  if (mainInputHeld(s)) return m.shellMainMessageConnectFirst();
+  if (onCall) return m.refuseTalkOnCall();
+  if (!s.recording && (s.transcribing || s.talk?.kind === "check"))
+    return m.refuseTalkStillSending();
+  return null;
+}
+
 function findRefusal(s: RefusalState): string | null {
   const refused = cardRefusal(s);
   if (refused) return refused;
@@ -301,13 +314,15 @@ const REFUSALS: Readonly<
 > = {
   // Its own key closes it again, so only what holds every key refuses it.
   "commands.search": () => null,
-  "focus.main-message": mainMessageRefusal,
+  "focus.main-message": (s) => (talkMode(s) ? m.refuseNoMessageBox() : mainMessageRefusal(s)),
   "focus.card-reply": (s, facts) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const entry = shownEntry(s);
     if (!entry) return m.refuseNoCardIsShown();
     // A browser view's docked request takes a reply beside the page.
     if (entry.browserTaskId !== undefined && facts.browserReply) return null;
+    // The wall view draws no card a field to reply in.
+    if (talkMode(s)) return m.refuseThisCardTakesNoReply();
     return isHeldEntry(entry) || !cardTakesReplies(entry) ? m.refuseThisCardTakesNoReply() : null;
   },
   // The shown entry's body: a card's, a task's record or a past card.
@@ -561,6 +576,7 @@ const REFUSALS: Readonly<
   "firstmate.reply": () => null,
   // Whether a live voice model is ready is the core's to say; the call says why it could not start.
   // A call on may always be ended; a new one waits for what holds the message box, as the Call button does.
+  "talk.toggle": (s, facts) => talkRefusal(s, facts.onCall),
   "call.toggle": (s, facts) => (facts.onCall ? null : callRefusal(s)),
   "call.mute": (s, facts) =>
     facts.onCall ? null : s.callsShown ? m.refuseNoCallIsOn() : m.refuseCallsAreNotInThisBuild(),

@@ -56,6 +56,7 @@ import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
+import type { TalkEar } from "../voice/talkEar";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -104,7 +105,12 @@ export type IpcOptions = {
   /** The file viewer's open views (`../frames/fileViews`). */
   fileViews: FileViews;
   /** Where this computer transcribes, asked once per run, and the voice helper that does it there. */
-  voice: { place: () => Promise<RecognizerPlace>; helper: RecognizerClient };
+  voice: {
+    place: () => Promise<RecognizerPlace>;
+    helper: RecognizerClient;
+    /** Hears where a Talk recording ends. */
+    ear: TalkEar;
+  };
   /** Reset Infinitary, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
   /** The yes of the work this computer runs for another first mate (docs/managed-policy.md, "A yes on this computer"). */
@@ -692,5 +698,8 @@ export function registerIpc(options: IpcOptions): void {
   });
   handleInvoke("inf:voice:transcribe", rendererSource, async (_event, audio) => ({
     text: await voice.helper.transcribe(audio),
+  }));
+  handleInvoke("inf:voice:listen", rendererSource, async (_event, audio, first) => ({
+    ended: await voice.ear.ended(audio, first),
   }));
 }

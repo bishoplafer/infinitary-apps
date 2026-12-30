@@ -813,9 +813,12 @@ export class Shell {
     return mode.view.takeOver();
   }
 
-  /** Whether the window may hear the microphone: voice stays on the Mac where Firstmate lives. */
+  /**
+   * Whether the window may hear the microphone: for dictation on the computer
+   * where Firstmate lives, and for the wall view's Talk button on one showing it.
+   */
   dictationEnabled(): boolean {
-    if (this.showsAnother()) return false;
+    if (this.shownView()) return this.preferences.get().appearance.wallView === true;
     if (this.mode?.kind === "beside") return this.mode.beside.dictationEnabled();
     const core = this.core();
     return core ? core.services.settings.getDictation().enabled : false;
@@ -1098,6 +1101,7 @@ export class Shell {
         if (primary) this.options.relaunch();
       },
       updates: this.options.updates,
+      ...(this.options.voice ? { voice: this.options.voice } : {}),
       ...(this.options.openPage ? { openPage: this.options.openPage } : {}),
       ...(this.options.returnHost ? { returnHost: this.options.returnHost } : {}),
       ...(this.options.approver ? { approver: this.options.approver } : {}),

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Badge } from "../core/Badge";
 import { IconButton } from "../core/IconButton";
 import { useRestLabel } from "../core/restLabel";
@@ -224,6 +225,11 @@ export type CardStackProps = {
   /** The switch between the stage's views, hung left of the pager. */
   viewSwitch?: CardViewSwitch | undefined;
   /**
+   * The arrows, the number and "N new" are drawn here instead of under the
+   * card, at a finger's size: the wall view's bottom bar.
+   */
+  pagerSlot?: HTMLElement | null | undefined;
+  /**
    * The list rests on the stage, or the conversation is on it: the count of
    * cards stands where the arrows and number are.
    */
@@ -256,6 +262,7 @@ export function CardStack({
   style,
   envelopeHeight,
   viewSwitch,
+  pagerSlot,
   listing = false,
   covered = false,
 }: CardStackProps) {
@@ -266,6 +273,97 @@ export function CardStack({
   const elsewhere = covered ? unread : unreadBefore + unreadAfter;
   const badge = unread > 0 && (newLeft || elsewhere === 0);
   const counted = listing || covered;
+  const underCard = count > 1 && !pagerSlot;
+  const position = {
+    "data-card-pager": "",
+    "data-pager-position": index + 1,
+    "data-pager-count": count,
+  };
+  const paging = (
+    <>
+      {count > 1 && (
+        // The count and the arrows share one cell, the one not in use
+        // hidden, so the switch and the badge stay put as the view changes.
+        <div style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
+          <span
+            data-card-list-count={counted ? "" : undefined}
+            aria-hidden={counted ? undefined : true}
+            style={{
+              gridArea: "1 / 1",
+              visibility: counted ? "visible" : "hidden",
+              fontFamily: "var(--font-mono)",
+              fontSize: "var(--text-xs)",
+              color: "var(--fg-3)",
+              lineHeight: "28px",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {m.uiCardListCount({ count })}
+          </span>
+          <div
+            style={{
+              gridArea: "1 / 1",
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              visibility: counted ? "hidden" : "visible",
+            }}
+          >
+            <PagerArrows
+              index={index}
+              pendingPage={pendingPage}
+              count={count}
+              turn={turn}
+              unreadBefore={unreadBefore}
+              unreadAfter={unreadAfter}
+              onPrev={onPrev}
+              onNext={onNext}
+              prevKeys={prevKeys}
+              nextKeys={nextKeys}
+              large={!!pagerSlot}
+            />
+          </div>
+        </div>
+      )}
+      {badge && (
+        // Outside the centred arrow group's flow, so the arrows never
+        // move under the pointer as the badge comes and goes.
+        <span
+          role="status"
+          style={{
+            // In the bar it takes its own room, so it never covers Talk.
+            ...(pagerSlot
+              ? {}
+              : { position: "absolute", left: "100%", marginInlineStart: "var(--space-2)" }),
+            whiteSpace: "nowrap",
+          }}
+        >
+          {/* A new card besides the shown one: a press shows it. The shown
+            card alone, its sighting not yet confirmed, is marked read by
+            a press; the resting list's count is only counted. */}
+          {elsewhere > 0 && !listing ? (
+            <NewBadgeButton
+              count={unread}
+              onPress={onNew}
+              keys={newKeys}
+              description={m.uiCardStackShowNew()}
+            />
+          ) : onSeeShown && !listing ? (
+            <NewBadgeButton
+              count={unread}
+              onPress={onSeeShown}
+              keys={undefined}
+              description={m.uiCardStackMarkShownRead()}
+            />
+          ) : (
+            <Badge tone="accent" mono>
+              {m.uiCardStackNew({ count: unread })}
+            </Badge>
+          )}
+        </span>
+      )}
+    </>
+  );
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}
@@ -282,12 +380,10 @@ export function CardStack({
       >
         <div style={{ position: "relative" }}>{children}</div>
       </div>
-      {(count > 1 || viewSwitch) && (
+      {(underCard || viewSwitch) && (
         <div
           data-card-pager-lane=""
-          data-card-pager={count > 1 ? "" : undefined}
-          data-pager-position={count > 1 ? index + 1 : undefined}
-          data-pager-count={count > 1 ? count : undefined}
+          {...(underCard ? position : {})}
           style={{
             display: "flex",
             justifyContent: "center",
@@ -312,97 +408,37 @@ export function CardStack({
               <span
                 data-card-view-switch={viewSwitch.current}
                 style={{
-                  position: "absolute",
-                  right: "100%",
-                  marginInlineEnd: "var(--space-2)",
+                  // Alone under the card, it stands in the middle.
+                  ...(underCard
+                    ? {
+                        position: "absolute",
+                        right: "100%",
+                        marginInlineEnd: "var(--space-2)",
+                      }
+                    : {}),
                   display: "inline-flex",
                 }}
               >
                 <ViewSegments viewSwitch={viewSwitch} />
               </span>
             )}
-            {count > 1 && (
-              // The count and the arrows share one cell, the one not in use
-              // hidden, so the switch and the badge stay put as the view changes.
-              <div style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
-                <span
-                  data-card-list-count={counted ? "" : undefined}
-                  aria-hidden={counted ? undefined : true}
-                  style={{
-                    gridArea: "1 / 1",
-                    visibility: counted ? "visible" : "hidden",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "var(--text-xs)",
-                    color: "var(--fg-3)",
-                    lineHeight: "28px",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {m.uiCardListCount({ count })}
-                </span>
-                <div
-                  style={{
-                    gridArea: "1 / 1",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                    visibility: counted ? "hidden" : "visible",
-                  }}
-                >
-                  <PagerArrows
-                    index={index}
-                    pendingPage={pendingPage}
-                    count={count}
-                    turn={turn}
-                    unreadBefore={unreadBefore}
-                    unreadAfter={unreadAfter}
-                    onPrev={onPrev}
-                    onNext={onNext}
-                    prevKeys={prevKeys}
-                    nextKeys={nextKeys}
-                  />
-                </div>
-              </div>
-            )}
-            {badge && (
-              // Outside the centred arrow group's flow, so the arrows never
-              // move under the pointer as the badge comes and goes.
-              <span
-                role="status"
-                style={{
-                  position: "absolute",
-                  left: "100%",
-                  marginInlineStart: "var(--space-2)",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {/* A new card besides the shown one: a press shows it. The shown
-                    card alone, its sighting not yet confirmed, is marked read by
-                    a press; the resting list's count is only counted. */}
-                {elsewhere > 0 && !listing ? (
-                  <NewBadgeButton
-                    count={unread}
-                    onPress={onNew}
-                    keys={newKeys}
-                    description={m.uiCardStackShowNew()}
-                  />
-                ) : onSeeShown && !listing ? (
-                  <NewBadgeButton
-                    count={unread}
-                    onPress={onSeeShown}
-                    keys={undefined}
-                    description={m.uiCardStackMarkShownRead()}
-                  />
-                ) : (
-                  <Badge tone="accent" mono>
-                    {m.uiCardStackNew({ count: unread })}
-                  </Badge>
-                )}
-              </span>
-            )}
+            {underCard && paging}
           </div>
         </div>
       )}
+      {count > 1 &&
+        pagerSlot &&
+        createPortal(
+          <div
+            data-card-pager=""
+            data-pager-position={index + 1}
+            data-pager-count={count}
+            style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}
+          >
+            {paging}
+          </div>,
+          pagerSlot,
+        )}
     </div>
   );
 }
@@ -419,28 +455,36 @@ function PagerArrows({
   onNext,
   prevKeys,
   nextKeys,
+  large,
 }: Pick<CardStackProps, "onPrev" | "onNext" | "prevKeys" | "nextKeys" | "turn"> & {
   index: number;
   pendingPage: boolean;
   count: number;
   unreadBefore: number;
   unreadAfter: number;
+  /** The wall view's bar: a finger's size, as the phones draw their pager. */
+  large: boolean;
 }) {
+  const button = large ? 48 : 28;
+  const chevron = large ? 20 : 14;
+  // In the larger button the dot comes in with the chevron it marks.
+  const dot = large ? { ...unreadDot, top: 11, right: 11 } : unreadDot;
   return (
     <>
       <span style={{ position: "relative", display: "inline-flex" }}>
-        <IconButton label={m.uiCardStackPrevious()} size={28} onClick={onPrev} {...prevKeys}>
-          <svg width="14" height="14" viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
+        <IconButton label={m.uiCardStackPrevious()} size={button} onClick={onPrev} {...prevKeys}>
+          <svg width={chevron} height={chevron} viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </IconButton>
-        {unreadBefore > 0 && <span data-unread-dot="before" style={unreadDot} />}
+        {unreadBefore > 0 && <span data-unread-dot="before" style={dot} />}
       </span>
       <span
         style={{
           fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-xs)",
-          color: "var(--fg-3)",
+          fontSize: large ? "var(--text-sm)" : "var(--text-xs)",
+          color: large ? "var(--fg-1)" : "var(--fg-3)",
+          whiteSpace: "nowrap",
         }}
       >
         <span data-pager-number="" style={{ opacity: pendingPage ? 0.4 : undefined }}>
@@ -449,12 +493,12 @@ function PagerArrows({
         / {count}
       </span>
       <span style={{ position: "relative", display: "inline-flex" }}>
-        <IconButton label={m.uiCardStackNext()} size={28} onClick={onNext} {...nextKeys}>
-          <svg width="14" height="14" viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
+        <IconButton label={m.uiCardStackNext()} size={button} onClick={onNext} {...nextKeys}>
+          <svg width={chevron} height={chevron} viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </IconButton>
-        {unreadAfter > 0 && <span data-unread-dot="after" style={unreadDot} />}
+        {unreadAfter > 0 && <span data-unread-dot="after" style={dot} />}
       </span>
     </>
   );
@@ -486,7 +530,10 @@ function NewBadgeButton({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
+        // A taller target, as the wall view's is, keeps the badge its own size.
         display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
         padding: 0,
         border: "none",
         background: "transparent",

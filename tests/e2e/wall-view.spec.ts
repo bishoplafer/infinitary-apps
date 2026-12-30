@@ -1,21 +1,19 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { runJoinCommand } from "../../src/main/joinCommand";
 import { endedLineOf } from "../../src/shared/endedCard";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardArrived } from "./cardArrival";
 import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
-import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
+import { type LaunchedApp, launchApp } from "./launch";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { showCard, shownEntry } from "./stack";
 import { type Finger, touchscreen } from "./touch";
+import { setWallView, sizeWindow, wallViewOf } from "./wallViewScreen";
 
 /**
  * The wall view on a small touch screen (docs/view.md, "The wall view"):
@@ -128,67 +126,6 @@ function seedClaude(dir: string): string {
   });
 }
 
-/**
- * A view joined by `join --wall`. Its wall view is off for the launch and on
- * again once full screen is stubbed, so no test takes over a real screen.
- */
-async function wallViewOf(
-  pro: LaunchedApp,
-  launch: (options: LaunchOptions) => Promise<LaunchedApp> = launchApp,
-): Promise<LaunchedApp> {
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-  const dir = scratchDir("infinitary-wall-view-");
-  const joined = await runJoinCommand(["--wall"], {
-    dataDir: dir,
-    link: async () => invite.link,
-    name: async () => "Rack screen",
-    alive: () => false,
-  });
-  expect(joined.code).toBe(0);
-  const file = join(dir, "joined", "appearance.json");
-  const look = JSON.parse(readFileSync(file, "utf8"));
-  expect(look.appearance.wallView).toBe(true);
-  writeFileSync(
-    file,
-    JSON.stringify({ ...look, appearance: { ...look.appearance, wallView: false } }),
-  );
-  const view = await launch({
-    userDataDir: dir,
-    env: { INFINITARY_DEVICE_NAME: "Rack screen" },
-  });
-  await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
-    "data-remote-control",
-    "in-reach",
-  );
-  await view.app.evaluate(({ BrowserWindow }) => {
-    BrowserWindow.getAllWindows()[0]!.setFullScreen = () => {};
-  });
-  // The buttons the app draws on Linux, which is what such a screen runs.
-  await view.page.evaluate(() => document.documentElement.setAttribute("data-platform", "linux"));
-  await setWallView(view.page, true);
-  return view;
-}
-
-const setWallView = (page: Page, wallView: boolean) =>
-  page.evaluate(async (on) => {
-    const { appearance } = await window.infinitary.settings.getPreferences();
-    await window.infinitary.settings.setAppearance({ ...appearance, wallView: on });
-  }, wallView);
-
-async function sizeWindow(view: LaunchedApp, width: number, height: number) {
-  await view.app.evaluate(
-    ({ BrowserWindow }, size) => {
-      const win = BrowserWindow.getAllWindows()[0]!;
-      win.setMinimumSize(100, 100);
-      win.setContentSize(size.width, size.height);
-    },
-    { width, height },
-  );
-  await expect
-    .poll(() => view.page.evaluate(() => [innerWidth, innerHeight]))
-    .toEqual([width, height]);
-}
-
 const edges = (page: Page, selector: string) =>
   page.locator(selector).evaluateAll((elements) =>
     elements.map((element) => {
@@ -282,6 +219,12 @@ test("a finger swipes between cards in the wall view and taps N new", async () =
       expect(pager).toHaveAttribute("data-pager-position", String(position));
     await expect(pager).toHaveAttribute("data-pager-count", "3");
     await at(1);
+    // The card buttons stand in the bottom bar beside Talk, wholly on screen,
+    // and no card draws a field to type a reply in.
+    const inBar = view.page.locator("[data-talk-dock] [data-card-pager]");
+    await expect(inBar).toBeInViewport({ ratio: 1 });
+    await expect(view.page.locator("[data-talk-button]")).toBeInViewport({ ratio: 1 });
+    await expect(view.page.locator("[data-card-reply] textarea")).toHaveCount(0);
 
     // A frame marked drawn has heard that the window pages by swipe.
     const drawn = async (title: string) => {
@@ -388,6 +331,24 @@ test("a tap on N new shows a card from the conversation and over the last turn",
   }
 });
 
+/** The names of the buttons a tap anywhere in `box` would press. */
+function buttonsUnder(
+  page: Page,
+  box: { x: number; y: number; width: number; height: number },
+): Promise<string[]> {
+  return page.evaluate(({ x, y, width, height }) => {
+    const names = new Set<string>();
+    for (const across of [0.05, 0.5, 0.95])
+      for (const down of [0.05, 0.5, 0.95]) {
+        const button = document
+          .elementFromPoint(x + width * across, y + height * down)
+          ?.closest("button");
+        if (button) names.add(button.getAttribute("aria-label") ?? button.textContent ?? "");
+      }
+    return [...names];
+  }, box);
+}
+
 /** A thread on the open card, and two ended cards: one talked about, one with only its ended line. */
 function seedThreads(cards: CardStore): void {
   cards.appendMessage({ cardId: "flaky", who: "captain", text: "Which test is it?" });
@@ -421,7 +382,9 @@ function seedThreads(cards: CardStore): void {
 /**
  * The reported fault: on a small touch screen show or hide of a card's thread
  * did nothing. An ended card ignored its arrow, and a finger's tap brought up
- * the key reminder, whose words name the command and take no tap.
+ * the key reminder, whose words name the command and take no tap. The
+ * captain's steer on the bottom bar adds that no button lands where the arrow
+ * was, where a quick second tap would press it.
  */
 test("a finger hides and shows a card's thread, ended or not, with no key reminder", async () => {
   const opened: LaunchedApp[] = [];
@@ -443,9 +406,14 @@ test("a finger hides and shows a card's thread, ended or not, with no key remind
     ] as const) {
       await showCard(view.page, title);
       await cardArrived(view.page);
+      const spot = (await arrow.boundingBox())!;
       await finger.tap(arrow);
       await expect(thread, `${title}: the arrow hides the thread`).toHaveCount(0);
       await expect(line).toContainText(latest);
+      await cardArrived(view.page);
+      expect(await buttonsUnder(view.page, spot), `${title}: a second tap presses nothing`).toEqual(
+        [],
+      );
       await expect(reminder).toHaveCount(0);
       await finger.tap(line);
       await expect(thread, `${title}: its latest line shows the thread`).toHaveCount(1);

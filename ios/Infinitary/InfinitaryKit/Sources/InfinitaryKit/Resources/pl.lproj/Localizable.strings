@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Powiększ wszystko";
 "commandSizeReset" = "Przywróć zwykły rozmiar";
 "commandSizeSmaller" = "Pomniejsz wszystko";
+"commandTalkToggle" = "Porozmawiaj z pierwszym oficerem";
+"commandTalkToggleWords" = "mów, rozmowa, głos, mikrofon, ściana";
 "commandTaskCloseDone" = "Zamknij zadanie jako gotowe";
 "commandTaskCloseDoneWords" = "gotowe, zakończ, zakończone, ukończ, zamknij, dziennik, zadanie";
 "commandTaskEditTags" = "Edytuj etykiety zadania";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "Żadna karta nie jest pokazana ani odłożona na bok";
 "refuseNoCardThreadIsReadAboveIts" = "Żaden wątek karty nie jest czytany powyżej najnowszej wiadomości";
 "refuseNoCardsAreOpen" = "Żadna karta nie jest otwarta";
+"refuseNoMessageBox" = "Widok ścienny nie ma pola wiadomości. Użyj przycisku Mów";
 "refuseNoMessageToRevert" = "Nie ma wiadomości do cofnięcia: ma ponad minutę albo już ją cofnięto";
 "refuseNoOtherCardIsNew" = "Żadna inna karta nie jest nowa";
 "refuseNoPageToPointAt" = "Nie jest pokazana żadna strona, na której można coś wskazać";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Najpierw pokaż dziennik uruchomionego zadania";
 "refuseShowATaggableTasksRecordFirst" = "Najpierw pokaż dziennik zadania, którego projekt ma etykiety";
 "refuseTabIsOnComputer" = "Zakładka %2$@ jest na komputerze %1$@";
+"refuseTalkOnCall" = "Trwa rozmowa, pierwszy oficer już cię słyszy";
+"refuseTalkStillSending" = "Twoje ostatnie słowa są jeszcze w drodze";
+"refuseTalkWallViewOnly" = "Przycisk Mów jest tylko w widoku ściennym";
 "refuseThatTabIsAlreadyShown" = "Ta zakładka jest już pokazana";
 "refuseThereIsNoOtherTabToGo" = "Nie ma innej zakładki, do której można przejść";
 "refuseThereIsOnlyOneProject" = "Jest tylko jeden projekt";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Dodaj gwiazdkę na GitHubie";
 "starAskLabel" = "Otwarte oprogramowanie";
 "starAskWords" = "Infinitary to otwarte oprogramowanie. Jeśli ci się przydaje, gwiazdka na GitHubie pomoże trafić na nie kolejnym osobom.";
+"talkButton" = "Mów";
+"talkCancel" = "Anuluj";
+"talkListening" = "Słucham. Dotknij po zakończeniu";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "Nie podłączono mikrofonu.";
+"talkNotSent" = "Nie udało się wysłać";
+"talkSendAgain" = "Wyślij ponownie";
+"talkSending" = "Za chwilę wyślę";
+"talkWriting" = "Spisuję";
 "taskBacklogCrewStopped" = "Członek załogi zatrzymał to zadanie i przeniósł je do backlogu: %2$@. Czeka na: %1$@. Jego praca jest zachowana.";
 "taskBacklogReviewStopped" = "Recenzja %1$@ zatrzymała to zadanie i przeniosła je do backlogu: %3$@. Czeka na: %2$@. Jego praca jest zachowana.";
 "taskBacklogStartedOnReason" = "Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu: %1$@. Jego członek załogi kontynuuje w tej samej rozmowie.";

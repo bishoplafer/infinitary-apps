@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "8f7f1b123ef46ae2"
+    "ff36fb94b637393c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,6 +123,9 @@ Una computadora que solo controla a tu primer oficial necesita un enlace nuevo p
 ## Usar una pantalla táctil pequeña como pantalla de pared {#use-a-small-touch-screen-as-a-wall-display}
 
 Un ordenador que solo controla a tu primer oficial puede mostrar una vista de pared: toda la pantalla, junto a las tarjetas, lo que les queda a su ordenador y a tus cuentas de Claude, botones más grandes y una pantalla que sigue encendida.
+Un botón **Hablar** ocupa el lugar del cuadro de mensaje: tócalo, di lo que quieras y haz una pausa.
+Tus palabras se muestran durante 3 segundos con **Cancelar** y luego van a tu primer oficial. Allí las tarjetas no tienen campo de respuesta, y los botones para pasar de una tarjeta a otra están junto a **Hablar**.
+En un ordenador sin tarjeta gráfica, Hablar entiende inglés, con un modelo de voz de unos 660 MB que se descarga una sola vez.
 Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar. Añade `--size=90` para que una pantalla pequeña empiece con un tamaño menor.
 Nombra cada cuenta de Claude con el correo con el que inició sesión, así que cualquiera que vea la pantalla puede leer ese correo.
 Desactívala en el mismo sitio para recuperar la ventana normal.

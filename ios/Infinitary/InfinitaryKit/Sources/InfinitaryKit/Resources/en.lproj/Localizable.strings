@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Make everything larger";
 "commandSizeReset" = "Return to the usual size";
 "commandSizeSmaller" = "Make everything smaller";
+"commandTalkToggle" = "Talk to your first mate";
+"commandTalkToggleWords" = "talk, speak, voice, microphone, wall";
 "commandTaskCloseDone" = "Close the task as done";
 "commandTaskCloseDoneWords" = "done, finish, finished, complete, close, record, task";
 "commandTaskEditTags" = "Edit the task's tags";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
 "refuseNoCardsAreOpen" = "No cards are open";
+"refuseNoMessageBox" = "The wall view has no message box. Use Talk";
 "refuseNoMessageToRevert" = "No message to revert: it is past a minute old or already reverted";
 "refuseNoOtherCardIsNew" = "No other card is new";
 "refuseNoPageToPointAt" = "No page is shown to point at";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Show a started task's record first";
 "refuseShowATaggableTasksRecordFirst" = "Show the record of a task whose project has tags first";
 "refuseTabIsOnComputer" = "%2$@ is on %1$@";
+"refuseTalkOnCall" = "You are on a call, so your first mate already hears you";
+"refuseTalkStillSending" = "Your last words are still on their way";
+"refuseTalkWallViewOnly" = "Talk is only in the wall view";
 "refuseThatTabIsAlreadyShown" = "That tab is already shown";
 "refuseThereIsNoOtherTabToGo" = "There is no other tab to go to";
 "refuseThereIsOnlyOneProject" = "There is only one project";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Star on GitHub";
 "starAskLabel" = "Open source";
 "starAskWords" = "Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.";
+"talkButton" = "Talk";
+"talkCancel" = "Cancel";
+"talkListening" = "Listening. Tap when done";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "No microphone is connected.";
+"talkNotSent" = "That did not send";
+"talkSendAgain" = "Send again";
+"talkSending" = "Sending in a moment";
+"talkWriting" = "Writing it down";
 "taskBacklogCrewStopped" = "Its crewmate stopped this task and moved it to the backlog: %2$@. It waits until %1$@. Its work is kept.";
 "taskBacklogReviewStopped" = "Its review %1$@ stopped this task and moved it to the backlog: %3$@. It waits until %2$@. Its work is kept.";
 "taskBacklogStartedOnReason" = "Your first mate started this task again from the backlog: %1$@. Its crewmate carries on in the same conversation.";

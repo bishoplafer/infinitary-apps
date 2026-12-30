@@ -1,0 +1,11 @@
+{
+  "talkButton": "Talk",
+  "talkCancel": "Cancel",
+  "talkListening": "Listening. Tap when done",
+  "talkModelSize": "660 MB",
+  "talkNoMicrophone": "No microphone is connected.",
+  "talkNotSent": "That did not send",
+  "talkSendAgain": "Send again",
+  "talkSending": "Sending in a moment",
+  "talkWriting": "Writing it down"
+}

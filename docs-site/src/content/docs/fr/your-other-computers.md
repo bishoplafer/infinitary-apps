@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "8f7f1b123ef46ae2"
+    "ff36fb94b637393c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,6 +123,9 @@ Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien 
 ## Utiliser un petit écran tactile comme affichage mural {#use-a-small-touch-screen-as-a-wall-display}
 
 Un ordinateur qui ne fait que piloter ton premier officier peut afficher une vue murale : tout l'écran, à côté des cartes, ce qu'il reste à son ordinateur et à tes comptes Claude, de plus grands boutons et un écran qui reste allumé.
+Un bouton **Parler** prend la place de la zone de message : touche-le, dis ce que tu veux, puis marque une pause.
+Tes paroles s'affichent 3 secondes avec **Annuler**, puis partent vers ton premier officier. Les cartes n'y ont pas de champ de réponse, et les boutons pour passer d'une carte à l'autre se trouvent à côté de **Parler**.
+Sur un ordinateur sans carte graphique, Parler comprend l'anglais, avec un modèle vocal d'environ 660 MB téléchargé une seule fois.
 Active-la dans Réglages → Apparence → Vue murale, ou rejoins avec `infinitary join --wall`, qui lit un lien depuis l'entrée standard. Ajoute `--size=90` pour qu'un petit écran démarre avec une taille réduite.
 Elle nomme chaque compte Claude par l’adresse e-mail avec laquelle il est connecté : toute personne qui voit l’écran peut donc lire cette adresse.
 Désactive-la au même endroit pour retrouver la fenêtre ordinaire.

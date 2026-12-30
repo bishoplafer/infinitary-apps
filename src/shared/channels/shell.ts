@@ -475,4 +475,12 @@ export const shellChannels = {
     request: z.tuple([voiceClipSchema]),
     response: z.object({ text: z.string() }),
   },
+  // A piece of a Talk recording, 16 kHz mono, and whether the pause after
+  // speech has ended it (docs/composer.md, "Talk in the wall view").
+  "inf:voice:listen": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([voiceClipSchema, z.boolean()]),
+    response: z.object({ ended: z.boolean() }),
+  },
 } as const satisfies Record<string, ChannelDeclaration>;

@@ -1,4 +1,8 @@
 import * as m from "./i18n/messages.generated.ts";
+import { CALL_COMMANDS } from "./keyboardCallCommands.ts";
+import { searchWords } from "./keyboardSearchWords.ts";
+
+export { searchWords };
 
 /**
  * A key and the modifiers held with it. `key` is a lowercase Latin letter,
@@ -98,17 +102,6 @@ export type KeyboardCommand = {
   | { scope: "window"; runs: WindowCommandRunner }
   | { scope: "message-field" | "main-message"; runs?: never }
 );
-
-/**
- * A command's other search words, from its catalog message: one string of
- * words separated by commas, so a translation keeps them as one message.
- */
-export function searchWords(words: string): readonly string[] {
-  return words
-    .split(/[,、，]/)
-    .map((word) => word.trim())
-    .filter(Boolean);
-}
 
 /**
  * Every command a key runs. An id is stable: it is how a changed key is
@@ -1293,38 +1286,9 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandFirstmateReplyWords());
     },
   },
-  // A call with the first mate (docs/live-voice.md): the same key starts
-  // one and ends the one on.
-  "call.toggle": {
-    get label() {
-      return m.commandCallToggle();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "navigate",
-    keys: [{ key: "c", meta: true, alt: true }],
-    get searchWords() {
-      return searchWords(m.commandCallToggleWords());
-    },
-    section: "calls",
-  },
-  // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
-  // everyday key, so it has no default key of its own.
-  "call.mute": {
-    get label() {
-      return m.commandCallMute();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandCallMuteWords());
-    },
-    section: "calls",
-  },
+  "talk.toggle": CALL_COMMANDS["talk.toggle"],
+  "call.toggle": CALL_COMMANDS["call.toggle"],
+  "call.mute": CALL_COMMANDS["call.mute"],
   // Taking back the newest message within a minute of sending it
   // (docs/composer.md "The last turn"): chosen by name, with no default key.
   "message.take-back": {

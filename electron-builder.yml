@@ -161,6 +161,9 @@ mac:
     - "!**/*.map"
     - "!**/*.md"
     - "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**"
+    # sherpa-onnx runs speech only on a computer with no graphics card, and
+    # every Mac has one (src/main/voice/graphicsCard.ts).
+    - "!node_modules/sherpa-onnx*/**"
   # Apple's iconutil icns of packaging/build/icon.png, the 1024px transparent
   # png with an inset, rounded body rendered from the design skill's
   # app-icon.svg (scripts/render-app-icon.mjs, scripts/render-app-icns.mjs).

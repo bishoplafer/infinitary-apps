@@ -15,7 +15,7 @@ import type { RecognizerPlace } from "./voice";
 /** The model's id, and its folder under the models directory. */
 export const WHISPER_MODEL_ID = "whisper-large-v3-turbo";
 
-/** The sample rate Whisper expects: 16kHz mono. */
+/** The sample rate both speech models expect: 16kHz mono. */
 export const WHISPER_SAMPLE_RATE = 16_000;
 
 /** The pipeline: WebGPU, fp16 encoder and q4 merged decoder (the files the host downloads). */
@@ -43,6 +43,25 @@ export type WhisperTranscribeOptions = typeof WHISPER_TRANSCRIBE_OPTIONS & {
 };
 
 export type { RecognizerPlace };
+
+/** NVIDIA's Parakeet TDT 0.6b v2 (CC-BY-4.0), int8, English, and its folder under the models directory. */
+export const PARAKEET_MODEL_ID = "parakeet-tdt-0.6b-v2-int8";
+
+/** The files sherpa-onnx loads Parakeet from. */
+export const PARAKEET_FILES = {
+  encoder: "encoder.int8.onnx",
+  decoder: "decoder.int8.onnx",
+  joiner: "joiner.int8.onnx",
+  tokens: "tokens.txt",
+} as const;
+
+/** The model this computer's voice helper runs. */
+export type SpeechEngine = "whisper" | "parakeet";
+
+/** Whisper needs a graphics card; Parakeet keeps up on a processor alone. */
+export function speechEngine(graphicsCard: boolean): SpeechEngine {
+  return graphicsCard ? "whisper" : "parakeet";
+}
 
 /**
  * The graphics providers the voice helper runs Whisper on, in order of
@@ -184,7 +203,7 @@ async function recognize(asr: Transcriber, audio: Float32Array): Promise<unknown
 }
 
 /**
- * A recognizer's request handler. `load` builds the pipeline, or resolves
+ * Whisper's request handler. `load` builds the pipeline, or resolves
  * null when no weights are on disk: the voice controls can be ready without
  * them in development and in the end-to-end suite, and then `init` answers
  * ready and `transcribe` answers nothing, without opening a GPU device.
@@ -195,7 +214,18 @@ async function recognize(asr: Transcriber, audio: Float32Array): Promise<unknown
 export function createRecognizerHandler(
   load: () => Promise<Transcriber | null>,
 ): (request: RecognizerRequest) => Promise<RecognizerResponse> {
-  let loading: Promise<Transcriber | null> | null = null;
+  return createSpeechHandler(load, recognize);
+}
+
+/**
+ * The same handling for any speech model: loaded on the first request, warmed
+ * once, one request at a time. `run` answers with the words as `{ text }`.
+ */
+export function createSpeechHandler<Model>(
+  load: () => Promise<Model | null>,
+  run: (model: Model, audio: Float32Array) => Promise<unknown>,
+): (request: RecognizerRequest) => Promise<RecognizerResponse> {
+  let loading: Promise<Model | null> | null = null;
   // The shader-compiling warm-up pass runs once per recognizer; init is
   // sent on every key press.
   let warmedUp = false;
@@ -224,7 +254,7 @@ export function createRecognizerHandler(
         // several times slower.
         if (asr && !warmedUp) {
           try {
-            await recognize(asr, new Float32Array(WHISPER_SAMPLE_RATE / 2));
+            await run(asr, new Float32Array(WHISPER_SAMPLE_RATE / 2));
           } catch {
             // Priming failed; the real call will surface any genuine problem.
           }
@@ -233,7 +263,7 @@ export function createRecognizerHandler(
         return { id: request.id, type: "ready" };
       }
       if (!asr) return { id: request.id, type: "result", text: "" };
-      const output = await recognize(asr, request.audio);
+      const output = await run(asr, request.audio);
       return { id: request.id, type: "result", text: outputText(output) };
     } catch (error) {
       return {
@@ -271,7 +301,8 @@ type Pending = { resolve: (text: string) => void; reject: (error: Error) => void
 /**
  * Holds one recognizer: started on the first request, released after
  * `idleMs` with nothing pending so voice does not keep its model loaded
- * until quit, and started again on the next request. A failed recognizer
+ * until quit (null keeps it, for a model too slow to load again between
+ * two sentences), and started again on the next request. A failed recognizer
  * fails what it had pending and is replaced on the next request.
  */
 export class RecognizerClient {
@@ -282,7 +313,7 @@ export class RecognizerClient {
 
   constructor(
     private readonly start: StartRecognizer,
-    private readonly idleMs = RECOGNIZER_IDLE_MS,
+    private readonly idleMs: number | null = RECOGNIZER_IDLE_MS,
   ) {}
 
   /** Loads the model and primes WebGPU once per recognizer. Safe to call repeatedly. */
@@ -312,7 +343,7 @@ export class RecognizerClient {
 
   private releaseWhenIdle(): void {
     this.cancelIdle();
-    if (this.pending.size > 0) return;
+    if (this.pending.size > 0 || this.idleMs === null) return;
     this.idleTimer = setTimeout(() => {
       this.idleTimer = null;
       const connection = this.connection;
