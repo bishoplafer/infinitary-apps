@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "6609f14f0f90524c"
+    "8f7f1b123ef46ae2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -124,6 +124,7 @@ Una computadora que solo controla a tu primer oficial necesita un enlace nuevo p
 
 Un ordenador que solo controla a tu primer oficial puede mostrar una vista de pared: toda la pantalla, junto a las tarjetas, lo que les queda a su ordenador y a tus cuentas de Claude, botones más grandes y una pantalla que sigue encendida.
 Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar. Añade `--size=90` para que una pantalla pequeña empiece con un tamaño menor.
+Nombra cada cuenta de Claude con el correo con el que inició sesión, así que cualquiera que vea la pantalla puede leer ese correo.
 Desactívala en el mismo sitio para recuperar la ventana normal.
 
 ## Mantener varios primeros oficiales {#keep-several-first-mates}

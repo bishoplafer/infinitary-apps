@@ -122,17 +122,17 @@ describe("the wall view's Claude readings", () => {
     ]);
   });
 
-  it("names each Claude account as panels do, never by its email, and leaves other providers out", () => {
+  // Intent: a person asked for the wall view to name them as their own computer does.
+  it("names each Claude account as Settings does, by its sign-in email, and leaves other providers out", () => {
     const accounts = claudeAccounts(
       snapshot([claude(1), claude(2), claude(3, { provider: "codex", label: "ChatGPT" })]),
       NOW,
       false,
     );
     expect(accounts.map((account) => account.title)).toEqual([
-      "Claude · Account 1",
-      "Claude · Account 2",
+      "person1@example.com",
+      "person2@example.com",
     ]);
-    expect(JSON.stringify(accounts)).not.toContain("@");
   });
 
   it("dates a figure that is no longer current", () => {

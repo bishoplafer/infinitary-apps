@@ -81,6 +81,7 @@ A computer that only controls your first mate needs a new link to come back.
 
 A computer that only controls your first mate can show a wall view: the whole screen, what its computer and your Claude accounts have left beside the cards, larger buttons, and a display that stays awake.
 Turn it on in Settings → Appearance → Wall view, or join with `infinitary join --wall`, which reads a link from standard input. Add `--size=90` to start a small screen at a smaller Size.
+It names each Claude account by the email it is signed in with, so anyone who can see the screen can read that email.
 Turn it off in the same place to get the ordinary window back.
 
 ## Keep several first mates

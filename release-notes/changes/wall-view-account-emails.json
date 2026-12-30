@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-account-emails",
+      "kind": "improvement",
+      "title": "The wall view names each Claude account by its sign-in email",
+      "body": "In the wall view, each Claude account is now headed by the email it is signed in with, as Settings shows it, instead of Account 1 or Account 2. Anyone who can see that screen can read those emails.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
