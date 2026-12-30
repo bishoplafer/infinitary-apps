@@ -21,6 +21,7 @@ import { type Finger, touchscreen } from "./touch";
 
 async function home(
   moreCards: { id: string; title: string; body: string }[] = [],
+  answered?: { text: string; reply: string },
 ): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-wall-home-");
   const db = openDatabase(dir);
@@ -54,6 +55,14 @@ async function home(
     status: "queued",
     startPolicy: "on-request",
   });
+  if (answered) {
+    const { capture } = new TaskService({ db, strict: true });
+    capture.openAsk({ id: "typed", at: Date.now(), text: answered.text });
+    capture.setAskReply("typed", { text: answered.reply });
+    capture.setAskDelivery("typed", "covered");
+    capture.closeAsk("typed", "closed");
+    capture.markAnswered("typed", null);
+  }
   db.close();
   return launchApp({ userDataDir: dir, env: { INFINITARY_DEVICE_NAME: "Home Mac" } });
 }
@@ -263,6 +272,50 @@ test("a finger swipes between cards in the wall view and taps N new", async () =
     await finger.swipe(await middle("Two buoys need paint"), 200, 0);
     await at(2);
     await expect(pager).toHaveAttribute("data-pager-count", "3");
+  } finally {
+    for (const app of opened.reverse()) await app.close();
+  }
+});
+
+const TYPED = "Are the tide tables in yet?";
+
+/** The reported fault: a tap on "N new" showed nothing on a 1024 x 600 touch screen. */
+test("a tap on N new shows a card from the conversation and over the last turn", async () => {
+  const opened: LaunchedApp[] = [];
+  try {
+    const pro = await home(
+      [
+        { id: "tides", title: "Tide tables are ready", body: "<p>In the harbour log.</p>" },
+        { id: "buoys", title: "Two buoys need paint", body: "<p>Both are on the north side.</p>" },
+      ],
+      { text: TYPED, reply: "They are in the harbour log." },
+    );
+    opened.push(pro);
+    const view = await wallViewOf(pro);
+    opened.push(view);
+    await sizeWindow(view, 1024, 600);
+    const finger = await touchscreen(view.page);
+    const pager = view.page.locator("[data-card-pager]");
+    const badge = view.page.locator("[data-card-new]");
+    await expect(pager).toHaveAttribute("data-pager-position", "1");
+    await cardArrived(view.page);
+
+    // The typed message's two rows stand above the input, under the pager,
+    // whose view switch and "N new" still take their taps.
+    await expect(view.page.locator("[data-last-turn-slot]")).toContainText(TYPED);
+    await view.page.locator('[data-card-view-switch] button[aria-label="Conversation"]').click();
+    await expect(view.page.locator("[data-card-list-count]")).toHaveText("3 cards");
+    await finger.tap(badge);
+    await expect(view.page.locator("[data-card-view-switch]")).toHaveAttribute(
+      "data-card-view-switch",
+      "stack",
+    );
+    await expect(pager).toHaveAttribute("data-pager-position", "2");
+    await cardArrived(view.page);
+
+    await expect(view.page.locator("[data-last-turn-slot]")).toContainText(TYPED);
+    await finger.tap(badge);
+    await expect(pager).toHaveAttribute("data-pager-position", "3");
   } finally {
     for (const app of opened.reverse()) await app.close();
   }

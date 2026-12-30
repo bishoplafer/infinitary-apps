@@ -489,6 +489,7 @@ The stage's vertical layout is fixed pixels, so the room under them went to the 
 The air gives way in proportion, all of it together: the 46px between the top bar and the stack (`--stage-yield-top`), the 14px between the pager and the last turn (`--stage-yield-lane`), and 84 of the 96px under the input (`--prompt-floor`).
 The card's cap (`CARD_MAX_HEIGHT`), the input's foot and the stage's centre (`STAGE_TOP`) read those variables, so a card keeps the room it has in an 864px page down to a 720px one (a 1280 × 720 window, or 125% in a 1440 × 900 one), and below that gives way only as much as the page does.
 The input's foot sits at the same place with a card up or not, so it comes down in a short page on the home screen too.
+The wall view's pager row is 48px of touch targets, so there, while a card is up over the last turn's line, `--prompt-rise` also takes `--last-turn-clear`, up to 20px, so the line does not take the pager's taps.
 This short-window adjustment moves nothing at 864px and taller.
 The notices under the input publish their height (`--prompt-notices`, written by `HomePrompt`'s `usePromptFoot`, `app/promptFoot.ts`), and the input's foot never comes down past what they need, so a notice is never cut off; whenever a notice needs more than the reserved space, the input and the card make room for it.
 `promptShellMax` keeps its own arithmetic: the air given back only moves the input's top further from the first mate's frame, so its bound stays safe.

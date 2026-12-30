@@ -427,6 +427,23 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().unreadCardIds).not.toContain("b");
   });
 
+  // The reported fault: "N new" did nothing from the conversation.
+  it("shows the card the stack rests at when it is the new one behind the conversation", () => {
+    const cards = ["a", "b"].map((id) => card({ id, status: "ready", actions: DECIDE }));
+    useShellStore.setState({
+      cards,
+      records: [],
+      cardIndex: 1,
+      cardsSeeded: true,
+      unreadCardIds: ["b"],
+    });
+    state().openConversation();
+    state().showNewCard();
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("b");
+    expect(state().unreadCardIds).not.toContain("b");
+  });
+
   // INF-6364's review, the captain's choice: "Come back where you were reading, until you close it".
   it("keeps the conversation's visit through a card opened from it, until it closes or opens afresh", () => {
     useShellStore.setState({ cards: [], records: [], cardIndex: 0 });

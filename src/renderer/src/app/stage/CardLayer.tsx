@@ -822,7 +822,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const unreadIndex = heldIndex ?? index;
   const unread = unreadAround(shown, unreadIndex, unreadCardIds);
   const unreadEntry = shown[unreadIndex];
-  const newLeft = newCardIndex(shown, unreadIndex, unreadCardIds, newPass) >= 0;
+  // Behind the conversation no card is shown, so "N new" passes over none.
+  const newFrom = conversationOn ? -1 : unreadIndex;
+  const newLeft = newCardIndex(shown, newFrom, unreadCardIds, newPass) >= 0;
   const leaving = stage.revealed || departed ? (stage.outgoing?.key ?? null) : null;
   // Capture readiness when the departure starts; becoming ready later must
   // not restart a drop already in progress. A prepared page that drew held
@@ -1265,7 +1267,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   swipe.current = shown.length > 1 && !listing && !conversationOn ? page : undefined;
   // "N new" is a jump: the stage crossfades and the number changes at once.
   const showNew = () => {
-    const to = newCardIndex(shown, unreadIndex, unreadCardIds, newPass);
+    const to = newCardIndex(shown, newFrom, unreadCardIds, newPass);
     const entry = shown[to];
     if (!entry) return;
     if (listing) return lightListRow(to);
@@ -1545,7 +1547,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           nextKeys={nextKeys}
           newKeys={newKeys}
           viewSwitch={viewSwitch}
-          listing={listing || conversationOn}
+          listing={listing}
+          covered={conversationOn}
         >
           {lines && card && !sideColumns && (
             <div ref={listRef} data-card-list-stage="" style={depth(!listing, listWidth, sliding)}>

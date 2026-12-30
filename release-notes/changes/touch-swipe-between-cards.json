@@ -9,6 +9,16 @@
       "noPicture": "A swipe changes nothing that is drawn, so a still picture shows no difference.",
       "noDocsSite": "The docs site does not list the ways to move between cards.",
       "provenance": { "origin": "change" }
+    },
+    {
+      "id": "new-cards-button-behind-conversation",
+      "kind": "fix",
+      "title": "\"N new\" works while the conversation is open",
+      "body": "Pressing \"N new\" while the conversation is on screen now shows the new card. In a short wall view with a card up, the reply line above the message box no longer takes taps meant for the card arrows.",
+      "area": "cards",
+      "noPicture": "The count and the arrows look as before; what changes is that a press or a tap now reaches them.",
+      "noDocsSite": "The docs site does not describe the new-card count.",
+      "provenance": { "origin": "change" }
     }
   ]
 }
