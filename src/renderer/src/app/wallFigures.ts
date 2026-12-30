@@ -139,8 +139,7 @@ export function claudeAccounts(
         now - measuredAt > READING_STALE_AFTER_MS;
       return {
         key: row.accountId ?? String(index),
-        // `accountLabel` is a Claude account's sign-in email, never shown here.
-        title: [row.label, row.panelAccountLabel].filter(Boolean).join(" · "),
+        title: row.accountLabel || row.label,
         old,
         ...(old && measuredAt !== undefined ? { oldSince: measuredAt } : {}),
         status: row.status,

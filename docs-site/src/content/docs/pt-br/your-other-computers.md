@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "6609f14f0f90524c"
+    "8f7f1b123ef46ae2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -124,6 +124,7 @@ Um computador que só controla seu imediato precisa de um novo link para voltar.
 
 Um computador que apenas controla seu primeiro oficial pode mostrar uma visão de parede: a tela inteira, ao lado dos cartões, o que resta ao computador dele e às suas contas do Claude, botões maiores e uma tela que fica acesa.
 Ative em Ajustes → Aparência → Visão de parede, ou entre com `infinitary join --wall`, que lê um link da entrada padrão. Acrescente `--size=90` para uma tela pequena começar com um tamanho menor.
+Ela identifica cada conta do Claude pelo e-mail com que ela entrou, então qualquer pessoa que veja a tela pode ler esse e-mail.
 Desative no mesmo lugar para voltar à janela comum.
 
 ## Manter vários imediatos {#keep-several-first-mates}

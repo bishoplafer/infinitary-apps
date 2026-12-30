@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "6609f14f0f90524c"
+    "8f7f1b123ef46ae2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -124,6 +124,7 @@ Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, 
 
 Ein Computer, der deinen ersten Offizier nur steuert, kann eine Wandansicht zeigen: den ganzen Bildschirm, neben den Karten, was seinem Computer und deinen Claude-Konten noch bleibt, größere Schaltflächen und ein Display, das wach bleibt.
 Schalte sie unter Einstellungen → Erscheinungsbild → Wandansicht ein oder tritt mit `infinitary join --wall` bei, das einen Link von der Standardeingabe liest. Mit `--size=90` startet ein kleiner Bildschirm in einer kleineren Größe.
+Sie nennt jedes Claude-Konto mit der E-Mail-Adresse, mit der es angemeldet ist, also kann jeder, der den Bildschirm sieht, diese Adresse lesen.
 Schalte sie am selben Ort aus, um das gewöhnliche Fenster zurückzubekommen.
 
 ## Mehrere erste Offiziere behalten {#keep-several-first-mates}

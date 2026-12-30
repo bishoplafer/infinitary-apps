@@ -213,12 +213,11 @@ test("the wall view shows what is left beside the card, in place of Tasks", asyn
       await expect(tasks).toHaveCount(0);
       await expect(readings.getByRole("heading")).toHaveText([
         "Home Mac",
-        "Claude · Account 1",
-        "Claude · Account 2",
+        "first@example.com",
+        "second@example.com",
       ]);
       for (const text of ["Processor", "Memory", "Disk", "12% left", "20% left"])
         await expect(readings).toContainText(text);
-      await expect(readings).not.toContainText("@example.com");
       // Nothing is out of sight below the column's foot.
       await expect
         .poll(() => readings.evaluate((column) => column.scrollHeight - column.clientHeight))

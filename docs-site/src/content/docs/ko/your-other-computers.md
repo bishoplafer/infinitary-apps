@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "6609f14f0f90524c"
+    "8f7f1b123ef46ae2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -124,6 +124,7 @@ Infinitary가 그곳에서 일등항해사를 제어할지 한 번 물어보면 
 
 일등 항해사를 제어하기만 하는 컴퓨터는 벽 보기를 표시할 수 있습니다. 전체 화면, 카드 옆에 보이는 그 컴퓨터와 Claude 계정의 남은 양, 더 큰 버튼, 계속 켜져 있는 디스플레이입니다.
 설정 → 모양 → 벽 보기에서 켜거나, 표준 입력에서 링크를 읽는 `infinitary join --wall`로 참여하세요. 작은 화면을 더 작은 크기로 시작하려면 `--size=90`을 덧붙이세요.
+벽 보기는 각 Claude 계정을 로그인한 이메일로 표시하므로, 화면을 볼 수 있는 사람은 누구나 그 이메일을 읽을 수 있어요.
 같은 곳에서 끄면 일반 창으로 돌아옵니다.
 
 ## 여러 일등항해사 두기 {#keep-several-first-mates}

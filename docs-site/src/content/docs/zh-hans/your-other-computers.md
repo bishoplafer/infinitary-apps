@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "6609f14f0f90524c"
+    "8f7f1b123ef46ae2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -124,6 +124,7 @@ Infinitary 会问一次是否要从那里控制你的大副；点击 **从这里
 
 只控制你的大副的电脑可以显示壁挂视图：全屏、卡片旁边显示那台电脑和你的 Claude 账户还剩多少、更大的按钮，以及保持常亮的显示屏。
 在 设置 → 外观 → 壁挂视图 中开启，或用 `infinitary join --wall` 加入，它从标准输入读取链接。加上 `--size=90`，小屏幕会以较小的尺寸启动。
+壁挂视图用登录邮箱标示每个 Claude 账户，所以能看到屏幕的人都能读到这个邮箱。
 在同一处关闭即可恢复普通窗口。
 
 ## 保留多位大副 {#keep-several-first-mates}
