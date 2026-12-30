@@ -2052,6 +2052,8 @@
     <string name="commandSizeLarger">تكبير كل شيء</string>
     <string name="commandSizeReset">العودة إلى الحجم المعتاد</string>
     <string name="commandSizeSmaller">تصغير كل شيء</string>
+    <string name="commandTalkToggle">تحدّث إلى نائب القبطان</string>
+    <string name="commandTalkToggleWords">تحدث، كلام، صوت، ميكروفون، حائط</string>
     <string name="commandTaskCloseDone">إغلاق المهمة كمنجزة</string>
     <string name="commandTaskCloseDoneWords">تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة</string>
     <string name="commandTaskEditTags">تعديل وسوم المهمة</string>
@@ -6020,6 +6022,7 @@
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
     <string name="refuseNoCardsAreOpen">لا توجد بطاقات مفتوحة</string>
+    <string name="refuseNoMessageBox">لا يوجد مربع رسائل في عرض الحائط. استخدم التحدث</string>
     <string name="refuseNoMessageToRevert">لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها</string>
     <string name="refuseNoOtherCardIsNew">لا توجد بطاقة جديدة أخرى</string>
     <string name="refuseNoPageToPointAt">لا توجد صفحة معروضة للإشارة إليها</string>
@@ -6044,6 +6047,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
     <string name="refuseShowATaggableTasksRecordFirst">اعرض أولًا سجل مهمة لمشروعها وسوم</string>
     <string name="refuseTabIsOnComputer">%2$s على %1$s</string>
+    <string name="refuseTalkOnCall">أنت في مكالمة، ونائب القبطان يسمعك بالفعل</string>
+    <string name="refuseTalkStillSending">كلماتك الأخيرة لا تزال في طريقها</string>
+    <string name="refuseTalkWallViewOnly">زر التحدث متاح في عرض الحائط فقط</string>
     <string name="refuseThatTabIsAlreadyShown">علامة التبويب هذه معروضة بالفعل</string>
     <string name="refuseThereIsNoOtherTabToGo">لا توجد علامة تبويب أخرى للانتقال إليها</string>
     <string name="refuseThereIsOnlyOneProject">يوجد مشروع واحد فقط</string>
@@ -9902,6 +9908,15 @@
     <string name="starAskButton">ضع نجمة على GitHub</string>
     <string name="starAskLabel">مفتوح المصدر</string>
     <string name="starAskWords">Infinitary مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.</string>
+    <string name="talkButton">تحدّث</string>
+    <string name="talkCancel">إلغاء</string>
+    <string name="talkListening">أستمع. انقر عند الانتهاء</string>
+    <string name="talkModelSize">660 ميغابايت</string>
+    <string name="talkNoMicrophone">لا يوجد ميكروفون متصل.</string>
+    <string name="talkNotSent">لم يُرسل</string>
+    <string name="talkSendAgain">أرسل مجددًا</string>
+    <string name="talkSending">سيُرسل بعد لحظة</string>
+    <string name="talkWriting">جارٍ تدوين كلامك</string>
     <string name="taskBacklogCrewStopped">أوقف فرد الطاقم هذه المهمة ونقلها إلى المهام المؤجلة: %2$s. تنتظر: %1$s. عملها محفوظ.</string>
     <string name="taskBacklogReviewStopped">أوقفت المراجعة %1$s هذه المهمة ونقلتها إلى المهام المؤجلة: %3$s. تنتظر: %2$s. عملها محفوظ.</string>
     <string name="taskBacklogStartedOnReason">بدأ نائب القبطان هذه المهمة من جديد من المهام المؤجلة: %1$s. يواصل فرد الطاقم في المحادثة نفسها.</string>

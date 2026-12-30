@@ -33,6 +33,22 @@ commit 6478567951ae5c9979ad7b234185b5515f4be7a1), Copyright (c) 2020-present
 Silero Team, licensed under the MIT License. Its license text ships beside the
 model under Contents/Resources/silero-vad/LICENSE.
 
+This product's Linux packages include sherpa-onnx
+(https://github.com/k2-fsa/sherpa-onnx), the sherpa-onnx-node package and its
+Linux library at version 2.0.4, by the next-gen Kaldi team, licensed under the Apache License, Version 2.0, whose text
+ships as licenses/pdfjs-LICENSE.txt. The library carries ONNX Runtime
+(https://github.com/microsoft/onnxruntime), Copyright (c) Microsoft
+Corporation, licensed under the MIT License.
+
+On a computer with no graphics card, the wall view's Talk button downloads
+NVIDIA's Parakeet TDT 0.6b v2 speech model
+(https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) on first use, as
+converted to int8 ONNX for sherpa-onnx
+(https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8,
+revision c71fb9dd741f3f98f5149db796c59affd29341f3). The model is licensed
+under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). Infinitary does not ship it.
+
 This product includes dugite (https://github.com/desktop/dugite),
 Copyright (c) 2016 GitHub and contributors, licensed under the MIT License.
 

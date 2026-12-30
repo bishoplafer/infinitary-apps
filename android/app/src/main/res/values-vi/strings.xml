@@ -1677,6 +1677,8 @@
     <string name="commandSizeLarger">Phóng to mọi thứ</string>
     <string name="commandSizeReset">Trở về kích cỡ bình thường</string>
     <string name="commandSizeSmaller">Thu nhỏ mọi thứ</string>
+    <string name="commandTalkToggle">Nói với thuyền phó</string>
+    <string name="commandTalkToggleWords">nói, giọng nói, micrô, tường</string>
     <string name="commandTaskCloseDone">Đóng tác vụ là đã xong</string>
     <string name="commandTaskCloseDoneWords">xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ</string>
     <string name="commandTaskEditTags">Sửa nhãn của tác vụ</string>
@@ -5045,6 +5047,7 @@
     <string name="refuseNoCardIsShownOrPutAside">Không có thẻ nào đang hiển thị hoặc được gác lại</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất</string>
     <string name="refuseNoCardsAreOpen">Không có thẻ nào đang mở</string>
+    <string name="refuseNoMessageBox">Chế độ xem tường không có ô tin nhắn. Hãy dùng nút Nói</string>
     <string name="refuseNoMessageToRevert">Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi</string>
     <string name="refuseNoOtherCardIsNew">Không có thẻ mới nào khác</string>
     <string name="refuseNoPageToPointAt">Không có trang nào đang hiển thị để chỉ vào</string>
@@ -5069,6 +5072,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">Hãy mở hồ sơ của một tác vụ đã khởi chạy trước</string>
     <string name="refuseShowATaggableTasksRecordFirst">Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước</string>
     <string name="refuseTabIsOnComputer">%2$s nằm trên %1$s</string>
+    <string name="refuseTalkOnCall">Bạn đang trong cuộc gọi, thuyền phó đã nghe thấy bạn</string>
+    <string name="refuseTalkStillSending">Lời vừa rồi của bạn vẫn đang được gửi</string>
+    <string name="refuseTalkWallViewOnly">Nút Nói chỉ có trong chế độ xem tường</string>
     <string name="refuseThatTabIsAlreadyShown">Thẻ mục đó đang hiển thị rồi</string>
     <string name="refuseThereIsNoOtherTabToGo">Không có thẻ mục nào khác để chuyển tới</string>
     <string name="refuseThereIsOnlyOneProject">Chỉ có một dự án duy nhất</string>
@@ -8527,6 +8533,15 @@
     <string name="starAskButton">Tặng sao trên GitHub</string>
     <string name="starAskLabel">Mã nguồn mở</string>
     <string name="starAskWords">Infinitary là phần mềm mã nguồn mở. Nếu bạn thấy ứng dụng hữu ích, một ngôi sao trên GitHub sẽ giúp nhiều người biết đến hơn.</string>
+    <string name="talkButton">Nói</string>
+    <string name="talkCancel">Hủy</string>
+    <string name="talkListening">Đang nghe. Chạm khi nói xong</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">Chưa kết nối micrô.</string>
+    <string name="talkNotSent">Chưa gửi được</string>
+    <string name="talkSendAgain">Gửi lại</string>
+    <string name="talkSending">Sắp gửi</string>
+    <string name="talkWriting">Đang chép lại</string>
     <string name="taskBacklogCrewStopped">Thủy thủ của tác vụ đã dừng tác vụ này và chuyển về Kho chờ: %2$s. Đang chờ: %1$s. Công việc vẫn được giữ lại.</string>
     <string name="taskBacklogReviewStopped">Lượt rà soát %1$s đã dừng tác vụ này và chuyển về Kho chờ: %3$s. Đang chờ: %2$s. Công việc vẫn được giữ lại.</string>
     <string name="taskBacklogStartedOnReason">Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ: %1$s. Thủy thủ tiếp tục trong cùng cuộc trò chuyện.</string>

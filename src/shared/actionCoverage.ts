@@ -616,6 +616,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:appearance:set": {
+    wallView: [
+      "window",
+      "How this window is laid out, for a screen on a wall; it changes no card and no work",
+    ],
     cardView: [
       "window",
       "Captain-only card presentation: the stack or the list, picked by the switch beside the pager or its key; it changes no card",
@@ -951,6 +955,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:voice:transcribe": [
     "window",
     "One recording of the person's voice and its words, held in memory only",
+  ],
+  "inf:voice:listen": [
+    "window",
+    "A piece of a Talk recording, to hear where it ends, held in memory only",
   ],
   "inf:frames:mount": [
     "window",

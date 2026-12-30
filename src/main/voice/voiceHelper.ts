@@ -5,6 +5,7 @@ import {
   recognizerPlaceFor,
   type SpeechAbilityRequest,
   type SpeechAbilityResponse,
+  type SpeechEngine,
   type StartRecognizer,
 } from "@shared/voiceRecognizer";
 import { utilityProcess } from "electron";
@@ -27,6 +28,8 @@ export type VoiceHelperOptions = {
   entryPath: string;
   /** Where the downloaded model lives (userData/models). */
   modelsDir: string;
+  /** The model the helper runs; Whisper when unnamed. */
+  engine?: SpeechEngine;
   /** Electron's `utilityProcess.fork` in the app; a stand-in in tests. */
   fork?: (entryPath: string, args: string[]) => VoiceHelperProcess;
 };
@@ -48,7 +51,9 @@ const forkUtility = (entryPath: string, args: string[]): VoiceHelperProcess =>
 export function voiceHelperStarter(options: VoiceHelperOptions): StartRecognizer {
   const fork = options.fork ?? forkUtility;
   return (events) => {
-    const child = fork(options.entryPath, [options.modelsDir]);
+    const args =
+      options.engine === "parakeet" ? ["parakeet", options.modelsDir] : [options.modelsDir];
+    const child = fork(options.entryPath, args);
     let exited = false;
     child.on("message", (message) => {
       if (message.type !== "ability") events.message(message);
@@ -71,10 +76,15 @@ export function voiceHelperStarter(options: VoiceHelperOptions): StartRecognizer
 
 /**
  * The voice helper as the main process holds it: started on the first
- * recording, ended after three idle minutes, started again on the next.
+ * recording. Whisper's ends after three idle minutes and starts again on the
+ * next; Parakeet's stays, since loading it again would take longer than a
+ * sentence takes to transcribe.
  */
 export function createVoiceHelper(options: VoiceHelperOptions): RecognizerClient {
-  return new RecognizerClient(voiceHelperStarter(options));
+  const starter = voiceHelperStarter(options);
+  return options.engine === "parakeet"
+    ? new RecognizerClient(starter, null)
+    : new RecognizerClient(starter);
 }
 
 /** How long the helper has to say what its library can do before the window's recognizer stands in. */

@@ -261,6 +261,7 @@ describe("the command catalog", () => {
       "whats-new.show",
       "feedback.start",
       "firstmate.reply",
+      "talk.toggle",
       "call.toggle",
       "call.mute", // INF-13692: the shell mutes the call on.
       "message.take-back", // INF-6763: the shell takes back the newest message.

@@ -1,0 +1,11 @@
+{
+  "talkButton": "تحدّث",
+  "talkCancel": "إلغاء",
+  "talkListening": "أستمع. انقر عند الانتهاء",
+  "talkModelSize": "660 ميغابايت",
+  "talkNoMicrophone": "لا يوجد ميكروفون متصل.",
+  "talkNotSent": "لم يُرسل",
+  "talkSendAgain": "أرسل مجددًا",
+  "talkSending": "سيُرسل بعد لحظة",
+  "talkWriting": "جارٍ تدوين كلامك"
+}

@@ -1,0 +1,11 @@
+{
+  "talkButton": "Говорить",
+  "talkCancel": "Отмена",
+  "talkListening": "Слушаю. Нажмите, когда закончите",
+  "talkModelSize": "660 МБ",
+  "talkNoMicrophone": "Микрофон не подключён.",
+  "talkNotSent": "Не отправлено",
+  "talkSendAgain": "Отправить снова",
+  "talkSending": "Сейчас отправлю",
+  "talkWriting": "Записываю слова"
+}

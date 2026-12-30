@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Увеличить всё";
 "commandSizeReset" = "Вернуть обычный размер";
 "commandSizeSmaller" = "Уменьшить всё";
+"commandTalkToggle" = "Поговорить со старпомом";
+"commandTalkToggleWords" = "говорить, голос, микрофон, стена, сказать";
 "commandTaskCloseDone" = "Закрыть задачу как выполненную";
 "commandTaskCloseDoneWords" = "готово, завершить, завершена, выполнена, закрыть, журнал, задача";
 "commandTaskEditTags" = "Изменить метки задачи";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";
 "refuseNoCardThreadIsReadAboveIts" = "Ни одна переписка карточки не прокручена выше последнего сообщения";
 "refuseNoCardsAreOpen" = "Открытых карточек нет";
+"refuseNoMessageBox" = "В настенном режиме нет поля сообщения. Нажмите «Говорить»";
 "refuseNoMessageToRevert" = "Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали";
 "refuseNoOtherCardIsNew" = "Других новых карточек нет";
 "refuseNoPageToPointAt" = "Не показана страница, на которую можно указать";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Сначала покажите журнал запущенной задачи";
 "refuseShowATaggableTasksRecordFirst" = "Сначала покажите журнал задачи, в проекте которой есть метки";
 "refuseTabIsOnComputer" = "Раздел «%2$@» есть только на компьютере %1$@";
+"refuseTalkOnCall" = "Идёт звонок, старпом вас уже слышит";
+"refuseTalkStillSending" = "Ваши последние слова ещё отправляются";
+"refuseTalkWallViewOnly" = "Кнопка «Говорить» есть только в настенном режиме";
 "refuseThatTabIsAlreadyShown" = "Эта вкладка уже показана";
 "refuseThereIsNoOtherTabToGo" = "Нет другой вкладки для перехода";
 "refuseThereIsOnlyOneProject" = "Есть только один проект";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Поставить звезду на GitHub";
 "starAskLabel" = "Открытый код";
 "starAskWords" = "Infinitary — проект с открытым кодом. Если он вам полезен, звезда на GitHub поможет большему числу людей узнать о нём.";
+"talkButton" = "Говорить";
+"talkCancel" = "Отмена";
+"talkListening" = "Слушаю. Нажмите, когда закончите";
+"talkModelSize" = "660 МБ";
+"talkNoMicrophone" = "Микрофон не подключён.";
+"talkNotSent" = "Не отправлено";
+"talkSendAgain" = "Отправить снова";
+"talkSending" = "Сейчас отправлю";
+"talkWriting" = "Записываю слова";
 "taskBacklogCrewStopped" = "Член экипажа остановил эту задачу и перенёс её в бэклог: %2$@. Она ждёт, пока %1$@. Её работа сохранена.";
 "taskBacklogReviewStopped" = "Ревью %1$@ остановило эту задачу и перенесло её в бэклог: %3$@. Она ждёт, пока %2$@. Её работа сохранена.";
 "taskBacklogStartedOnReason" = "Ваш старпом снова запустил эту задачу из бэклога: %1$@. Член экипажа продолжает в том же разговоре.";

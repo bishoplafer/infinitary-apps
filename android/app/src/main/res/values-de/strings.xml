@@ -1752,6 +1752,8 @@
     <string name="commandSizeLarger">Alles größer machen</string>
     <string name="commandSizeReset">Zur üblichen Größe zurückkehren</string>
     <string name="commandSizeSmaller">Alles kleiner machen</string>
+    <string name="commandTalkToggle">Mit deinem ersten Offizier sprechen</string>
+    <string name="commandTalkToggleWords">sprechen, reden, Stimme, Mikrofon, Wand</string>
     <string name="commandTaskCloseDone">Aufgabe als erledigt schließen</string>
     <string name="commandTaskCloseDoneWords">erledigt, fertig, beenden, abgeschlossen, abschließen, schließen, Protokoll, Aufgabe</string>
     <string name="commandTaskEditTags">Tags der Aufgabe bearbeiten</string>
@@ -5240,6 +5242,7 @@
     <string name="refuseNoCardIsShownOrPutAside">Keine Karte wird angezeigt oder liegt beiseite</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen</string>
     <string name="refuseNoCardsAreOpen">Keine Karten sind offen</string>
+    <string name="refuseNoMessageBox">Die Wandansicht hat kein Nachrichtenfeld. Nutze Sprechen</string>
     <string name="refuseNoMessageToRevert">Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen</string>
     <string name="refuseNoOtherCardIsNew">Keine andere Karte ist neu</string>
     <string name="refuseNoPageToPointAt">Es wird keine Seite angezeigt, auf die du zeigen kannst</string>
@@ -5264,6 +5267,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">Zeig zuerst das Protokoll einer gestarteten Aufgabe</string>
     <string name="refuseShowATaggableTasksRecordFirst">Zeig zuerst das Protokoll einer Aufgabe, deren Projekt Tags hat</string>
     <string name="refuseTabIsOnComputer">%2$s ist auf %1$s</string>
+    <string name="refuseTalkOnCall">Du bist in einem Anruf, dein erster Offizier hört dich bereits</string>
+    <string name="refuseTalkStillSending">Deine letzten Worte sind noch unterwegs</string>
+    <string name="refuseTalkWallViewOnly">Sprechen gibt es nur in der Wandansicht</string>
     <string name="refuseThatTabIsAlreadyShown">Dieser Tab wird schon angezeigt</string>
     <string name="refuseThereIsNoOtherTabToGo">Es gibt keinen anderen Tab</string>
     <string name="refuseThereIsOnlyOneProject">Es gibt nur ein Projekt</string>
@@ -8802,6 +8808,15 @@
     <string name="starAskButton">Auf GitHub mit einem Stern markieren</string>
     <string name="starAskLabel">Open Source</string>
     <string name="starAskWords">Infinitary ist Open Source. Wenn du es nützlich findest, hilft ein Stern auf GitHub mehr Menschen, es zu entdecken.</string>
+    <string name="talkButton">Sprechen</string>
+    <string name="talkCancel">Abbrechen</string>
+    <string name="talkListening">Ich höre zu. Tippen, wenn fertig</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">Kein Mikrofon angeschlossen.</string>
+    <string name="talkNotSent">Das wurde nicht gesendet</string>
+    <string name="talkSendAgain">Erneut senden</string>
+    <string name="talkSending">Wird gleich gesendet</string>
+    <string name="talkWriting">Wird mitgeschrieben</string>
     <string name="taskBacklogCrewStopped">Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$s. Sie wartet auf: %1$s. Ihre Arbeit bleibt erhalten.</string>
     <string name="taskBacklogReviewStopped">Ihr Review %1$s hat diese Aufgabe gestoppt und ins Backlog verschoben: %3$s. Sie wartet auf: %2$s. Ihre Arbeit bleibt erhalten.</string>
     <string name="taskBacklogStartedOnReason">Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet: %1$s. Ihr Crewmitglied macht im selben Gespräch weiter.</string>

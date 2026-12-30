@@ -104,6 +104,7 @@ import {
 } from "../stack";
 import { cardsPutAside } from "../stackActions";
 import { useShellStore } from "../store";
+import { useTalkPagerSlot } from "../talkPagerSlot";
 import { listenForSwipes } from "../touchSwipe";
 import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
@@ -241,6 +242,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const prevCard = useShellStore((s) => s.prevCard);
   const nextCard = useShellStore((s) => s.nextCard);
   const showNewCard = useShellStore((s) => s.showNewCard);
+  const pagerSlot = useTalkPagerSlot((s) => s.slot);
   const threads = useShellStore((s) => s.threads);
   const threadsLoaded = useShellStore((s) => s.threadsLoaded);
   const closedThreadIds = useShellStore((s) => s.closedThreadIds);
@@ -1547,6 +1549,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           nextKeys={nextKeys}
           newKeys={newKeys}
           viewSwitch={viewSwitch}
+          // A maximized card hides the bottom bar, so its pager stays under it.
+          pagerSlot={maximized ? null : pagerSlot}
           listing={listing}
           covered={conversationOn}
         >

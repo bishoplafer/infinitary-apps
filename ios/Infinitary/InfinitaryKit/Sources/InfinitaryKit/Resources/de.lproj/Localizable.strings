@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Alles größer machen";
 "commandSizeReset" = "Zur üblichen Größe zurückkehren";
 "commandSizeSmaller" = "Alles kleiner machen";
+"commandTalkToggle" = "Mit deinem ersten Offizier sprechen";
+"commandTalkToggleWords" = "sprechen, reden, Stimme, Mikrofon, Wand";
 "commandTaskCloseDone" = "Aufgabe als erledigt schließen";
 "commandTaskCloseDoneWords" = "erledigt, fertig, beenden, abgeschlossen, abschließen, schließen, Protokoll, Aufgabe";
 "commandTaskEditTags" = "Tags der Aufgabe bearbeiten";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "Keine Karte wird angezeigt oder liegt beiseite";
 "refuseNoCardThreadIsReadAboveIts" = "Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen";
 "refuseNoCardsAreOpen" = "Keine Karten sind offen";
+"refuseNoMessageBox" = "Die Wandansicht hat kein Nachrichtenfeld. Nutze Sprechen";
 "refuseNoMessageToRevert" = "Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen";
 "refuseNoOtherCardIsNew" = "Keine andere Karte ist neu";
 "refuseNoPageToPointAt" = "Es wird keine Seite angezeigt, auf die du zeigen kannst";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Zeig zuerst das Protokoll einer gestarteten Aufgabe";
 "refuseShowATaggableTasksRecordFirst" = "Zeig zuerst das Protokoll einer Aufgabe, deren Projekt Tags hat";
 "refuseTabIsOnComputer" = "%2$@ ist auf %1$@";
+"refuseTalkOnCall" = "Du bist in einem Anruf, dein erster Offizier hört dich bereits";
+"refuseTalkStillSending" = "Deine letzten Worte sind noch unterwegs";
+"refuseTalkWallViewOnly" = "Sprechen gibt es nur in der Wandansicht";
 "refuseThatTabIsAlreadyShown" = "Dieser Tab wird schon angezeigt";
 "refuseThereIsNoOtherTabToGo" = "Es gibt keinen anderen Tab";
 "refuseThereIsOnlyOneProject" = "Es gibt nur ein Projekt";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Auf GitHub mit einem Stern markieren";
 "starAskLabel" = "Open Source";
 "starAskWords" = "Infinitary ist Open Source. Wenn du es nützlich findest, hilft ein Stern auf GitHub mehr Menschen, es zu entdecken.";
+"talkButton" = "Sprechen";
+"talkCancel" = "Abbrechen";
+"talkListening" = "Ich höre zu. Tippen, wenn fertig";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "Kein Mikrofon angeschlossen.";
+"talkNotSent" = "Das wurde nicht gesendet";
+"talkSendAgain" = "Erneut senden";
+"talkSending" = "Wird gleich gesendet";
+"talkWriting" = "Wird mitgeschrieben";
 "taskBacklogCrewStopped" = "Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$@. Sie wartet auf: %1$@. Ihre Arbeit bleibt erhalten.";
 "taskBacklogReviewStopped" = "Ihr Review %1$@ hat diese Aufgabe gestoppt und ins Backlog verschoben: %3$@. Sie wartet auf: %2$@. Ihre Arbeit bleibt erhalten.";
 "taskBacklogStartedOnReason" = "Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet: %1$@. Ihr Crewmitglied macht im selben Gespräch weiter.";

@@ -119,6 +119,11 @@ describe("the Linux packages' native modules", () => {
       expect(
         kept("node_modules/onnxruntime-node/bin/napi-v6/darwin/arm64/onnxruntime_binding.node"),
       ).toBe(false);
+      // Speech with no graphics card (docs/composer.md, "Talk in the wall view").
+      expect(kept("node_modules/sherpa-onnx-node/sherpa-onnx.js")).toBe(true);
+      expect(kept(`node_modules/sherpa-onnx-linux-${chip}/sherpa-onnx.node`)).toBe(true);
+      expect(kept(`node_modules/sherpa-onnx-linux-${other}/sherpa-onnx.node`)).toBe(false);
+      expect(kept("node_modules/sherpa-onnx-darwin-arm64/sherpa-onnx.node")).toBe(false);
       expect(kept(`node_modules/@koromix/koffi-linux-${chip}/linux_${chip}/koffi.node`)).toBe(true);
       expect(kept(`node_modules/@koromix/koffi-linux-${chip}/musl_${chip}/koffi.node`)).toBe(false);
       expect(kept(`node_modules/@koromix/koffi-linux-${other}/linux_${other}/koffi.node`)).toBe(

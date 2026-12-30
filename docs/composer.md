@@ -396,7 +396,7 @@ The core persists both choices across launches.
 Off discards capture and pending transcription, hides voice notices, and denies microphone access in the main process, except to a window while it holds a call with the first mate (`docs/live-voice.md`, "Audio").
 While a call is on, the dictation key dictates nothing: it mutes and unmutes the call (`docs/live-voice.md`, "Mute").
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
-A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
+A computer with no graphics card its speech library can run on has no dictation outside the wall view's Talk button ("Talk in the wall view"): the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
 
 Microphone access is a line under the input, never a card (design skill `components/voice/VoiceInput.prompt.md`, "Under the pill").
 Each hold reads macOS's answer without asking (`inf:voice:mic-access`, `systemPreferences.getMediaAccessStatus`) before the microphone opens.
@@ -447,6 +447,41 @@ Each field keeps its own limit: dictated words are never cut, and a field past i
 The other fields still stop every other key at the field: the dictation key is the one key that passes.
 Under control of a task's browser with focus on its page, the keys the page takes stay the page's: right ⌥ and right ⌃ go to the page and record nothing (`TaskBrowserView.tsx`, `docs/task-browser.md`).
 A right ⌘ press there stays the app's, as every ⌘ shortcut does, and records into the main message.
+
+## Talk in the wall view
+
+The wall view of a controlling window (`docs/view.md`, "The wall view") draws one Talk button where the typed message box and its attach control stand (`talkMode`, `src/renderer/src/app/voice.ts`; `TalkDock.tsx`).
+The first mate's last answer, the notices and the voice lines stay above it.
+
+- **Start and end.**
+  A press, or ⌥⌘T (`talk.toggle`, `docs/keyboard.md`), starts listening and another ends it.
+  A 1.5 s pause after speech ends it too, as do 8 s with nothing said; the 20-minute guard stays.
+  The pause is heard by the speech detector a call uses, in the computer's main process (`src/main/voice/talkEar.ts`, `inf:voice:listen`).
+- **Check, then send.**
+  The words show for 3 seconds with Cancel, then go as a message of their own through the send path the box uses.
+  Nothing waiting in the hidden box, such as a draft or an attachment, goes with them.
+  A send that does not leave keeps the words above the button, with Send again.
+  Leaving the wall view during the 3 seconds puts the words in the box instead.
+  Escape drops a recording or the words waiting to go.
+- **A card's own field.**
+  A crewmate's message box tapped first takes the words as dictation does ("Where the words go"), with no check and nothing sent.
+  A card draws no reply field there (`docs/view.md`, "The wall view"), so words said about a card go to the first mate.
+  A press of Talk leaves focus where it is.
+- **Where the words are made.**
+  On the computer showing the wall view, never on the first mate's.
+  With a graphics card its speech library can run on, the model is dictation's Whisper.
+  With none it is Parakeet on the processor, English only (`docs/architecture.md` section 8, "Where speech runs").
+  The first press asks before the download, as dictation does.
+- **Independent of dictation.**
+  Talk works whether or not the Dictation switch is on, and the dictation key records as a Talk press does, except that it does not end on a pause.
+- **When it cannot listen.**
+  The button is disabled with no microphone connected, and a line above it says so.
+  It is also disabled on a call, which already hears the microphone, while words are being written down or checked, and while the input is held.
+- **What the box carried.**
+  A button that puts words in the main message writes into the hidden box, and nothing is dropped onto the window as a message attachment.
+  Leaving the wall view shows the box with what it holds.
+
+No sound is saved or sent (D-13).
 
 ## Recall and a failed send
 

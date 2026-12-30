@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { settingFrom } from "./envSettings.ts";
 
 /** Progress while the local voice (Whisper) model downloads on first use. */
 export const voiceDownloadProgressSchema = z.object({
@@ -55,3 +56,14 @@ export const VOICE_CLIP_MAX_SAMPLES = 130 * 16_000;
 export const voiceClipSchema = z
   .instanceof(Float32Array)
   .refine((clip) => clip.length <= VOICE_CLIP_MAX_SAMPLES, "The recording is too long.");
+
+/**
+ * A development or end-to-end run's stand-in for a downloaded speech model
+ * (INFINITARY_VOICE_MODEL_READY); a packaged app never reads it.
+ */
+export function voiceModelStandIn(
+  packaged: boolean,
+  env: Readonly<Record<string, string | undefined>>,
+): boolean {
+  return !packaged && settingFrom(env, "VOICE_MODEL_READY") === "1";
+}

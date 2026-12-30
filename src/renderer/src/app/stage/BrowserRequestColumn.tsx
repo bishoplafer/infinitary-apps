@@ -9,6 +9,7 @@ import { useSeenReport } from "../../cards/useSeenReport";
 import { useCardKind } from "../../plugins/host";
 import { useCommandKeys } from "../keyHints";
 import { useShellStore } from "../store";
+import { talkMode } from "../voice";
 import { StackedCard, type StackedCardProps } from "./StackedCard";
 
 /** Back to the card: a plain link in the accent, as the view's own links are. */
@@ -68,6 +69,7 @@ export function BrowserRequestColumn({
   // An empty thread draws nothing: the card keeps the room until a word is sent.
   const talked = useShellStore((s) => (s.threads[card.id]?.length ?? 0) > 0);
   useEffect(() => loadThread(card.id), [loadThread, card.id]);
+  const wall = useShellStore(talkMode);
   return (
     <div
       data-browser-request-column={card.id}
@@ -98,7 +100,7 @@ export function BrowserRequestColumn({
             theme={theme}
             size="regular"
             corner={false}
-            pointAt
+            pointAt={!wall}
             // Its natural height: the column's part above scrolls it whole,
             // head and all, rather than squeezing the card's own middle.
             style={{ flex: "none", height: "auto", maxHeight: "none", overflowY: "visible" }}
@@ -133,7 +135,7 @@ export function BrowserRequestColumn({
           borderBlockStart: talked ? "1px solid var(--line-2)" : "none",
         }}
       />
-      <ReplyRow cardId={card.id} inThread chat collect={collect} />
+      {!wall && <ReplyRow cardId={card.id} inThread chat collect={collect} />}
     </div>
   );
 }

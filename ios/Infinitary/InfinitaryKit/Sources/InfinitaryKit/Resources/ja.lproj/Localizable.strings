@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "すべてを大きく表示";
 "commandSizeReset" = "通常のサイズに戻す";
 "commandSizeSmaller" = "すべてを小さく表示";
+"commandTalkToggle" = "一等航海士に話しかける";
+"commandTalkToggleWords" = "話す、声、音声、マイク、壁";
 "commandTaskCloseDone" = "タスクを完了として閉じる";
 "commandTaskCloseDoneWords" = "完了, 終了, 済み, 閉じる, 記録, タスク";
 "commandTaskEditTags" = "タスクのタグを編集";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "表示中のカードも脇に置いたカードもありません";
 "refuseNoCardThreadIsReadAboveIts" = "最新メッセージより上を読んでいるカードのスレッドはありません";
 "refuseNoCardsAreOpen" = "開いているカードはありません";
+"refuseNoMessageBox" = "ウォールビューにメッセージ欄はありません。「話す」を使ってください";
 "refuseNoMessageToRevert" = "取り消せるメッセージがありません。送信から 1 分を過ぎたか、すでに取り消しています";
 "refuseNoOtherCardIsNew" = "ほかに新着カードはありません";
 "refuseNoPageToPointAt" = "指し示せるページが表示されていません";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "先に開始済みのタスクの記録を表示してください";
 "refuseShowATaggableTasksRecordFirst" = "先にタグのあるプロジェクトのタスクの記録を表示してください";
 "refuseTabIsOnComputer" = "%2$@ は %1$@ にあります";
+"refuseTalkOnCall" = "通話中のため、一等航海士にはもう聞こえています";
+"refuseTalkStillSending" = "直前の言葉を送信している途中です";
+"refuseTalkWallViewOnly" = "「話す」はウォールビューでのみ使えます";
 "refuseThatTabIsAlreadyShown" = "そのタブはすでに表示されています";
 "refuseThereIsNoOtherTabToGo" = "移動できる他のタブがありません";
 "refuseThereIsOnlyOneProject" = "プロジェクトは1つだけです";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "GitHub でスターを付ける";
 "starAskLabel" = "オープンソース";
 "starAskWords" = "Infinitary はオープンソースです。役に立つと感じたら、GitHub でスターを付けていただくと、より多くの人に見つけてもらえます。";
+"talkButton" = "話す";
+"talkCancel" = "キャンセル";
+"talkListening" = "聞いています。終わったらタップ";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "マイクが接続されていません。";
+"talkNotSent" = "送信できませんでした";
+"talkSendAgain" = "もう一度送る";
+"talkSending" = "まもなく送信します";
+"talkWriting" = "文字に起こしています";
 "taskBacklogCrewStopped" = "担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$@。待っているもの: %1$@。作業は保持されます。";
 "taskBacklogReviewStopped" = "レビュー %1$@ がこのタスクを停止し、バックログに移動しました: %3$@。待っているもの: %2$@。作業は保持されます。";
 "taskBacklogStartedOnReason" = "一等航海士がこのタスクをバックログから再開しました: %1$@。担当の乗組員が同じ会話で続けます。";

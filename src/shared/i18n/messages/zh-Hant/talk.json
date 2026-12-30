@@ -1,0 +1,11 @@
+{
+  "talkButton": "說話",
+  "talkCancel": "取消",
+  "talkListening": "正在聽。說完後點一下",
+  "talkModelSize": "660 MB",
+  "talkNoMicrophone": "未連接麥克風。",
+  "talkNotSent": "沒有傳送成功",
+  "talkSendAgain": "重新傳送",
+  "talkSending": "即將傳送",
+  "talkWriting": "正在轉成文字"
+}

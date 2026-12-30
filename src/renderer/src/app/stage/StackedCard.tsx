@@ -153,6 +153,8 @@ export type StackedCardProps = {
    * place, opens its thread beside it instead (`EntryView.chatFirst`).
    */
   chatOpens?: () => void;
+  /** False where nothing can be typed: no Chat, which sends what was typed. */
+  typed?: boolean;
   /** The in-place rung: the body becomes the thread behind a segmented control. */
   inPlaceThread?: boolean;
   /**
@@ -198,6 +200,7 @@ export function StackedCard({
   active = true,
   reply,
   chatOpens,
+  typed = true,
   inPlaceThread = false,
   pointAt = false,
   corner = true,
@@ -434,7 +437,7 @@ export function StackedCard({
   const chat =
     chatOpens !== undefined ? (
       <ChatButton key="chat" cardId={card.id} onOpen={chatOpens} />
-    ) : reply !== undefined || choicesIn ? (
+    ) : typed && (reply !== undefined || choicesIn) ? (
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
   // Under the thread's narrow field or in a group wider than the card's own

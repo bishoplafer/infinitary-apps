@@ -1677,6 +1677,8 @@
     <string name="commandSizeLarger">모두 크게</string>
     <string name="commandSizeReset">원래 크기로</string>
     <string name="commandSizeSmaller">모두 작게</string>
+    <string name="commandTalkToggle">일등항해사에게 말하기</string>
+    <string name="commandTalkToggleWords">말하기, 음성, 목소리, 마이크, 벽</string>
     <string name="commandTaskCloseDone">작업을 완료로 닫기</string>
     <string name="commandTaskCloseDoneWords">완료, 마치기, 끝남, 종료, 닫기, 기록, 작업</string>
     <string name="commandTaskEditTags">작업의 태그 편집</string>
@@ -5045,6 +5047,7 @@
     <string name="refuseNoCardIsShownOrPutAside">표시된 카드도 치워 둔 카드도 없어요</string>
     <string name="refuseNoCardThreadIsReadAboveIts">최신 메시지보다 위를 읽고 있는 카드 스레드가 없어요</string>
     <string name="refuseNoCardsAreOpen">열린 카드가 없습니다</string>
+    <string name="refuseNoMessageBox">월 보기에는 메시지 입력란이 없습니다. 말하기를 사용하세요</string>
     <string name="refuseNoMessageToRevert">되돌릴 메시지가 없어요. 1분이 지났거나 이미 되돌렸어요</string>
     <string name="refuseNoOtherCardIsNew">다른 새 카드가 없어요</string>
     <string name="refuseNoPageToPointAt">가리킬 페이지가 표시되어 있지 않아요</string>
@@ -5069,6 +5072,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">시작된 작업의 기록을 먼저 표시하세요</string>
     <string name="refuseShowATaggableTasksRecordFirst">태그가 있는 프로젝트의 작업 기록을 먼저 표시하세요</string>
     <string name="refuseTabIsOnComputer">%2$s은(는) %1$s에 있어요</string>
+    <string name="refuseTalkOnCall">통화 중이라 일등항해사가 이미 듣고 있습니다</string>
+    <string name="refuseTalkStillSending">마지막 말을 아직 보내는 중입니다</string>
+    <string name="refuseTalkWallViewOnly">말하기는 월 보기에서만 됩니다</string>
     <string name="refuseThatTabIsAlreadyShown">그 탭은 이미 표시되어 있어요</string>
     <string name="refuseThereIsNoOtherTabToGo">이동할 다른 탭이 없어요</string>
     <string name="refuseThereIsOnlyOneProject">프로젝트가 하나뿐이에요</string>
@@ -8527,6 +8533,15 @@
     <string name="starAskButton">GitHub에서 별 누르기</string>
     <string name="starAskLabel">오픈 소스</string>
     <string name="starAskWords">Infinitary는 오픈 소스예요. 유용하다고 느끼셨다면 GitHub에서 별을 눌러 주세요. 더 많은 사람이 찾는 데 도움이 돼요.</string>
+    <string name="talkButton">말하기</string>
+    <string name="talkCancel">취소</string>
+    <string name="talkListening">듣고 있어요. 다 말하면 누르세요</string>
+    <string name="talkModelSize">660MB</string>
+    <string name="talkNoMicrophone">연결된 마이크가 없습니다.</string>
+    <string name="talkNotSent">보내지 못했습니다</string>
+    <string name="talkSendAgain">다시 보내기</string>
+    <string name="talkSending">곧 보냅니다</string>
+    <string name="talkWriting">받아쓰는 중</string>
     <string name="taskBacklogCrewStopped">담당 선원이 이 작업을 중지하고 백로그로 옮겼어요: %2$s. 기다리는 것: %1$s. 작업 내용은 그대로예요.</string>
     <string name="taskBacklogReviewStopped">검토 %1$s이(가) 이 작업을 중지하고 백로그로 옮겼어요: %3$s. 기다리는 것: %2$s. 작업 내용은 그대로예요.</string>
     <string name="taskBacklogStartedOnReason">일등항해사가 이 작업을 백로그에서 다시 시작했어요: %1$s. 담당 선원이 같은 대화에서 이어서 해요.</string>

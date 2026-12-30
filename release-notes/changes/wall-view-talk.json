@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-talk",
+      "kind": "feature",
+      "title": "Talk to your first mate from the wall view",
+      "body": "The wall view now has one Talk button in place of the message box. Tap it or press ⌥⌘T, say what you want, and it stops when you pause. The words show for 3 seconds with Cancel, then go to your first mate. Cards there have no reply box, and the buttons that step between cards sit beside Talk. Speech becomes words on the computer showing the wall view; with no graphics card it downloads a 660 MB English model once.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

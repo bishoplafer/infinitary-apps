@@ -1,7 +1,11 @@
 import type { DictationSettings } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
+import type { RecognizerPlace } from "@shared/voiceRecognizer";
+import { callOn, useCallStore } from "../call/callController";
+import { isView } from "../devices/viewWords";
 import { type DictationField, focusedDictationField } from "../voice/dictationFields";
 import { type MicLine, readMicAccess, settledMicLine } from "../voice/micAccess";
+import { followPause } from "../voice/pauseEnd";
 import { RECORDING_LIMIT_SECONDS } from "../voice/recordingPieces";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
@@ -14,6 +18,22 @@ import type { ShellGet, ShellSet, ShellState } from "./store";
  * itself is worded when it goes up.
  */
 export const VOICE_MODEL_DOWNLOAD_FAILED = m.shellVoiceDownloadFailed();
+
+/** How long Talk's words show, with Cancel, before they are sent. */
+export const TALK_CHECK_MS = 3000;
+
+/**
+ * Whether this window draws the Talk button for its message box: the wall
+ * view of a controlling window (docs/composer.md, "Talk in the wall view").
+ */
+export function talkMode(s: Pick<ShellState, "thisMac" | "wallView">): boolean {
+  return isView(s.thisMac) && s.wallView;
+}
+
+/** Whether this window may record: dictation turned on, or the Talk button. */
+export function voiceOn(s: Pick<ShellState, "thisMac" | "wallView" | "dictation">): boolean {
+  return s.dictation?.enabled === true || talkMode(s);
+}
 
 /** Hold-to-talk: the saved dictation choice, the recording and its transcript (docs/composer.md, "Voice"). */
 export type VoiceSlice = {
@@ -31,6 +51,21 @@ export type VoiceSlice = {
    */
   voiceField: DictationField | null;
   applyDictation: (setting: DictationSettings) => void;
+  /** Where this window transcribes; null until asked. */
+  speechPlace: RecognizerPlace | null;
+  /**
+   * Talk's words: shown to be checked before they go, or kept after a send
+   * that did not leave.
+   */
+  talk: null | { kind: "check" | "unsent"; words: string };
+  /** The words of a long Talk recording's earlier pieces. */
+  talkHeard: string;
+  /** A press of Talk: listens, or ends the listening. */
+  pressTalk: () => void;
+  /** Drops Talk's words unsent. */
+  cancelTalk: () => void;
+  /** Sends words that did not leave the first time. */
+  resendTalk: () => void;
   /** null until the WebGPU/mic capability check settles (D-10 gate). */
   voiceSupported: boolean | null;
   voiceModelReady: boolean | null;
@@ -58,7 +93,8 @@ export type VoiceSlice = {
    * turned on in System Settings takes the line down (docs/composer.md).
    */
   recheckMicAccess: () => void;
-  startRecording: () => void;
+  /** `talk` marks a recording the Talk button opened, which also ends on a pause. */
+  startRecording: (talk?: boolean) => void;
   acceptRecording: (held?: boolean) => void;
   abandonRecording: () => void;
   /**
@@ -89,6 +125,24 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       }
       set({ dictation, pickingDictationKey: false });
     },
+    speechPlace: null,
+    talk: null,
+    talkHeard: "",
+    pressTalk: () => {
+      const { recording, transcribing, talk } = get();
+      if (recording) return get().acceptRecording();
+      // On a call the first mate already hears the microphone.
+      if (transcribing || talk?.kind === "check" || callOn(useCallStore.getState())) return;
+      set({ talk: null });
+      get().startRecording(true);
+    },
+    cancelTalk: () => set({ talk: null }),
+    resendTalk: () => {
+      const { talk } = get();
+      if (talk?.kind !== "unsent") return;
+      set({ talk: null, composerNotice: null });
+      get().sendSpoken(talk.words);
+    },
     voiceSupported: null,
     voiceModelReady: null,
     voiceNotice: null,
@@ -98,7 +152,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       if (get().voiceLimitStop) set({ voiceLimitStop: false });
     },
     startVoiceDownload: () => {
-      if (!get().dictation?.enabled) return;
+      if (!voiceOn(get())) return;
       set({ voiceNotice: { kind: "download", fraction: 0 } });
       void window.infinitary.voice
         .ensureModel()
@@ -106,7 +160,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
           set({ voiceModelReady: true, voiceNotice: null });
         })
         .catch(() => {
-          if (!get().dictation?.enabled) return;
+          if (!voiceOn(get())) return;
           set({
             voiceNotice: { kind: "error", message: m.shellVoiceDownloadFailed() },
           });
@@ -123,14 +177,15 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         set({ voiceNotice: line ? { kind: "mic", line } : null });
       });
     },
-    startRecording: () => {
+    startRecording: (talk = false) => {
       const { view, recording, voiceSupported, voiceModelReady } = get();
       if (
-        !get().dictation?.enabled ||
+        !voiceOn(get()) ||
         get().pickingDictationKey ||
         view !== "home" ||
         recording ||
-        voiceSupported !== true
+        // Talk has the voice helper where this window's own check finds no graphics card.
+        (voiceSupported !== true && !talkMode(get()))
       )
         return;
       // A held input ignores hold-to-talk too (docs/first-launch.md).
@@ -152,11 +207,12 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         recording: true,
         transcribing: false,
         voiceLimitStop: false,
+        talkHeard: "",
         // A line about microphone access stays until a hold works.
         voiceNotice: s.voiceNotice?.kind === "mic" ? s.voiceNotice : null,
       }));
       const generation = get().voiceGeneration;
-      const current = () => generation === get().voiceGeneration && get().dictation?.enabled;
+      const current = () => generation === get().voiceGeneration && voiceOn(get());
       const stopWith = (voiceNotice: ShellState["voiceNotice"]) =>
         set({ recording: false, voiceNotice });
       // macOS's answer, read without asking, says which line goes under the
@@ -172,8 +228,17 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         try {
           await voiceController.start({
             onPiece: (text) => {
-              if (current()) insertWords(set, get, text);
+              if (!current()) return;
+              if (checksWords(get())) set((s) => ({ talkHeard: joined(s.talkHeard, text) }));
+              else insertWords(set, get, text);
             },
+            ...(talk
+              ? {
+                  onFrame: followPause(() => {
+                    if (current()) get().acceptRecording();
+                  }),
+                }
+              : {}),
             onPieceFailed: () => {
               if (current())
                 set({ voiceNotice: { kind: "error", message: m.shellTranscribeFailed() } });
@@ -206,7 +271,8 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
     acceptRecording: (held = false) => {
       if (!get().recording) return;
       transcribeRecording(set, get, held, (text) => {
-        if (text) insertWords(set, get, text);
+        if (checksWords(get())) checkWords(set, get, joined(get().talkHeard, text ?? ""));
+        else if (text) insertWords(set, get, text);
       });
     },
     abandonRecording: () => {
@@ -218,6 +284,30 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       if (get().voiceField === field) set({ voiceField: null });
     },
   };
+}
+
+/** In the wall view there is no box to read the words in, so they are checked before they go. */
+function checksWords(s: ShellState): boolean {
+  return talkMode(s) && s.voiceField === null;
+}
+
+function joined(earlier: string, more: string): string {
+  return [earlier, more].filter(Boolean).join(" ");
+}
+
+function checkWords(set: ShellSet, get: ShellGet, words: string): void {
+  set({ talkHeard: "" });
+  if (!words) return;
+  const talk = { kind: "check" as const, words };
+  set({ talk });
+  setTimeout(() => {
+    // Cancelled, or replaced by a later recording.
+    if (get().talk !== talk) return;
+    set({ talk: null });
+    // The wall view was left meanwhile: the words wait in the box instead of going unseen.
+    if (talkMode(get())) get().sendSpoken(words);
+    else insertWords(set, get, words);
+  }, TALK_CHECK_MS);
 }
 
 /** Puts dictated words at the caret of the field the recording writes into. */

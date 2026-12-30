@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "8f7f1b123ef46ae2"
+    "ff36fb94b637393c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,6 +123,9 @@ Um computador que só controla seu imediato precisa de um novo link para voltar.
 ## Usar uma tela de toque pequena como painel de parede {#use-a-small-touch-screen-as-a-wall-display}
 
 Um computador que apenas controla seu primeiro oficial pode mostrar uma visão de parede: a tela inteira, ao lado dos cartões, o que resta ao computador dele e às suas contas do Claude, botões maiores e uma tela que fica acesa.
+Um botão **Falar** ocupa o lugar da caixa de mensagem: toque nele, diga o que quiser e faça uma pausa.
+Suas palavras aparecem por 3 segundos com **Cancelar** e depois vão para seu primeiro oficial. Ali os cartões não têm campo de resposta, e os botões para passar de um cartão a outro ficam ao lado de **Falar**.
+Em um computador sem placa de vídeo, Falar entende inglês, com um modelo de fala de cerca de 660 MB que é baixado uma única vez.
 Ative em Ajustes → Aparência → Visão de parede, ou entre com `infinitary join --wall`, que lê um link da entrada padrão. Acrescente `--size=90` para uma tela pequena começar com um tamanho menor.
 Ela identifica cada conta do Claude pelo e-mail com que ela entrou, então qualquer pessoa que veja a tela pode ler esse e-mail.
 Desative no mesmo lugar para voltar à janela comum.

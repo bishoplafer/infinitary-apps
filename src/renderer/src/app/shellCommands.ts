@@ -600,6 +600,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  "talk.toggle": () => useShellStore.getState().pressTalk(),
   "call.toggle": () => {
     if (callOn(useCallStore.getState())) endCall();
     else callFirstMate();

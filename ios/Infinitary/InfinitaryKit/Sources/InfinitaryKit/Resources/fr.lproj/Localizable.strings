@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Tout agrandir";
 "commandSizeReset" = "Revenir à la taille habituelle";
 "commandSizeSmaller" = "Tout réduire";
+"commandTalkToggle" = "Parler à votre second";
+"commandTalkToggleWords" = "parler, voix, micro, dire, mural";
 "commandTaskCloseDone" = "Clore la tâche comme terminée";
 "commandTaskCloseDoneWords" = "terminé, finir, fini, achevé, clore, fermer, fiche, tâche";
 "commandTaskEditTags" = "Modifier les étiquettes de la tâche";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "Aucune carte n’est affichée ni mise de côté";
 "refuseNoCardThreadIsReadAboveIts" = "Aucun fil de carte n’est lu au-dessus de son dernier message";
 "refuseNoCardsAreOpen" = "Aucune carte ouverte";
+"refuseNoMessageBox" = "La vue murale n’a pas de zone de message. Utilisez Parler";
 "refuseNoMessageToRevert" = "Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé";
 "refuseNoOtherCardIsNew" = "Aucune autre carte n’est nouvelle";
 "refuseNoPageToPointAt" = "Aucune page n’est affichée à désigner";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Affichez d’abord la fiche d’une tâche démarrée";
 "refuseShowATaggableTasksRecordFirst" = "Affichez d’abord la fiche d’une tâche dont le projet a des étiquettes";
 "refuseTabIsOnComputer" = "%2$@ est sur %1$@";
+"refuseTalkOnCall" = "Vous êtes en appel, votre second vous entend déjà";
+"refuseTalkStillSending" = "Vos dernières paroles sont encore en cours d’envoi";
+"refuseTalkWallViewOnly" = "Parler n’existe que dans la vue murale";
 "refuseThatTabIsAlreadyShown" = "Cet onglet est déjà affiché";
 "refuseThereIsNoOtherTabToGo" = "Il n’y a pas d’autre onglet où aller";
 "refuseThereIsOnlyOneProject" = "Il n’y a qu’un seul projet";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Ajouter une étoile sur GitHub";
 "starAskLabel" = "Open source";
 "starAskWords" = "Infinitary est open source. Si vous le trouvez utile, une étoile sur GitHub aide davantage de personnes à le découvrir.";
+"talkButton" = "Parler";
+"talkCancel" = "Annuler";
+"talkListening" = "J’écoute. Touchez une fois fini";
+"talkModelSize" = "660 Mo";
+"talkNoMicrophone" = "Aucun microphone connecté.";
+"talkNotSent" = "Cela n’a pas été envoyé";
+"talkSendAgain" = "Renvoyer";
+"talkSending" = "Envoi dans un instant";
+"talkWriting" = "Transcription en cours";
 "taskBacklogCrewStopped" = "Son équipier a arrêté cette tâche et l’a déplacée dans Réserve : %2$@. Elle attend : %1$@. Son travail est conservé.";
 "taskBacklogReviewStopped" = "Sa revue %1$@ a arrêté cette tâche et l’a déplacée dans Réserve : %3$@. Elle attend : %2$@. Son travail est conservé.";
 "taskBacklogStartedOnReason" = "Votre second a redémarré cette tâche depuis Réserve : %1$@. Son équipier continue dans la même conversation.";

@@ -237,6 +237,8 @@
   "commandSizeLarger": "放大所有内容",
   "commandSizeReset": "恢复为默认大小",
   "commandSizeSmaller": "缩小所有内容",
+  "commandTalkToggle": "对大副说话",
+  "commandTalkToggleWords": "说话、语音、声音、麦克风、墙",
   "commandTaskCloseDone": "将任务关闭为已完成",
   "commandTaskCloseDoneWords": "完成, 结束, 已完成, 做完, 关闭, 记录, 任务",
   "commandTaskEditTags": "编辑任务的标签",

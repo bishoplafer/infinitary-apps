@@ -1752,6 +1752,8 @@
     <string name="commandSizeLarger">Make everything larger</string>
     <string name="commandSizeReset">Return to the usual size</string>
     <string name="commandSizeSmaller">Make everything smaller</string>
+    <string name="commandTalkToggle">Talk to your first mate</string>
+    <string name="commandTalkToggleWords">talk, speak, voice, microphone, wall</string>
     <string name="commandTaskCloseDone">Close the task as done</string>
     <string name="commandTaskCloseDoneWords">done, finish, finished, complete, close, record, task</string>
     <string name="commandTaskEditTags">Edit the task\'s tags</string>
@@ -5240,6 +5242,7 @@
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
     <string name="refuseNoCardsAreOpen">No cards are open</string>
+    <string name="refuseNoMessageBox">The wall view has no message box. Use Talk</string>
     <string name="refuseNoMessageToRevert">No message to revert: it is past a minute old or already reverted</string>
     <string name="refuseNoOtherCardIsNew">No other card is new</string>
     <string name="refuseNoPageToPointAt">No page is shown to point at</string>
@@ -5264,6 +5267,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>
     <string name="refuseShowATaggableTasksRecordFirst">Show the record of a task whose project has tags first</string>
     <string name="refuseTabIsOnComputer">%2$s is on %1$s</string>
+    <string name="refuseTalkOnCall">You are on a call, so your first mate already hears you</string>
+    <string name="refuseTalkStillSending">Your last words are still on their way</string>
+    <string name="refuseTalkWallViewOnly">Talk is only in the wall view</string>
     <string name="refuseThatTabIsAlreadyShown">That tab is already shown</string>
     <string name="refuseThereIsNoOtherTabToGo">There is no other tab to go to</string>
     <string name="refuseThereIsOnlyOneProject">There is only one project</string>
@@ -8802,6 +8808,15 @@
     <string name="starAskButton">Star on GitHub</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Infinitary is open source. If you find it useful, a star on GitHub helps more people discover it.</string>
+    <string name="talkButton">Talk</string>
+    <string name="talkCancel">Cancel</string>
+    <string name="talkListening">Listening. Tap when done</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">No microphone is connected.</string>
+    <string name="talkNotSent">That did not send</string>
+    <string name="talkSendAgain">Send again</string>
+    <string name="talkSending">Sending in a moment</string>
+    <string name="talkWriting">Writing it down</string>
     <string name="taskBacklogCrewStopped">Its crewmate stopped this task and moved it to the backlog: %2$s. It waits until %1$s. Its work is kept.</string>
     <string name="taskBacklogReviewStopped">Its review %1$s stopped this task and moved it to the backlog: %3$s. It waits until %2$s. Its work is kept.</string>
     <string name="taskBacklogStartedOnReason">Your first mate started this task again from the backlog: %1$s. Its crewmate carries on in the same conversation.</string>

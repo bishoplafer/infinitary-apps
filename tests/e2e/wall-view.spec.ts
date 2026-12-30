@@ -1,21 +1,19 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { runJoinCommand } from "../../src/main/joinCommand";
 import { endedLineOf } from "../../src/shared/endedCard";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardArrived } from "./cardArrival";
 import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
-import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
+import { type LaunchedApp, launchApp } from "./launch";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { showCard, shownEntry } from "./stack";
 import { type Finger, touchscreen } from "./touch";
+import { setWallView, sizeWindow, wallViewOf } from "./wallViewScreen";
 
 /**
  * The wall view on a small touch screen (docs/view.md, "The wall view"):
@@ -128,67 +126,6 @@ function seedClaude(dir: string): string {
   });
 }
 
-/**
- * A view joined by `join --wall`. Its wall view is off for the launch and on
- * again once full screen is stubbed, so no test takes over a real screen.
- */
-async function wallViewOf(
-  pro: LaunchedApp,
-  launch: (options: LaunchOptions) => Promise<LaunchedApp> = launchApp,
-): Promise<LaunchedApp> {
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-  const dir = scratchDir("infinitary-wall-view-");
-  const joined = await runJoinCommand(["--wall"], {
-    dataDir: dir,
-    link: async () => invite.link,
-    name: async () => "Rack screen",
-    alive: () => false,
-  });
-  expect(joined.code).toBe(0);
-  const file = join(dir, "joined", "appearance.json");
-  const look = JSON.parse(readFileSync(file, "utf8"));
-  expect(look.appearance.wallView).toBe(true);
-  writeFileSync(
-    file,
-    JSON.stringify({ ...look, appearance: { ...look.appearance, wallView: false } }),
-  );
-  const view = await launch({
-    userDataDir: dir,
-    env: { INFINITARY_DEVICE_NAME: "Rack screen" },
-  });
-  await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
-    "data-remote-control",
-    "in-reach",
-  );
-  await view.app.evaluate(({ BrowserWindow }) => {
-    BrowserWindow.getAllWindows()[0]!.setFullScreen = () => {};
-  });
-  // The buttons the app draws on Linux, which is what such a screen runs.
-  await view.page.evaluate(() => document.documentElement.setAttribute("data-platform", "linux"));
-  await setWallView(view.page, true);
-  return view;
-}
-
-const setWallView = (page: Page, wallView: boolean) =>
-  page.evaluate(async (on) => {
-    const { appearance } = await window.infinitary.settings.getPreferences();
-    await window.infinitary.settings.setAppearance({ ...appearance, wallView: on });
-  }, wallView);
-
-async function sizeWindow(view: LaunchedApp, width: number, height: number) {
-  await view.app.evaluate(
-    ({ BrowserWindow }, size) => {
-      const win = BrowserWindow.getAllWindows()[0]!;
-      win.setMinimumSize(100, 100);
-      win.setContentSize(size.width, size.height);
-    },
-    { width, height },
-  );
-  await expect
-    .poll(() => view.page.evaluate(() => [innerWidth, innerHeight]))
-    .toEqual([width, height]);
-}
-
 const edges = (page: Page, selector: string) =>
   page.locator(selector).evaluateAll((elements) =>
     elements.map((element) => {
@@ -282,6 +219,12 @@ test("a finger swipes between cards in the wall view and taps N new", async () =
       expect(pager).toHaveAttribute("data-pager-position", String(position));
     await expect(pager).toHaveAttribute("data-pager-count", "3");
     await at(1);
+    // The card buttons stand in the bottom bar beside Talk, wholly on screen,
+    // and no card draws a field to type a reply in.
+    const inBar = view.page.locator("[data-talk-dock] [data-card-pager]");
+    await expect(inBar).toBeInViewport({ ratio: 1 });
+    await expect(view.page.locator("[data-talk-button]")).toBeInViewport({ ratio: 1 });
+    await expect(view.page.locator("[data-card-reply] textarea")).toHaveCount(0);
 
     // A frame marked drawn has heard that the window pages by swipe.
     const drawn = async (title: string) => {

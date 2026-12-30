@@ -33,6 +33,9 @@ function card(id: string, overrides: Partial<Card> = {}): Card {
 const HOME: RefusalState = {
   view: "home",
   recording: false,
+  transcribing: false,
+  talk: null,
+  wallView: false,
   pickingDictationKey: false,
   recordingKeys: false,
   firstRun: null,
@@ -506,6 +509,25 @@ describe("why a window command cannot run now", () => {
     );
     // From Settings it goes home first, so Settings is no reason.
     expect(commandRefusal("focus.card-reply", { ...HOME, view: "settings" }, CLEAR)).toBeNull();
+  });
+
+  // The ask for the wall screen (docs/view.md, "The wall view"): "I don't need
+  // the text area on the cards on the homelab screen because there is no
+  // keyboard". So no reply there takes focus.
+  it("gives the wall view's cards no reply to focus, and a view out of it keeps one", () => {
+    const thisMac = {
+      role: "view",
+      name: "Mac mini",
+      address: "192.168.1.30",
+      joinedAt: 0,
+      contact: "in-reach",
+      readOnly: null,
+      heardAt: null,
+      caughtUp: 1,
+    } as const;
+    const wall = { ...HOME, thisMac, wallView: true };
+    expect(commandRefusal("focus.card-reply", wall, CLEAR)).toBe("This card takes no reply");
+    expect(commandRefusal("focus.card-reply", { ...wall, wallView: false }, CLEAR)).toBeNull();
   });
 
   it("goes to the shown entry's body from home or Settings, whatever the entry is", () => {

@@ -237,6 +237,8 @@
   "commandSizeLarger": "모두 크게",
   "commandSizeReset": "원래 크기로",
   "commandSizeSmaller": "모두 작게",
+  "commandTalkToggle": "일등항해사에게 말하기",
+  "commandTalkToggleWords": "말하기, 음성, 목소리, 마이크, 벽",
   "commandTaskCloseDone": "작업을 완료로 닫기",
   "commandTaskCloseDoneWords": "완료, 마치기, 끝남, 종료, 닫기, 기록, 작업",
   "commandTaskEditTags": "작업의 태그 편집",

@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Phóng to mọi thứ";
 "commandSizeReset" = "Trở về kích cỡ bình thường";
 "commandSizeSmaller" = "Thu nhỏ mọi thứ";
+"commandTalkToggle" = "Nói với thuyền phó";
+"commandTalkToggleWords" = "nói, giọng nói, micrô, tường";
 "commandTaskCloseDone" = "Đóng tác vụ là đã xong";
 "commandTaskCloseDoneWords" = "xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ";
 "commandTaskEditTags" = "Sửa nhãn của tác vụ";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "Không có thẻ nào đang hiển thị hoặc được gác lại";
 "refuseNoCardThreadIsReadAboveIts" = "Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất";
 "refuseNoCardsAreOpen" = "Không có thẻ nào đang mở";
+"refuseNoMessageBox" = "Chế độ xem tường không có ô tin nhắn. Hãy dùng nút Nói";
 "refuseNoMessageToRevert" = "Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi";
 "refuseNoOtherCardIsNew" = "Không có thẻ mới nào khác";
 "refuseNoPageToPointAt" = "Không có trang nào đang hiển thị để chỉ vào";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";
 "refuseShowATaggableTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước";
 "refuseTabIsOnComputer" = "%2$@ nằm trên %1$@";
+"refuseTalkOnCall" = "Bạn đang trong cuộc gọi, thuyền phó đã nghe thấy bạn";
+"refuseTalkStillSending" = "Lời vừa rồi của bạn vẫn đang được gửi";
+"refuseTalkWallViewOnly" = "Nút Nói chỉ có trong chế độ xem tường";
 "refuseThatTabIsAlreadyShown" = "Thẻ mục đó đang hiển thị rồi";
 "refuseThereIsNoOtherTabToGo" = "Không có thẻ mục nào khác để chuyển tới";
 "refuseThereIsOnlyOneProject" = "Chỉ có một dự án duy nhất";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Tặng sao trên GitHub";
 "starAskLabel" = "Mã nguồn mở";
 "starAskWords" = "Infinitary là phần mềm mã nguồn mở. Nếu bạn thấy ứng dụng hữu ích, một ngôi sao trên GitHub sẽ giúp nhiều người biết đến hơn.";
+"talkButton" = "Nói";
+"talkCancel" = "Hủy";
+"talkListening" = "Đang nghe. Chạm khi nói xong";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "Chưa kết nối micrô.";
+"talkNotSent" = "Chưa gửi được";
+"talkSendAgain" = "Gửi lại";
+"talkSending" = "Sắp gửi";
+"talkWriting" = "Đang chép lại";
 "taskBacklogCrewStopped" = "Thủy thủ của tác vụ đã dừng tác vụ này và chuyển về Kho chờ: %2$@. Đang chờ: %1$@. Công việc vẫn được giữ lại.";
 "taskBacklogReviewStopped" = "Lượt rà soát %1$@ đã dừng tác vụ này và chuyển về Kho chờ: %3$@. Đang chờ: %2$@. Công việc vẫn được giữ lại.";
 "taskBacklogStartedOnReason" = "Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ: %1$@. Thủy thủ tiếp tục trong cùng cuộc trò chuyện.";

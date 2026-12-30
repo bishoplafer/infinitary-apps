@@ -41,6 +41,9 @@ linux:
   # system's own list to it; a top-level list here would replace it).
   asarUnpack:
     - node_modules/@koromix/koffi-linux-*/**
+    # sherpa-onnx's addon and the libraries it finds beside itself (Parakeet,
+    # docs/composer.md, "Talk in the wall view").
+    - node_modules/sherpa-onnx-linux-*/**
   # One picture for each size the hicolor icon theme's index lists, which
   # electron-builder installs as hicolor/NxN/apps/infinitary.png: a desktop
   # finds the menu entry's icon only in a size folder that index lists
@@ -73,6 +76,8 @@ linux:
     # koffi's addon, the SQLite prebuilds and the terminal helper.
     - "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32}/**"
     - "!node_modules/onnxruntime-node/bin/napi-v6/linux/!(${arch})/**"
+    - "!node_modules/sherpa-onnx-{darwin,win}-*/**"
+    - "!node_modules/sherpa-onnx-linux-!(${arch})/**"
     - "!node_modules/@koromix/koffi-linux-!(${arch})/**"
     - "!node_modules/@koromix/koffi-linux-*/musl_*/**"
     - "!node_modules/better-sqlite3/prebuilds/!(linux-${arch}).node"

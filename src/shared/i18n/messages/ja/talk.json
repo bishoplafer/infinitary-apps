@@ -1,0 +1,11 @@
+{
+  "talkButton": "話す",
+  "talkCancel": "キャンセル",
+  "talkListening": "聞いています。終わったらタップ",
+  "talkModelSize": "660 MB",
+  "talkNoMicrophone": "マイクが接続されていません。",
+  "talkNotSent": "送信できませんでした",
+  "talkSendAgain": "もう一度送る",
+  "talkSending": "まもなく送信します",
+  "talkWriting": "文字に起こしています"
+}

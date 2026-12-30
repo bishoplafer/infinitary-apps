@@ -54,6 +54,8 @@ export class MicRecorder {
   onPiece: ((clip: Promise<PcmClip>) => void) | null = null;
   /** The recording guard ended capture; the owner finishes it like a release. */
   onLimitReached: (() => void) | null = null;
+  /** A copy of each captured frame and its sample rate, while capturing. */
+  onFrame: ((frame: Float32Array, rate: number) => void) | null = null;
 
   /** Opens the mic and starts buffering. Returns the analyser for the waveform. */
   async start(): Promise<AnalyserNode> {
@@ -96,6 +98,7 @@ export class MicRecorder {
         const samples = frame.length;
         // Read before the push: handing the frame to the worker detaches its samples.
         const verdict = this.capturing ? this.pieces?.frame(frame) : undefined;
+        if (this.capturing) this.onFrame?.(frame.slice(), ctx.sampleRate);
         this.clipPreparer?.push(frame);
         if (this.capturing) {
           if (verdict === "piece" && this.clipPreparer) this.onPiece?.(this.clipPreparer.cut());
@@ -180,5 +183,6 @@ export class MicRecorder {
     this.pieces = null;
     this.onPiece = null;
     this.onLimitReached = null;
+    this.onFrame = null;
   }
 }

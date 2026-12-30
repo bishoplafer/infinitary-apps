@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "8f7f1b123ef46ae2"
+    "ff36fb94b637393c"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -123,6 +123,9 @@ Infinitary 會問一次是否要從那裡控制大副；按 **從這裡控制它
 ## 把小型觸控螢幕用作壁掛顯示器 {#use-a-small-touch-screen-as-a-wall-display}
 
 只控制你的大副的電腦可以顯示壁掛檢視：全螢幕、卡片旁邊顯示那台電腦和你的 Claude 帳號還剩多少、更大的按鈕，以及保持常亮的顯示器。
+訊息框的位置是**說話**按鈕：點一下，說出你的需要，然後停頓。
+你的話會連同**取消**顯示 3 秒，然後傳送給你的大副。那裡的卡片沒有回覆欄，切換卡片的按鈕位於**說話**旁邊。
+在沒有顯示卡的電腦上，說話按鈕辨識英語，使用約 660 MB 的語音模型，只需下載一次。
 在 設定 → 外觀 → 壁掛檢視 中開啟，或用 `infinitary join --wall` 加入，它會從標準輸入讀取連結。加上 `--size=90`，小螢幕會以較小的尺寸啟動。
 壁掛檢視用登入電子郵件標示每個 Claude 帳號，所以能看到螢幕的人都能讀到這個電子郵件。
 在同一處關閉即可恢復一般視窗。

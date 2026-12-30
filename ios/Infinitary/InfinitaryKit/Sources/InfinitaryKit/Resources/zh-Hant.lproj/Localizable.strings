@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "全部放大";
 "commandSizeReset" = "回到一般大小";
 "commandSizeSmaller" = "全部縮小";
+"commandTalkToggle" = "對大副說話";
+"commandTalkToggleWords" = "說話、語音、聲音、麥克風、牆";
 "commandTaskCloseDone" = "將任務以完成關閉";
 "commandTaskCloseDoneWords" = "完成, 結束, 已完成, 做完, 關閉, 紀錄, 任務";
 "commandTaskEditTags" = "編輯任務的標籤";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "目前沒有顯示或放到一旁的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "沒有卡片討論串停在最新訊息之前";
 "refuseNoCardsAreOpen" = "沒有開啟的卡片";
+"refuseNoMessageBox" = "牆面檢視沒有訊息框。請使用「說話」";
 "refuseNoMessageToRevert" = "沒有可撤回的訊息：已超過一分鐘或已經撤回";
 "refuseNoOtherCardIsNew" = "沒有其他新卡片";
 "refuseNoPageToPointAt" = "沒有可指向的頁面";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "請先顯示一項已開始任務的紀錄";
 "refuseShowATaggableTasksRecordFirst" = "請先顯示一項所在專案有標籤的任務的紀錄";
 "refuseTabIsOnComputer" = "%2$@ 在 %1$@ 上";
+"refuseTalkOnCall" = "正在通話中，大副已經聽得到你";
+"refuseTalkStillSending" = "你剛才的話還在傳送中";
+"refuseTalkWallViewOnly" = "「說話」僅在牆面檢視中可用";
 "refuseThatTabIsAlreadyShown" = "那個分頁已經顯示";
 "refuseThereIsNoOtherTabToGo" = "沒有其他分頁可以前往";
 "refuseThereIsOnlyOneProject" = "只有一個專案";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "在 GitHub 上點星";
 "starAskLabel" = "開源";
 "starAskWords" = "Infinitary 是開源的。如果你覺得它有用，在 GitHub 上點一顆星能幫助更多人發現它。";
+"talkButton" = "說話";
+"talkCancel" = "取消";
+"talkListening" = "正在聽。說完後點一下";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "未連接麥克風。";
+"talkNotSent" = "沒有傳送成功";
+"talkSendAgain" = "重新傳送";
+"talkSending" = "即將傳送";
+"talkWriting" = "正在轉成文字";
 "taskBacklogCrewStopped" = "它的船員停止了這個任務並移到待辦清單：%2$@。它在等待：%1$@。工作會保留。";
 "taskBacklogReviewStopped" = "它的審查 %1$@ 停止了這個任務並移到待辦清單：%3$@。它在等待：%2$@。工作會保留。";
 "taskBacklogStartedOnReason" = "你的大副從待辦清單重新開始了這個任務：%1$@。它的船員會在同一段對話中繼續。";

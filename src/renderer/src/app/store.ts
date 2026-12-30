@@ -629,7 +629,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // The graphics gate: no card or adapter where the model runs means the
     // voice affordance hides entirely.
     void recognizerPlace()
-      .then(detectVoiceSupport)
+      .then((place) => {
+        set({ speechPlace: place });
+        return detectVoiceSupport(place);
+      })
       .then((supported) => set({ voiceSupported: supported }));
     void window.infinitary.voice
       .status()

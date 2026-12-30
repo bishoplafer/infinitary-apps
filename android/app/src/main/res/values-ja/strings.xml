@@ -1677,6 +1677,8 @@
     <string name="commandSizeLarger">すべてを大きく表示</string>
     <string name="commandSizeReset">通常のサイズに戻す</string>
     <string name="commandSizeSmaller">すべてを小さく表示</string>
+    <string name="commandTalkToggle">一等航海士に話しかける</string>
+    <string name="commandTalkToggleWords">話す、声、音声、マイク、壁</string>
     <string name="commandTaskCloseDone">タスクを完了として閉じる</string>
     <string name="commandTaskCloseDoneWords">完了, 終了, 済み, 閉じる, 記録, タスク</string>
     <string name="commandTaskEditTags">タスクのタグを編集</string>
@@ -5045,6 +5047,7 @@
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>
     <string name="refuseNoCardsAreOpen">開いているカードはありません</string>
+    <string name="refuseNoMessageBox">ウォールビューにメッセージ欄はありません。「話す」を使ってください</string>
     <string name="refuseNoMessageToRevert">取り消せるメッセージがありません。送信から 1 分を過ぎたか、すでに取り消しています</string>
     <string name="refuseNoOtherCardIsNew">ほかに新着カードはありません</string>
     <string name="refuseNoPageToPointAt">指し示せるページが表示されていません</string>
@@ -5069,6 +5072,9 @@
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>
     <string name="refuseShowATaggableTasksRecordFirst">先にタグのあるプロジェクトのタスクの記録を表示してください</string>
     <string name="refuseTabIsOnComputer">%2$s は %1$s にあります</string>
+    <string name="refuseTalkOnCall">通話中のため、一等航海士にはもう聞こえています</string>
+    <string name="refuseTalkStillSending">直前の言葉を送信している途中です</string>
+    <string name="refuseTalkWallViewOnly">「話す」はウォールビューでのみ使えます</string>
     <string name="refuseThatTabIsAlreadyShown">そのタブはすでに表示されています</string>
     <string name="refuseThereIsNoOtherTabToGo">移動できる他のタブがありません</string>
     <string name="refuseThereIsOnlyOneProject">プロジェクトは1つだけです</string>
@@ -8527,6 +8533,15 @@
     <string name="starAskButton">GitHub でスターを付ける</string>
     <string name="starAskLabel">オープンソース</string>
     <string name="starAskWords">Infinitary はオープンソースです。役に立つと感じたら、GitHub でスターを付けていただくと、より多くの人に見つけてもらえます。</string>
+    <string name="talkButton">話す</string>
+    <string name="talkCancel">キャンセル</string>
+    <string name="talkListening">聞いています。終わったらタップ</string>
+    <string name="talkModelSize">660 MB</string>
+    <string name="talkNoMicrophone">マイクが接続されていません。</string>
+    <string name="talkNotSent">送信できませんでした</string>
+    <string name="talkSendAgain">もう一度送る</string>
+    <string name="talkSending">まもなく送信します</string>
+    <string name="talkWriting">文字に起こしています</string>
     <string name="taskBacklogCrewStopped">担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$s。待っているもの: %1$s。作業は保持されます。</string>
     <string name="taskBacklogReviewStopped">レビュー %1$s がこのタスクを停止し、バックログに移動しました: %3$s。待っているもの: %2$s。作業は保持されます。</string>
     <string name="taskBacklogStartedOnReason">一等航海士がこのタスクをバックログから再開しました: %1$s。担当の乗組員が同じ会話で続けます。</string>

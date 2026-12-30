@@ -1449,6 +1449,8 @@
 "commandSizeLarger" = "Agrandar todo";
 "commandSizeReset" = "Volver al tamaño habitual";
 "commandSizeSmaller" = "Achicar todo";
+"commandTalkToggle" = "Hablar con tu primer oficial";
+"commandTalkToggleWords" = "hablar, voz, micrófono, pared, decir";
 "commandTaskCloseDone" = "Cerrar la tarea como hecha";
 "commandTaskCloseDoneWords" = "hecho, terminar, terminada, completar, cerrar, registro, tarea";
 "commandTaskEditTags" = "Editar las etiquetas de la tarea";
@@ -4457,6 +4459,7 @@
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
 "refuseNoCardsAreOpen" = "No hay tarjetas abiertas";
+"refuseNoMessageBox" = "La vista de pared no tiene cuadro de mensaje. Usa Hablar";
 "refuseNoMessageToRevert" = "No hay mensaje que revertir: tiene más de un minuto o ya se revirtió";
 "refuseNoOtherCardIsNew" = "No hay otra tarjeta nueva";
 "refuseNoPageToPointAt" = "No se muestra ninguna página que señalar";
@@ -4481,6 +4484,9 @@
 "refuseShowAStartedTasksRecordFirst" = "Primero muestra el registro de una tarea iniciada";
 "refuseShowATaggableTasksRecordFirst" = "Primero muestra el registro de una tarea cuyo proyecto tenga etiquetas";
 "refuseTabIsOnComputer" = "%2$@ está en %1$@";
+"refuseTalkOnCall" = "Estás en una llamada, tu primer oficial ya te oye";
+"refuseTalkStillSending" = "Tus últimas palabras aún se están enviando";
+"refuseTalkWallViewOnly" = "Hablar solo está en la vista de pared";
 "refuseThatTabIsAlreadyShown" = "Esa pestaña ya se muestra";
 "refuseThereIsNoOtherTabToGo" = "No hay otra pestaña a la que ir";
 "refuseThereIsOnlyOneProject" = "Solo hay un proyecto";
@@ -7699,6 +7705,15 @@
 "starAskButton" = "Dar una estrella en GitHub";
 "starAskLabel" = "Código abierto";
 "starAskWords" = "Infinitary es de código abierto. Si te resulta útil, una estrella en GitHub ayuda a que más personas lo descubran.";
+"talkButton" = "Hablar";
+"talkCancel" = "Cancelar";
+"talkListening" = "Escuchando. Toca al terminar";
+"talkModelSize" = "660 MB";
+"talkNoMicrophone" = "No hay ningún micrófono conectado.";
+"talkNotSent" = "No se envió";
+"talkSendAgain" = "Enviar de nuevo";
+"talkSending" = "Se enviará en un momento";
+"talkWriting" = "Transcribiendo";
 "taskBacklogCrewStopped" = "Su tripulante detuvo esta tarea y la movió a Pendientes: %2$@. Espera a: %1$@. Su trabajo se conserva.";
 "taskBacklogReviewStopped" = "Su revisión %1$@ detuvo esta tarea y la movió a Pendientes: %3$@. Espera a: %2$@. Su trabajo se conserva.";
 "taskBacklogStartedOnReason" = "Tu primer oficial volvió a iniciar esta tarea desde Pendientes: %1$@. Su tripulante continúa en la misma conversación.";

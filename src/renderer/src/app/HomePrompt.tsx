@@ -25,9 +25,11 @@ import { foldRails, useShellLayout } from "./shellLayout";
 import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
+import { TalkDock } from "./TalkDock";
 import { useTypingMark } from "./typingMarkState";
 import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
+import { talkMode } from "./voice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
 
 /** Prompt lives on the window overlay, so its cap is the window minus
@@ -169,6 +171,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const typingMark = useTypingMark(!held && !focused);
   const returnToMessageKey = useReturnToMessageKey(focused, held);
   const view = useShellStore((s) => s.view);
+  const talking = useShellStore(talkMode);
   const recording = useShellStore((s) => s.recording);
   const recordingHere = useShellStore(recordingIntoMain);
   // The last turn above the input takes room the stage gives it the way it
@@ -260,6 +263,7 @@ export const HomePrompt = memo(function HomePrompt() {
   // height cap read the variable. The growth alone is `--prompt-growth`,
   // which a rail ending above the input follows (design/styles.css).
   const shellRef = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `talking` swaps the element `shellRef` holds.
   useEffect(() => {
     const shell = shellRef.current;
     if (!shell) return;
@@ -281,7 +285,7 @@ export const HomePrompt = memo(function HomePrompt() {
       root.style.removeProperty("--prompt-growth");
       root.style.removeProperty("--prompt-rise");
     };
-  }, [lane, laneRise]);
+  }, [lane, laneRise, talking]);
 
   // What the input's foot stands on (./promptFoot): it comes down only as
   // far as the notices under it let it, including a long refusal, so none is
@@ -293,6 +297,19 @@ export const HomePrompt = memo(function HomePrompt() {
   const dockRef = useRef<HTMLDivElement>(null);
   const noticesRef = useRef<HTMLDivElement>(null);
   const footLift = usePromptFoot(dockRef, noticesRef);
+
+  // The typed box hangs these under itself; Talk draws them above its button.
+  const noticeWidth = talking ? "100%" : PROMPT_WIDTH;
+  const notices = (
+    <>
+      <ComposerNotice width={noticeWidth} />
+      <CallNotice width={noticeWidth} />
+      <VoiceNotice width={noticeWidth} />
+      <DiagnosticsNotice width={noticeWidth} />
+      <WorkSetupNotice width={noticeWidth} />
+      <ControlOffNotice width={noticeWidth} />
+    </>
+  );
 
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -341,45 +358,49 @@ export const HomePrompt = memo(function HomePrompt() {
         >
           <LastTurn />
         </div>
-        <VoiceInput
-          mode={recordingHere ? "recording" : "idle"}
-          width="100%"
-          value={inputText}
-          disabled={held}
-          onFocusChange={setFocused}
-          typingMark={typingMark}
-          keybindHint={inputPlaceholder({
-            firstRun,
-            voiceSupported,
-            dictation,
-            transcribing,
-            returnToMessageKey,
-            onCall,
-          })}
-          call={call}
-          attachments={attachments}
-          onAttach={attachImages}
-          onPictureTooBig={() => showComposerNotice("picture-too-big")}
-          onRemoveAttachment={removeAttachment}
-          pastes={pastes}
-          onPasteText={attachPastedText}
-          onRemovePaste={removePaste}
-          attachedFiles={attachedFiles}
-          onRemoveAttachedFile={removeAttachedFile}
-          onCaretChange={setInputCaret}
-          files={fileIntake}
-          onRecall={recallLastSent}
-          onScrollCard={scrollShownCard}
-          replacing={replacing}
-          onChange={(e) => setInputText(e.target.value)}
-          onKeystroke={keystroke}
-          onAbandon={abandonRecording}
-          onAccept={() => acceptRecording()}
-          onSubmit={submit}
-          inputRef={inputRef}
-          shellRef={shellRef}
-          maxHeight={promptShellMax(windowHeight) - laneRise - footLift}
-        />
+        {talking ? (
+          <TalkDock shellRef={shellRef} notices={notices} />
+        ) : (
+          <VoiceInput
+            mode={recordingHere ? "recording" : "idle"}
+            width="100%"
+            value={inputText}
+            disabled={held}
+            onFocusChange={setFocused}
+            typingMark={typingMark}
+            keybindHint={inputPlaceholder({
+              firstRun,
+              voiceSupported,
+              dictation,
+              transcribing,
+              returnToMessageKey,
+              onCall,
+            })}
+            call={call}
+            attachments={attachments}
+            onAttach={attachImages}
+            onPictureTooBig={() => showComposerNotice("picture-too-big")}
+            onRemoveAttachment={removeAttachment}
+            pastes={pastes}
+            onPasteText={attachPastedText}
+            onRemovePaste={removePaste}
+            attachedFiles={attachedFiles}
+            onRemoveAttachedFile={removeAttachedFile}
+            onCaretChange={setInputCaret}
+            files={fileIntake}
+            onRecall={recallLastSent}
+            onScrollCard={scrollShownCard}
+            replacing={replacing}
+            onChange={(e) => setInputText(e.target.value)}
+            onKeystroke={keystroke}
+            onAbandon={abandonRecording}
+            onAccept={() => acceptRecording()}
+            onSubmit={submit}
+            inputRef={inputRef}
+            shellRef={shellRef}
+            maxHeight={promptShellMax(windowHeight) - laneRise - footLift}
+          />
+        )}
       </div>
       <div
         ref={noticesRef}
@@ -397,12 +418,7 @@ export const HomePrompt = memo(function HomePrompt() {
           pointerEvents: "auto",
         }}
       >
-        <ComposerNotice width={PROMPT_WIDTH} />
-        <CallNotice width={PROMPT_WIDTH} />
-        <VoiceNotice width={PROMPT_WIDTH} />
-        <DiagnosticsNotice width={PROMPT_WIDTH} />
-        <WorkSetupNotice width={PROMPT_WIDTH} />
-        <ControlOffNotice width={PROMPT_WIDTH} />
+        {!talking && notices}
       </div>
     </div>
   );
