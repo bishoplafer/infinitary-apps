@@ -7,10 +7,10 @@ const PIECE_SECONDS = 0.1;
  * Pieces at the start of a recording the wake phrase opened that are heard as
  * silence. The ear can answer before the phrase's last syllable is over, and
  * that syllable would pass for speech: a pause would then send it. Ignoring
- * 0.4 s covers it in all but about 1 of 800 synthetic readings, and a sentence
+ * 0.5 s covers it in all but about 1 of 270 synthetic readings, and a sentence
  * said in the same breath runs on past it.
  */
-const PHRASE_TAIL_PIECES = 4;
+const PHRASE_TAIL_PIECES = 5;
 
 /**
  * Sends a Talk recording's frames to be listened to and calls `onEnd` once

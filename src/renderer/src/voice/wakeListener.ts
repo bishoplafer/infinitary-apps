@@ -5,8 +5,6 @@ const RATE = 16_000;
 const PIECE = RATE / 10;
 /** The audio held while waiting: far longer than the ear takes to answer a piece. */
 const KEPT = RATE * 2;
-/** How far before the end of the piece that completed the phrase Talk's audio starts. */
-const LEAD = 0;
 
 /**
  * Keeps the microphone open and sends what it hears to this computer's wake
@@ -77,6 +75,8 @@ export function listenForWake(events: {
     let held = 0;
     let handed = false;
 
+    // Talk's audio starts where the piece that completed the phrase ends: further
+    // back would put the phrase among the words.
     const handOver = (from: number) => {
       const taken = { stream, ctx: ctx as AudioContext };
       handed = true;
@@ -128,7 +128,7 @@ export function listenForWake(events: {
         void window.infinitary.voice
           .wake(full, starting)
           .then(({ heard }) => {
-            if (heard && !stopped) handOver(end - LEAD);
+            if (heard && !stopped) handOver(end);
           })
           .catch(lost);
       }

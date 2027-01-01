@@ -10,32 +10,32 @@ import { VOICE_SAMPLE_RATE } from "./voiceInput";
 describe("following the pause", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  /** Six pieces of a tone; the ear says on the last that nothing was said. */
+  /** Seven pieces of a tone; the ear says on the last that nothing was said. */
   async function follow(afterPhrase: boolean) {
     const loudest: number[] = [];
     const listen = vi.fn(async (audio: Float32Array) => {
       loudest.push(Math.max(...audio));
-      const over = loudest.length === 6;
+      const over = loudest.length === 7;
       return { ended: over, nothing: over };
     });
     vi.stubGlobal("window", { infinitary: { voice: { listen } } });
     const onEnd = vi.fn();
     const take = followPause(afterPhrase, onEnd);
     const tone = new Float32Array(VOICE_SAMPLE_RATE / 10).fill(0.5);
-    for (let i = 0; i < 6; i++) take(tone, VOICE_SAMPLE_RATE);
+    for (let i = 0; i < 7; i++) take(tone, VOICE_SAMPLE_RATE);
     await vi.waitFor(() => expect(onEnd).toHaveBeenCalled());
     return { loudest, onEnd };
   }
 
-  it("hears the first 0.4 s after the phrase as silence, and drops a recording with nothing said", async () => {
+  it("hears the first 0.5 s after the phrase as silence, and drops a recording with nothing said", async () => {
     const { loudest, onEnd } = await follow(true);
-    expect(loudest).toEqual([0, 0, 0, 0, 0.5, 0.5]);
+    expect(loudest).toEqual([0, 0, 0, 0, 0, 0.5, 0.5]);
     expect(onEnd).toHaveBeenCalledExactlyOnceWith(true);
   });
 
   it("hears all of a recording the Talk button opened, and finishes it", async () => {
     const { loudest, onEnd } = await follow(false);
-    expect(loudest).toEqual([0.5, 0.5, 0.5, 0.5, 0.5, 0.5]);
+    expect(loudest).toEqual([0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]);
     expect(onEnd).toHaveBeenCalledExactlyOnceWith(false);
   });
 });

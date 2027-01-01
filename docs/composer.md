@@ -457,7 +457,7 @@ The first mate's last answer, the notices and the voice lines stay above it.
   A press, or ⌥⌘T (`talk.toggle`, `docs/keyboard.md`), starts listening and another ends it.
   With its switch on, saying “hey first mate” starts listening as a press does, and the sentence can follow in the same breath (`docs/view.md`, "The wake phrase").
   A 1.5 s pause after speech ends it too, as do 8 s with nothing said; the 20-minute guard stays.
-  Listening the phrase opened reads its first 0.4 s as silence, where the end of the phrase may still sound, and 8 s with nothing said drops it with nothing to check or send.
+  Listening the phrase opened reads its first 0.5 s as silence, where the end of the phrase may still sound, and 8 s with nothing said drops it with nothing to check or send.
   The pause is heard by the speech detector a call uses, in the computer's main process (`src/main/voice/talkEar.ts`, `inf:voice:listen`).
 - **Check, then send.**
   The words show for 3 seconds with Cancel, in the place of the button and the card pager so the card above keeps its height, then go as a message of their own through the send path the box uses.
