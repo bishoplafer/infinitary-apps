@@ -1322,7 +1322,7 @@ export type FirstmateApi = {
     recognizer: () => Promise<{ where: RecognizerPlace }>;
     warmUp: () => Promise<{ ok: true }>;
     transcribe: (audio: Float32Array) => Promise<{ text: string }>;
-    listen: (audio: Float32Array, first: boolean) => Promise<{ ended: boolean }>;
+    listen: (audio: Float32Array, first: boolean) => Promise<{ ended: boolean; nothing: boolean }>;
     wake: (audio: Float32Array, first: boolean) => Promise<{ heard: boolean | null }>;
     onProgress: (listener: (progress: VoiceDownloadProgress) => void) => () => void;
     /** Whether calls are offered here (docs/live-voice.md, "Where calls are offered"). */

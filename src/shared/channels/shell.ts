@@ -481,7 +481,7 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([voiceClipSchema, z.boolean()]),
-    response: z.object({ ended: z.boolean() }),
+    response: z.object({ ended: z.boolean(), nothing: z.boolean() }),
   },
   // A piece of the wall view's wake-phrase listening, 16 kHz mono, and whether
   // it completed “hey first mate” (docs/view.md, "The wake phrase").

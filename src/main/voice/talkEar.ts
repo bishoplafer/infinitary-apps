@@ -12,9 +12,12 @@ const PAUSE_MS = 1500;
 /** With nothing said at all, Talk stops listening on its own. */
 const NOTHING_SAID_MS = 8000;
 
+/** Why listening is over: a pause after speech, or nothing was said at all. */
+export type TalkEnd = "pause" | "nothing";
+
 export type TalkEar = {
-  /** Whether listening is over; `first` marks a new recording's first piece. */
-  ended(audio: Float32Array, first: boolean): Promise<boolean>;
+  /** Why listening is over, false while it goes on; `first` marks a new recording's first piece. */
+  ended(audio: Float32Array, first: boolean): Promise<false | TalkEnd>;
 };
 
 export function createTalkEar(load: () => Promise<SpeechModel | undefined>): TalkEar {
@@ -26,7 +29,7 @@ export function createTalkEar(load: () => Promise<SpeechModel | undefined>): Tal
   // Pieces are read in the order they arrive, or a pause would be measured out of order.
   let line: Promise<unknown> = Promise.resolve();
 
-  const read = async (audio: Float32Array, first: boolean): Promise<boolean> => {
+  const read = async (audio: Float32Array, first: boolean): Promise<false | TalkEnd> => {
     model ??= load();
     if (first || !detector) {
       detector = (await model)?.detector() ?? null;
@@ -48,7 +51,8 @@ export function createTalkEar(load: () => Promise<SpeechModel | undefined>): Tal
     } else {
       quietMs += ms;
     }
-    return spoke ? quietMs >= PAUSE_MS : heardMs >= NOTHING_SAID_MS;
+    if (spoke) return quietMs >= PAUSE_MS && "pause";
+    return heardMs >= NOTHING_SAID_MS && "nothing";
   };
 
   return {

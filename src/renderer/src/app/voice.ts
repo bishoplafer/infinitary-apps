@@ -250,8 +250,10 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
             },
             ...(talk
               ? {
-                  onFrame: followPause(() => {
-                    if (current()) get().acceptRecording();
+                  onFrame: followPause(mic !== undefined, (drop) => {
+                    if (!current()) return;
+                    if (drop) get().abandonRecording();
+                    else get().acceptRecording();
                   }),
                 }
               : {}),

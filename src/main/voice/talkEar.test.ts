@@ -22,10 +22,12 @@ function samplesOf(name: string): Float32Array {
   return Float32Array.from({ length: pcm.length / 2 }, (_, i) => pcm.readInt16LE(i * 2) / 32_767);
 }
 
-/** The 100 ms piece, counted from 1, at which the ear says listening is over. */
-async function endsAt(ear: TalkEar, audio: Float32Array): Promise<number | undefined> {
-  for (let at = 0, piece = 1; at + PIECE <= audio.length; at += PIECE, piece++)
-    if (await ear.ended(audio.subarray(at, at + PIECE), at === 0)) return piece;
+/** The 100 ms piece, counted from 1, at which the ear says listening is over, and why. */
+async function endsAt(ear: TalkEar, audio: Float32Array) {
+  for (let at = 0, piece = 1; at + PIECE <= audio.length; at += PIECE, piece++) {
+    const why = await ear.ended(audio.subarray(at, at + PIECE), at === 0);
+    if (why) return { piece, why };
+  }
   return undefined;
 }
 
@@ -46,11 +48,12 @@ describe("Talk's ear", () => {
     const followed = new Float32Array(speech.length + 40 * PIECE);
     followed.set(speech);
     const end = await endsAt(ear(), followed);
+    expect(end?.why).toBe("pause");
     // The reading runs about 6 s, so ending in the pause at 0.62-2.04 s would be an early stop.
-    expect(end).toBeGreaterThan(speech.length / PIECE);
+    expect(end?.piece).toBeGreaterThan(speech.length / PIECE);
     // 1.5 s of quiet ends it. One piece more: a detector window carried over from the reading
     // can mark the first piece after it as speech.
-    expect(end).toBeLessThanOrEqual(Math.ceil(speech.length / PIECE) + 16);
+    expect(end?.piece).toBeLessThanOrEqual(Math.ceil(speech.length / PIECE) + 16);
   });
 
   it("stops on its own after 8 s with nothing said, and listens afresh next time", async () => {
@@ -59,7 +62,7 @@ describe("Talk's ear", () => {
     const quiet = new Float32Array(100 * PIECE);
     for (let at = 0; at < quiet.length; at += room.length)
       quiet.set(room.subarray(0, quiet.length - at), at);
-    expect(await endsAt(listening, quiet)).toBe(80);
+    expect(await endsAt(listening, quiet)).toEqual({ piece: 80, why: "nothing" });
     expect(await listening.ended(quiet.subarray(0, PIECE), true)).toBe(false);
   });
 });

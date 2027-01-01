@@ -701,9 +701,10 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:voice:transcribe", rendererSource, async (_event, audio) => ({
     text: await voice.helper.transcribe(audio),
   }));
-  handleInvoke("inf:voice:listen", rendererSource, async (_event, audio, first) => ({
-    ended: await voice.ear.ended(audio, first),
-  }));
+  handleInvoke("inf:voice:listen", rendererSource, async (_event, audio, first) => {
+    const end = await voice.ear.ended(audio, first);
+    return { ended: end !== false, nothing: end === "nothing" };
+  });
   handleInvoke("inf:voice:wake", rendererSource, async (_event, audio, first) => ({
     heard: await voice.wake.heard(audio, first),
   }));
