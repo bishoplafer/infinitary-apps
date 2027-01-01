@@ -75,6 +75,8 @@
   "settingsAppearanceCrewLabelsShort": "Krótki tytuł",
   "settingsAppearanceCrewNotGrouped": "Animacja załogi bez grupowania",
   "settingsAppearanceHeading": "Wygląd",
+  "settingsAppearanceHeyFirstMate": "Nasłuchuj „hey first mate”",
+  "settingsAppearanceHeyFirstMateDescription": "Powiedz to, aby mówić, tak jakby dotknięto przycisku Mów. Ten komputer sam nasłuchuje tej frazy i niczego, co usłyszy przed nią, nie zapisuje ani nie wysyła. Przycisk Mów pokazuje, kiedy nasłuchuje.",
   "settingsAppearanceKeepMaximized": "Utrzymuj karty zmaksymalizowane",
   "settingsAppearanceKeepMaximizedDescription": "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.",
   "settingsAppearanceOwnLook": "Ustawione tylko dla jednego komputera: {place}. Komputer {computer} zachowuje własny wygląd.",

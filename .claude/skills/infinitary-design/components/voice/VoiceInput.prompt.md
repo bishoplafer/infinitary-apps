@@ -214,4 +214,5 @@ Tap when done"; words coming back read "Writing it down".
 The words wait above it in one compact row, a small title over the words and the buttons at the end: "Sending in a moment" with Cancel, or "That did not send" with Cancel and Send again.
 Keep that row short, since a wall screen is 600 px tall and the card sits above it.
 With no microphone connected the button is disabled and one line above it says so.
+While the computer is listening for “hey first mate”, the idle button carries an 8 px dot in its own text color and “or say “hey first mate”” after its label: a microphone that is open always shows it, and the mark takes no row of its own.
 A card there draws no reply field or Chat button, and the pager stands in this row, before Talk, as the iPhone app's card navigation does: 48 px chevrons around a mono count, then the "N new" badge (`PagerArrows large`, `talkPagerSlot.ts`).

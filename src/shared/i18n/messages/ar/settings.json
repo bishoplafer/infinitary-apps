@@ -79,6 +79,8 @@
   "settingsAppearanceCrewLabelsShort": "عنوان قصير",
   "settingsAppearanceCrewNotGrouped": "رسوم الطاقم المتحركة بلا تجميع",
   "settingsAppearanceHeading": "المظهر",
+  "settingsAppearanceHeyFirstMate": "الاستماع لعبارة «hey first mate»",
+  "settingsAppearanceHeyFirstMateDescription": "قلها لتتحدث، كأنك نقرت «تحدّث». يستمع هذا الكمبيوتر للعبارة بنفسه، ولا يحفظ أو يرسل شيئًا مما يسمعه قبلها. يبيّن زر «تحدّث» متى يكون مستمعًا.",
   "settingsAppearanceKeepMaximized": "إبقاء البطاقات مكبّرة",
   "settingsAppearanceKeepMaximizedDescription": "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.",
   "settingsAppearanceOwnLook": "مضبوط على {place} فقط. يحتفظ {computer} بإعداده الخاص.",

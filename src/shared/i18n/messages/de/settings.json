@@ -71,6 +71,8 @@
   "settingsAppearanceCrewLabelsShort": "Kurztitel",
   "settingsAppearanceCrewNotGrouped": "Crew-Animation nicht gruppiert",
   "settingsAppearanceHeading": "Erscheinungsbild",
+  "settingsAppearanceHeyFirstMate": "Auf „hey first mate“ hören",
+  "settingsAppearanceHeyFirstMateDescription": "Sag es, um zu sprechen, als hättest du auf Sprechen getippt. Dieser Computer hört selbst auf den Satz und speichert und sendet nichts, was er davor hört. Die Taste „Sprechen“ zeigt, wann er zuhört.",
   "settingsAppearanceKeepMaximized": "Karten maximiert lassen",
   "settingsAppearanceKeepMaximizedDescription": "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.",
   "settingsAppearanceOwnLook": "Nur auf {place} eingestellt. {computer} behält seine eigene Einstellung.",

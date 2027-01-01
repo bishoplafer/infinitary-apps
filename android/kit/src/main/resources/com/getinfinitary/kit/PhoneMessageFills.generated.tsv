@@ -4994,6 +4994,8 @@ settingsAppearanceCrewLabelsOff
 settingsAppearanceCrewLabelsShort		
 settingsAppearanceCrewNotGrouped		
 settingsAppearanceHeading		
+settingsAppearanceHeyFirstMate		
+settingsAppearanceHeyFirstMateDescription		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
 settingsAppearanceOwnLook	computer,place	
@@ -7987,6 +7989,7 @@ talkNoMicrophone
 talkNotSent		
 talkSendAgain		
 talkSending		
+talkWakeListening		
 talkWriting		
 taskBacklogCrewStopped	until,why	
 taskBacklogReviewStopped	review,until,why	

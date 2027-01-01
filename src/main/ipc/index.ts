@@ -57,6 +57,7 @@ import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { TalkEar } from "../voice/talkEar";
+import type { WakeEar } from "../voice/wakeEar";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -110,6 +111,7 @@ export type IpcOptions = {
     helper: RecognizerClient;
     /** Hears where a Talk recording ends. */
     ear: TalkEar;
+    wake: WakeEar;
   };
   /** Reset Infinitary, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
@@ -701,5 +703,8 @@ export function registerIpc(options: IpcOptions): void {
   }));
   handleInvoke("inf:voice:listen", rendererSource, async (_event, audio, first) => ({
     ended: await voice.ear.ended(audio, first),
+  }));
+  handleInvoke("inf:voice:wake", rendererSource, async (_event, audio, first) => ({
+    heard: await voice.wake.heard(audio, first),
   }));
 }

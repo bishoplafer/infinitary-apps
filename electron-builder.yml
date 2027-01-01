@@ -98,6 +98,10 @@ extraResources:
   # on speech (docs/live-voice.md, "A quiet call"), with its MIT license.
   - from: resources/silero-vad
     to: silero-vad
+  # The models that hear “hey first mate” in the wall view, with their
+  # licenses and training data (resources/wake-word/README.md).
+  - from: resources/wake-word
+    to: wake-word
   - from: packaging/app-update.yml
     to: app-update.yml
   - from: packaging/generated/self-source

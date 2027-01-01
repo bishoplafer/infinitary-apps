@@ -109028,6 +109028,9 @@
           "wallView": {
             "type": "boolean"
           },
+          "heyFirstMate": {
+            "type": "boolean"
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -121891,6 +121894,9 @@
               "wallView": {
                 "type": "boolean"
               },
+              "heyFirstMate": {
+                "type": "boolean"
+              },
               "ambientMusic": {
                 "type": "boolean"
               },
@@ -123890,6 +123896,9 @@
             "type": "boolean"
           },
           "wallView": {
+            "type": "boolean"
+          },
+          "heyFirstMate": {
             "type": "boolean"
           },
           "ambientMusic": {
@@ -126546,6 +126555,9 @@
                 "type": "boolean"
               },
               "wallView": {
+                "type": "boolean"
+              },
+              "heyFirstMate": {
                 "type": "boolean"
               },
               "ambientMusic": {
@@ -185888,6 +185900,9 @@
                 "type": "boolean"
               },
               "wallView": {
+                "type": "boolean"
+              },
+              "heyFirstMate": {
                 "type": "boolean"
               },
               "ambientMusic": {

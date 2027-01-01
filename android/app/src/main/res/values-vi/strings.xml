@@ -5416,6 +5416,8 @@
     <string name="settingsAppearanceCrewLabelsShort">Tiêu đề ngắn</string>
     <string name="settingsAppearanceCrewNotGrouped">Hình động thủy thủ đoàn không nhóm</string>
     <string name="settingsAppearanceHeading">Giao diện</string>
+    <string name="settingsAppearanceHeyFirstMate">Nghe câu “hey first mate”</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">Nói câu này để trò chuyện, như khi bạn chạm vào Nói. Máy tính này tự nghe câu đó, không lưu hay gửi đi bất cứ gì nghe được trước đó. Nút Nói cho biết khi nào máy đang nghe.</string>
     <string name="settingsAppearanceKeepMaximized">Giữ thẻ ở trạng thái phóng to</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.</string>
     <string name="settingsAppearanceOwnLook">Chỉ đặt trên %2$s. %1$s giữ cài đặt riêng.</string>
@@ -8541,6 +8543,7 @@
     <string name="talkNotSent">Chưa gửi được</string>
     <string name="talkSendAgain">Gửi lại</string>
     <string name="talkSending">Sắp gửi</string>
+    <string name="talkWakeListening">hoặc nói “hey first mate”</string>
     <string name="talkWriting">Đang chép lại</string>
     <string name="taskBacklogCrewStopped">Thủy thủ của tác vụ đã dừng tác vụ này và chuyển về Kho chờ: %2$s. Đang chờ: %1$s. Công việc vẫn được giữ lại.</string>
     <string name="taskBacklogReviewStopped">Lượt rà soát %1$s đã dừng tác vụ này và chuyển về Kho chờ: %3$s. Đang chờ: %2$s. Công việc vẫn được giữ lại.</string>

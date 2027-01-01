@@ -20,6 +20,29 @@ const WORDS = "Are the tide tables in yet?";
 /** Six seconds of a public-domain reading, then silence: its own pauses are shorter than the one that ends Talk. */
 const SPEECH = fileURLToPath(new URL("../fixtures/sound/speech-16k.wav", import.meta.url));
 
+/** Two seconds of quiet, then "hey first mate" in a synthetic voice (tests/fixtures/sound/README.md). */
+const PHRASE = fileURLToPath(new URL("../fixtures/sound/hey-first-mate-16k.wav", import.meta.url));
+
+/** A wall screen with no graphics card whose microphone hears the file once each time it opens. */
+const screenHearing = (pro: LaunchedApp, sound: string) =>
+  wallViewOf(pro, (options) =>
+    launchApp({
+      ...options,
+      env: { ...options.env, INFINITARY_GRAPHICS_CARD: "absent" },
+      voiceTranscript: WORDS,
+      args: [
+        `--use-file-for-fake-audio-capture=${sound}%noloop`,
+        // Chromium's audio process cannot open the file from inside its sandbox.
+        "--no-sandbox",
+      ],
+    }),
+  );
+
+const sentTo = async (pro: LaunchedApp) => {
+  const { rounds } = await pro.page.evaluate(() => window.infinitary.conversation.thread());
+  return rounds.filter((round) => round.kind === "message").map((round) => round.you);
+};
+
 async function home(): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-talk-home-");
   const db = openDatabase(dir);
@@ -43,28 +66,13 @@ test("Talk sends what was said in the wall view, unless cancelled, with no field
   try {
     const pro = await home();
     opened.push(pro);
-    const view = await wallViewOf(pro, (options) =>
-      launchApp({
-        ...options,
-        env: { ...options.env, INFINITARY_GRAPHICS_CARD: "absent" },
-        voiceTranscript: WORDS,
-        args: [
-          `--use-file-for-fake-audio-capture=${SPEECH}%noloop`,
-          // Chromium's audio process cannot open the file from inside its sandbox.
-          "--no-sandbox",
-        ],
-      }),
-    );
+    const view = await screenHearing(pro, SPEECH);
     opened.push(view);
     await sizeWindow(view, 1024, 600);
     await cardArrived(view.page);
 
     const talk = view.page.locator("[data-talk-button]");
     const words = view.page.locator("[data-talk-words]");
-    const sent = async () => {
-      const { rounds } = await pro.page.evaluate(() => window.infinitary.conversation.thread());
-      return rounds.filter((round) => round.kind === "message").map((round) => round.you);
-    };
 
     await expect(talk).toContainText(m.talkButton());
     // Nothing on this screen is typed into: no message box and no card reply,
@@ -96,8 +104,40 @@ test("Talk sends what was said in the wall view, unless cancelled, with no field
     await talk.click();
     await expect(words).toContainText(WORDS, { timeout: 20_000 });
     await expect(words).toHaveCount(0, { timeout: 10_000 });
-    await expect.poll(sent).toEqual([WORDS]);
+    await expect.poll(() => sentTo(pro)).toEqual([WORDS]);
     await expect(view.page.locator("[data-last-turn-slot]")).toContainText(WORDS);
+  } finally {
+    for (const app of opened.reverse()) await app.close();
+  }
+});
+
+/** The ask was to say “hey first mate” to that screen and then give instructions. */
+test("“hey first mate” starts Talk once the switch is on, and a mark shows the microphone is open", async () => {
+  const opened: LaunchedApp[] = [];
+  try {
+    const pro = await home();
+    opened.push(pro);
+    const view = await screenHearing(pro, PHRASE);
+    opened.push(view);
+    const mark = view.page.locator("[data-wake-mark]");
+    const listen = (heyFirstMate: boolean) =>
+      view.page.evaluate(async (on) => {
+        const { appearance } = await window.infinitary.settings.getPreferences();
+        await window.infinitary.settings.setAppearance({ ...appearance, heyFirstMate: on });
+      }, heyFirstMate);
+
+    // It starts off: no mark, so the microphone is not held open.
+    await expect(view.page.locator("[data-talk-button]")).toContainText(m.talkButton());
+    await expect(mark).toHaveCount(0);
+
+    await listen(true);
+    await expect(mark).toContainText(m.talkWakeListening());
+
+    // Nothing is tapped or typed from here: the phrase opens Talk, and the words go.
+    await expect(view.page.locator("[data-talk-words]")).toContainText(WORDS, { timeout: 30_000 });
+    await expect.poll(() => sentTo(pro), { timeout: 15_000 }).toContain(WORDS);
+    await listen(false);
+    await expect(mark).toHaveCount(0);
   } finally {
     for (const app of opened.reverse()) await app.close();
   }

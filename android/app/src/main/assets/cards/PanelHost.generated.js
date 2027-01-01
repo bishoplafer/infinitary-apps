@@ -138912,6 +138912,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Appearance`;
   }
+  function settingsAppearanceHeyFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستماع لعبارة «hey first mate»`;
+      case "de":
+        return `Auf „hey first mate“ hören`;
+      case "es":
+        return `Escuchar «hey first mate»`;
+      case "fr":
+        return `Écouter « hey first mate »`;
+      case "ja":
+        return `「hey first mate」を聞き取る`;
+      case "ko":
+        return `“hey first mate” 듣기`;
+      case "pl":
+        return `Nasłuchuj „hey first mate”`;
+      case "pt-BR":
+        return `Ouvir “hey first mate”`;
+      case "ru":
+        return `Слушать фразу «hey first mate»`;
+      case "vi":
+        return `Nghe câu “hey first mate”`;
+      case "zh-Hans":
+        return `听取“hey first mate”`;
+      case "zh-Hant":
+        return `聆聽「hey first mate」`;
+      case "en-XA":
+        return `[Ļîšţéñ ƒöŕ “ĥéý ƒîŕšţ ɱáţé” ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listen for “hey first mate”‬`;
+    }
+    return `Listen for “hey first mate”`;
+  }
+  function settingsAppearanceHeyFirstMateDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلها لتتحدث، كأنك نقرت «تحدّث». يستمع هذا الكمبيوتر للعبارة بنفسه، ولا يحفظ أو يرسل شيئًا مما يسمعه قبلها. يبيّن زر «تحدّث» متى يكون مستمعًا.`;
+      case "de":
+        return `Sag es, um zu sprechen, als hättest du auf Sprechen getippt. Dieser Computer hört selbst auf den Satz und speichert und sendet nichts, was er davor hört. Die Taste „Sprechen“ zeigt, wann er zuhört.`;
+      case "es":
+        return `Dilo para hablar, como si tocaras Hablar. Este ordenador escucha la frase por sí mismo y no guarda ni envía nada de lo que oye antes. El botón Hablar muestra cuándo está escuchando.`;
+      case "fr":
+        return `Dites-le pour parler, comme si vous aviez touché Parler. Cet ordinateur guette lui-même la phrase et n’enregistre ni n’envoie rien de ce qu’il entend avant elle. Le bouton Parler montre quand il écoute.`;
+      case "ja":
+        return `言うと、「話す」をタップしたのと同じように話せます。このコンピュータ自身がこのフレーズを聞き取り、その前に聞こえた音は保存も送信もしません。聞き取り中は「話す」ボタンに表示されます。`;
+      case "ko":
+        return `이 말을 하면 ‘말하기’를 누른 것처럼 말할 수 있습니다. 이 컴퓨터가 직접 이 말을 듣고, 그 전에 들은 소리는 저장하거나 보내지 않습니다. 듣고 있을 때는 ‘말하기’ 버튼에 표시됩니다.`;
+      case "pl":
+        return `Powiedz to, aby mówić, tak jakby dotknięto przycisku Mów. Ten komputer sam nasłuchuje tej frazy i niczego, co usłyszy przed nią, nie zapisuje ani nie wysyła. Przycisk Mów pokazuje, kiedy nasłuchuje.`;
+      case "pt-BR":
+        return `Diga para falar, como se você tivesse tocado em Falar. Este computador escuta a frase por conta própria e não salva nem envia nada do que ouve antes dela. O botão Falar mostra quando ele está ouvindo.`;
+      case "ru":
+        return `Произнесите её, чтобы говорить, как если бы вы нажали «Говорить». Этот компьютер сам распознаёт фразу и не сохраняет и не отправляет ничего из услышанного до неё. Кнопка «Говорить» показывает, когда он слушает.`;
+      case "vi":
+        return `Nói câu này để trò chuyện, như khi bạn chạm vào Nói. Máy tính này tự nghe câu đó, không lưu hay gửi đi bất cứ gì nghe được trước đó. Nút Nói cho biết khi nào máy đang nghe.`;
+      case "zh-Hans":
+        return `说出这句话即可开始说话，就像点按了“说话”一样。这台电脑自己听取这句话，之前听到的声音不会保存或发送。正在听时，“说话”按钮会显示出来。`;
+      case "zh-Hant":
+        return `說出這句話即可開始說話，就像點了「說話」一樣。這部電腦自行聆聽這句話，之前聽到的聲音不會儲存或傳送。聆聽中時，「說話」按鈕會顯示出來。`;
+      case "en-XA":
+        return `[Šáý îţ ţö ţáļķ, áš îƒ ýöû ĥáð ţáþþéð Ţáļķ. Ţĥîš çöɱþûţéŕ ļîšţéñš ƒöŕ ţĥé þĥŕášé îţšéļƒ áñð šáṽéš áñð šéñðš ñöţĥîñĝ îţ ĥéáŕš ƀéƒöŕé îţ. Ţĥé Ţáļķ ƀûţţöñ šĥöŵš ŵĥéñ îţ îš ļîšţéñîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say it to talk, as if you had tapped Talk. This computer listens for the phrase itself and saves and sends nothing it hears before it. The Talk button shows when it is listening.‬`;
+    }
+    return `Say it to talk, as if you had tapped Talk. This computer listens for the phrase itself and saves and sends nothing it hears before it. The Talk button shows when it is listening.`;
+  }
   function settingsAppearanceKeepMaximized() {
     switch (currentLanguage()) {
       case "ar":
@@ -244509,6 +244575,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sending in a moment`;
   }
+  function talkWakeListening() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أو قل «hey first mate»`;
+      case "de":
+        return `oder sag „hey first mate“`;
+      case "es":
+        return `o di «hey first mate»`;
+      case "fr":
+        return `ou dites « hey first mate »`;
+      case "ja":
+        return `または「hey first mate」と言う`;
+      case "ko":
+        return `또는 “hey first mate”라고 말하세요`;
+      case "pl":
+        return `lub powiedz „hey first mate”`;
+      case "pt-BR":
+        return `ou diga “hey first mate”`;
+      case "ru":
+        return `или скажите «hey first mate»`;
+      case "vi":
+        return `hoặc nói “hey first mate”`;
+      case "zh-Hans":
+        return `或说“hey first mate”`;
+      case "zh-Hant":
+        return `或說「hey first mate」`;
+      case "en-XA":
+        return `[öŕ šáý “ĥéý ƒîŕšţ ɱáţé” ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮or say “hey first mate”‬`;
+    }
+    return `or say “hey first mate”`;
+  }
   function talkWriting() {
     switch (currentLanguage()) {
       case "ar":
@@ -267648,6 +267747,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewLabelsShort,
     settingsAppearanceCrewNotGrouped,
     settingsAppearanceHeading,
+    settingsAppearanceHeyFirstMate,
+    settingsAppearanceHeyFirstMateDescription,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
     settingsAppearanceOwnLook,
@@ -270641,6 +270742,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     talkNotSent,
     talkSendAgain,
     talkSending,
+    talkWakeListening,
     talkWriting,
     taskBacklogCrewStopped,
     taskBacklogReviewStopped,
@@ -274790,6 +274892,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewLabelsShort": [],
     "settingsAppearanceCrewNotGrouped": [],
     "settingsAppearanceHeading": [],
+    "settingsAppearanceHeyFirstMate": [],
+    "settingsAppearanceHeyFirstMateDescription": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
@@ -277783,6 +277887,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "talkNotSent": [],
     "talkSendAgain": [],
     "talkSending": [],
+    "talkWakeListening": [],
     "talkWriting": [],
     "taskBacklogCrewStopped": ["until", "why"],
     "taskBacklogReviewStopped": ["review", "until", "why"],

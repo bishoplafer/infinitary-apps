@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "Kurztitel";
 "settingsAppearanceCrewNotGrouped" = "Crew-Animation nicht gruppiert";
 "settingsAppearanceHeading" = "Erscheinungsbild";
+"settingsAppearanceHeyFirstMate" = "Auf „hey first mate“ hören";
+"settingsAppearanceHeyFirstMateDescription" = "Sag es, um zu sprechen, als hättest du auf Sprechen getippt. Dieser Computer hört selbst auf den Satz und speichert und sendet nichts, was er davor hört. Die Taste „Sprechen“ zeigt, wann er zuhört.";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";
@@ -7713,6 +7715,7 @@
 "talkNotSent" = "Das wurde nicht gesendet";
 "talkSendAgain" = "Erneut senden";
 "talkSending" = "Wird gleich gesendet";
+"talkWakeListening" = "oder sag „hey first mate“";
 "talkWriting" = "Wird mitgeschrieben";
 "taskBacklogCrewStopped" = "Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$@. Sie wartet auf: %1$@. Ihre Arbeit bleibt erhalten.";
 "taskBacklogReviewStopped" = "Ihr Review %1$@ hat diese Aufgabe gestoppt und ins Backlog verschoben: %3$@. Sie wartet auf: %2$@. Ihre Arbeit bleibt erhalten.";

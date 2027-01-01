@@ -168,6 +168,8 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const wallView = useShellStore((s) => s.wallView);
   const setWallView = useShellStore((s) => s.setWallView);
+  const heyFirstMate = useShellStore((s) => s.heyFirstMate);
+  const setHeyFirstMate = useShellStore((s) => s.setHeyFirstMate);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -268,6 +270,21 @@ export function AppearanceTab() {
                 checked={wallView}
                 aria-label={m.settingsAppearanceWallView()}
                 onChange={setWallView}
+              />
+            }
+          />
+        )}
+        {isView(thisMac) && wallView && (
+          <SettingRow
+            id="hey-first-mate"
+            error={errorFor("heyFirstMate")}
+            title={m.settingsAppearanceHeyFirstMate()}
+            description={m.settingsAppearanceHeyFirstMateDescription()}
+            control={
+              <Switch
+                checked={heyFirstMate}
+                aria-label={m.settingsAppearanceHeyFirstMate()}
+                onChange={setHeyFirstMate}
               />
             }
           />

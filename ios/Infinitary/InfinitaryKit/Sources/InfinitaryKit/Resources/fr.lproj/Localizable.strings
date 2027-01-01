@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "Titre court";
 "settingsAppearanceCrewNotGrouped" = "Animation de l’équipage sans groupes";
 "settingsAppearanceHeading" = "Apparence";
+"settingsAppearanceHeyFirstMate" = "Écouter « hey first mate »";
+"settingsAppearanceHeyFirstMateDescription" = "Dites-le pour parler, comme si vous aviez touché Parler. Cet ordinateur guette lui-même la phrase et n’enregistre ni n’envoie rien de ce qu’il entend avant elle. Le bouton Parler montre quand il écoute.";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
 "settingsAppearanceOwnLook" = "Réglé sur %2$@ seulement. %1$@ garde le sien.";
@@ -7713,6 +7715,7 @@
 "talkNotSent" = "Cela n’a pas été envoyé";
 "talkSendAgain" = "Renvoyer";
 "talkSending" = "Envoi dans un instant";
+"talkWakeListening" = "ou dites « hey first mate »";
 "talkWriting" = "Transcription en cours";
 "taskBacklogCrewStopped" = "Son équipier a arrêté cette tâche et l’a déplacée dans Réserve : %2$@. Elle attend : %1$@. Son travail est conservé.";
 "taskBacklogReviewStopped" = "Sa revue %1$@ a arrêté cette tâche et l’a déplacée dans Réserve : %3$@. Elle attend : %2$@. Son travail est conservé.";

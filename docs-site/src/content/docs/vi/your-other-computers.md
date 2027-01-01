@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "ff36fb94b637393c"
+    "dad8f6091f02e2b2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -126,6 +126,7 @@ Một máy tính chỉ điều khiển thuyền phó của bạn có thể hiệ
 Nút **Nói** nằm ở chỗ của ô tin nhắn: chạm vào, nói điều bạn muốn rồi ngừng một chút.
 Lời bạn nói hiện trong 3 giây kèm nút **Hủy**, rồi được gửi đến thuyền phó của bạn. Ở đó các thẻ không có ô trả lời, và các nút chuyển giữa các thẻ nằm cạnh **Nói**.
 Trên máy tính không có card đồ họa, Nói hiểu tiếng Anh, dùng một mô hình giọng nói khoảng 660 MB chỉ tải xuống một lần.
+Bật **Nghe câu “hey first mate”** trong Cài đặt → Giao diện để nói câu này thay vì chạm **Nói**. Máy tính hiển thị chế độ xem treo tường tự nhận ra câu đó, không lưu và không gửi bất cứ gì nghe được trước đó; nút **Nói** cho biết khi nào máy đang nghe.
 Bật trong Cài đặt → Giao diện → Chế độ xem treo tường, hoặc tham gia bằng `infinitary join --wall`, lệnh đọc một liên kết từ đầu vào chuẩn. Thêm `--size=90` để màn hình nhỏ bắt đầu với kích thước nhỏ hơn.
 Chế độ xem này gọi mỗi tài khoản Claude bằng email dùng để đăng nhập, nên bất kỳ ai nhìn thấy màn hình đều có thể đọc email đó.
 Tắt ở cùng chỗ để quay lại cửa sổ thông thường.

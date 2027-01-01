@@ -620,6 +620,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
       "window",
       "How this window is laid out, for a screen on a wall; it changes no card and no work",
     ],
+    heyFirstMate: [
+      "window",
+      "Whether this computer's microphone listens for the wake phrase; only the person at it turns that on",
+    ],
     cardView: [
       "window",
       "Captain-only card presentation: the stack or the list, picked by the switch beside the pager or its key; it changes no card",
@@ -959,6 +963,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:voice:listen": [
     "window",
     "A piece of a Talk recording, to hear where it ends, held in memory only",
+  ],
+  "inf:voice:wake": [
+    "window",
+    "A piece of what this computer's microphone hears, to catch the wake phrase, held in memory only",
   ],
   "inf:frames:mount": [
     "window",

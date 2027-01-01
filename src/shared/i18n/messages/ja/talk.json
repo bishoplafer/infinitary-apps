@@ -7,5 +7,6 @@
   "talkNotSent": "送信できませんでした",
   "talkSendAgain": "もう一度送る",
   "talkSending": "まもなく送信します",
+  "talkWakeListening": "または「hey first mate」と言う",
   "talkWriting": "文字に起こしています"
 }

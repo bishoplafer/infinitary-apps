@@ -245,6 +245,12 @@ export const appearanceSchema = z.strictObject({
    */
   wallView: z.boolean().optional(),
   /**
+   * Whether the wall view listens for “hey first mate” on this computer
+   * (docs/view.md, "The wake phrase"). Missing means off, and like `wallView`
+   * only a view's own look carries it.
+   */
+  heyFirstMate: z.boolean().optional(),
+  /**
    * Whether the ambient music plays in this window (docs/ambient-music.md);
    * missing means off, as on a fresh install. The core keeps it and
    * `ambientVolume` in a row of their own, so an older build never meets them.

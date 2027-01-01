@@ -5416,6 +5416,8 @@
     <string name="settingsAppearanceCrewLabelsShort">短いタイトル</string>
     <string name="settingsAppearanceCrewNotGrouped">乗組員のアニメーションをまとめないようにしました</string>
     <string name="settingsAppearanceHeading">外観</string>
+    <string name="settingsAppearanceHeyFirstMate">「hey first mate」を聞き取る</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">言うと、「話す」をタップしたのと同じように話せます。このコンピュータ自身がこのフレーズを聞き取り、その前に聞こえた音は保存も送信もしません。聞き取り中は「話す」ボタンに表示されます。</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>
@@ -8541,6 +8543,7 @@
     <string name="talkNotSent">送信できませんでした</string>
     <string name="talkSendAgain">もう一度送る</string>
     <string name="talkSending">まもなく送信します</string>
+    <string name="talkWakeListening">または「hey first mate」と言う</string>
     <string name="talkWriting">文字に起こしています</string>
     <string name="taskBacklogCrewStopped">担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$s。待っているもの: %1$s。作業は保持されます。</string>
     <string name="taskBacklogReviewStopped">レビュー %1$s がこのタスクを停止し、バックログに移動しました: %3$s。待っているもの: %2$s。作業は保持されます。</string>

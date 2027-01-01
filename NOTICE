@@ -33,6 +33,14 @@ commit 6478567951ae5c9979ad7b234185b5515f4be7a1), Copyright (c) 2020-present
 Silero Team, licensed under the MIT License. Its license text ships beside the
 model under Contents/Resources/silero-vad/LICENSE.
 
+This product bundles Google's speech_embedding model
+(https://www.kaggle.com/models/google/speech-embedding), converted to ONNX,
+licensed under the Apache License, Version 2.0; its license text ships beside
+the model under Contents/Resources/wake-word/LICENSE. The “hey first mate”
+classifier beside it is Infinitary's own, trained on synthetic voices and
+public audio data sets, whose names and licenses are listed in
+Contents/Resources/wake-word/README.md.
+
 This product's Linux packages include sherpa-onnx
 (https://github.com/k2-fsa/sherpa-onnx), the sherpa-onnx-node package and its
 Linux library at version 2.0.4, by the next-gen Kaldi team, licensed under the Apache License, Version 2.0, whose text

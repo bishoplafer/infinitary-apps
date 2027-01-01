@@ -6,17 +6,26 @@ import { RecordingPieces } from "./recordingPieces";
 // One silent audio context per window session. No speaker device query at each start.
 let captureContext: Promise<AudioContext> | null = null;
 function getCaptureContext(): Promise<AudioContext> {
-  if (captureContext) return captureContext;
-  const ctx = new AudioContext({ sinkId: { type: "none" } } as AudioContextOptions);
-  captureContext = ctx.audioWorklet
-    .addModule(captureWorkletUrl)
-    .then(() => ctx)
-    .catch((error) => {
-      captureContext = null;
-      void ctx.close().catch(() => {});
-      throw error;
-    });
+  captureContext ??= openCaptureContext().catch((error) => {
+    captureContext = null;
+    throw error;
+  });
   return captureContext;
+}
+
+/** A context that plays to no speaker, with the capture processor loaded. */
+export async function openCaptureContext(sampleRate?: number): Promise<AudioContext> {
+  const ctx = new AudioContext({
+    sinkId: { type: "none" },
+    ...(sampleRate ? { sampleRate } : {}),
+  } as AudioContextOptions);
+  try {
+    await ctx.audioWorklet.addModule(captureWorkletUrl);
+  } catch (error) {
+    void ctx.close().catch(() => {});
+    throw error;
+  }
+  return ctx;
 }
 
 /**

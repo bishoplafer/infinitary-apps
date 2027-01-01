@@ -5000,6 +5000,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceCrewLabelsShort`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsShort", []) }
     public static func `settingsAppearanceCrewNotGrouped`() -> String { PhoneWords.format("settingsAppearanceCrewNotGrouped", []) }
     public static func `settingsAppearanceHeading`() -> String { PhoneWords.format("settingsAppearanceHeading", []) }
+    public static func `settingsAppearanceHeyFirstMate`() -> String { PhoneWords.format("settingsAppearanceHeyFirstMate", []) }
+    public static func `settingsAppearanceHeyFirstMateDescription`() -> String { PhoneWords.format("settingsAppearanceHeyFirstMateDescription", []) }
     public static func `settingsAppearanceKeepMaximized`() -> String { PhoneWords.format("settingsAppearanceKeepMaximized", []) }
     public static func `settingsAppearanceKeepMaximizedDescription`() -> String { PhoneWords.format("settingsAppearanceKeepMaximizedDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
@@ -7993,6 +7995,7 @@ public enum PhoneMessages {
     public static func `talkNotSent`() -> String { PhoneWords.format("talkNotSent", []) }
     public static func `talkSendAgain`() -> String { PhoneWords.format("talkSendAgain", []) }
     public static func `talkSending`() -> String { PhoneWords.format("talkSending", []) }
+    public static func `talkWakeListening`() -> String { PhoneWords.format("talkWakeListening", []) }
     public static func `talkWriting`() -> String { PhoneWords.format("talkWriting", []) }
     public static func `taskBacklogCrewStopped`(`until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogCrewStopped", [`until`, `why`]) }
     public static func `taskBacklogReviewStopped`(`review`: String, `until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogReviewStopped", [`review`, `until`, `why`]) }
@@ -13541,6 +13544,8 @@ extension PhoneWords {
         "settingsAppearanceCrewLabelsShort": [],
         "settingsAppearanceCrewNotGrouped": [],
         "settingsAppearanceHeading": [],
+        "settingsAppearanceHeyFirstMate": [],
+        "settingsAppearanceHeyFirstMateDescription": [],
         "settingsAppearanceKeepMaximized": [],
         "settingsAppearanceKeepMaximizedDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],
@@ -16534,6 +16539,7 @@ extension PhoneWords {
         "talkNotSent": [],
         "talkSendAgain": [],
         "talkSending": [],
+        "talkWakeListening": [],
         "talkWriting": [],
         "taskBacklogCrewStopped": ["until", "why"],
         "taskBacklogReviewStopped": ["review", "until", "why"],

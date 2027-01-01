@@ -69,7 +69,9 @@ export type AppearanceSlice = {
   sideBySideViews: boolean;
   /** Whether a window that controls another's first mate draws the wall view (docs/view.md, "The wall view"). */
   wallView: boolean;
+  heyFirstMate: boolean;
   setWallView: (on: boolean) => void;
+  setHeyFirstMate: (on: boolean) => void;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
@@ -150,6 +152,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     wallView: appearance.wallView ?? false,
+    heyFirstMate: appearance.heyFirstMate ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -244,6 +247,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
         wallView: s.wallView,
+        heyFirstMate: s.heyFirstMate,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -275,6 +279,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     cardView: "stack",
     sideBySideViews: true,
     wallView: false,
+    heyFirstMate: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,
@@ -370,6 +375,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setWallView: (wallView) => {
       set({ wallView });
       saveAppearance("wallView", { wallView });
+    },
+    setHeyFirstMate: (heyFirstMate) => {
+      set({ heyFirstMate });
+      saveAppearance("heyFirstMate", { heyFirstMate });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

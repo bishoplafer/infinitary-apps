@@ -5625,6 +5625,8 @@
     <string name="settingsAppearanceCrewLabelsShort">Kurztitel</string>
     <string name="settingsAppearanceCrewNotGrouped">Crew-Animation nicht gruppiert</string>
     <string name="settingsAppearanceHeading">Erscheinungsbild</string>
+    <string name="settingsAppearanceHeyFirstMate">Auf „hey first mate“ hören</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">Sag es, um zu sprechen, als hättest du auf Sprechen getippt. Dieser Computer hört selbst auf den Satz und speichert und sendet nichts, was er davor hört. Die Taste „Sprechen“ zeigt, wann er zuhört.</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>
@@ -8816,6 +8818,7 @@
     <string name="talkNotSent">Das wurde nicht gesendet</string>
     <string name="talkSendAgain">Erneut senden</string>
     <string name="talkSending">Wird gleich gesendet</string>
+    <string name="talkWakeListening">oder sag „hey first mate“</string>
     <string name="talkWriting">Wird mitgeschrieben</string>
     <string name="taskBacklogCrewStopped">Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$s. Sie wartet auf: %1$s. Ihre Arbeit bleibt erhalten.</string>
     <string name="taskBacklogReviewStopped">Ihr Review %1$s hat diese Aufgabe gestoppt und ins Backlog verschoben: %3$s. Sie wartet auf: %2$s. Ihre Arbeit bleibt erhalten.</string>
