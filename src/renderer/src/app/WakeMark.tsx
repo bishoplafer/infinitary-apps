@@ -12,15 +12,24 @@ export function WakeMark({ words, style }: { words: string; style?: React.CSSPro
         display: "inline-flex",
         alignItems: "center",
         gap: "var(--space-2)",
+        // The dot stays when the words have to give way.
+        minWidth: 8,
+        whiteSpace: "nowrap",
         fontSize: "var(--text-sm)",
         ...style,
       }}
     >
       <span
         aria-hidden="true"
-        style={{ width: 8, height: 8, borderRadius: "50%", background: "currentColor" }}
+        style={{
+          width: 8,
+          height: 8,
+          flexShrink: 0,
+          borderRadius: "50%",
+          background: "currentColor",
+        }}
       />
-      {words}
+      <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{words}</span>
     </span>
   );
 }

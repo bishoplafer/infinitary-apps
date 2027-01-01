@@ -270,6 +270,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <FirstMateLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
         {view !== "settings" && <WorkSetupLine style={noDrag} />}
+        {/* Here, not among the buttons: this part stops short of the project pill. */}
+        <CoveredWake />
       </div>
       {/* The project pill, centred: focus the window on one project (docs/project-focus.md). */}
       {view !== "settings" && <ProjectFocusControl room={room} />}
@@ -284,7 +286,6 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
-        <CoveredWake />
         {view !== "settings" && <AmbientSoundControl />}
         {view !== "settings" && (
           <IconButton

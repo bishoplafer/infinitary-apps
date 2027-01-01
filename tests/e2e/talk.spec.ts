@@ -8,6 +8,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardArrived } from "./cardArrival";
 import { type LaunchedApp, launchApp } from "./launch";
+import { seedProject } from "./projectSeed";
 import { sizeWindow, wallViewOf } from "./wallViewScreen";
 import { pressWindowKey } from "./windowKeys";
 
@@ -51,9 +52,21 @@ const sentTo = async (pro: LaunchedApp) => {
   return rounds.filter((round) => round.kind === "message").map((round) => round.you);
 };
 
-async function home(): Promise<LaunchedApp> {
+async function home(projects: readonly string[] = []): Promise<LaunchedApp> {
   const dir = scratchDir("infinitary-talk-home-");
   const db = openDatabase(dir);
+  for (const name of projects)
+    seedProject(db, {
+      id: `repo-${name}`,
+      path: scratchDir(`infinitary-talk-${name}-`),
+      name,
+      setupKind: "clone",
+      origin: null,
+      runsOn: null,
+      delivery: "local-only",
+      addedAt: Date.now(),
+      key: name.slice(0, 3).toUpperCase(),
+    });
   new CardStore(db).upsert({
     id: "flaky",
     author: "firstmate",
@@ -201,7 +214,8 @@ const audioUnder = (dir: string) =>
 test("“hey first mate” starts Talk once the switch is on, and a mark shows the microphone is open", async () => {
   const opened: LaunchedApp[] = [];
   try {
-    const pro = await home();
+    // Two projects put the project pill in the middle of the top bar.
+    const pro = await home(["harbour", "lighthouse"]);
     opened.push(pro);
     const heardFile = join(scratchDir("infinitary-talk-heard-"), "heard.f32");
     const view = await screenHearing(pro, SPEECH, heardFile);
@@ -252,6 +266,12 @@ test("“hey first mate” starts Talk once the switch is on, and a mark shows t
     await view.page.locator('[data-card-size-toggle="maximize"]').click();
     await expect(barMark).toContainText(m.talkWakeCovered());
     await expect(button).toBeHidden();
+    const pill = await view.page
+      .locator('[data-topbar] [data-project-focus="closed"]')
+      .boundingBox();
+    const covered = await barMark.boundingBox();
+    if (!pill || !covered) throw new Error("the top bar shows no project pill or no mark");
+    expect(covered.x + covered.width).toBeLessThanOrEqual(pill.x);
 
     // Nothing is tapped or typed from here: the phrase opens Talk, brings the
     // card back so the words and Cancel show, and the sentence said in the same
