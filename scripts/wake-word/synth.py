@@ -20,7 +20,7 @@ def init():
     ort.InferenceSession = one
     from piper import PiperVoice, SynthesisConfig
     from kokoro_onnx import Kokoro
-    g = (PiperVoice.load(T + "/dl/piper/en_US-libritts_r-medium.onnx"), SynthesisConfig,
+    g = (PiperVoice.load(T + "/dl/piper/en_US-libritts-high.onnx"), SynthesisConfig,
          Kokoro(T + "/dl/kokoro/kokoro-v1.0.onnx", T + "/dl/kokoro/voices-v1.0.bin"))
 def save(path, a, rate):
     a = resample_poly(a, 16000, rate).astype(np.float32)

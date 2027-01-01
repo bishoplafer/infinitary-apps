@@ -12,7 +12,7 @@ No recording of a person using the app was used.
 
 | Data | Used for | Licence |
 | --- | --- | --- |
-| Speech from [Piper](https://github.com/OHF-Voice/piper1-gpl)'s `en_US-libritts_r-medium` voice | the phrase and its near phrases | voice trained on [LibriTTS-R](https://www.openslr.org/141/), CC BY 4.0; its model card says it was fine-tuned from Piper's `lessac` voice, whose recordings carry a research-only licence |
+| Speech from [Piper](https://github.com/OHF-Voice/piper1-gpl)'s `en_US-libritts-high` voice | the phrase and its near phrases | voice trained from scratch on [LibriTTS](https://www.openslr.org/60/) `train-clean-360`, CC BY 4.0, as its model card says |
 | Speech from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | the phrase and its near phrases | Apache-2.0 |
 | [LibriSpeech](https://www.openslr.org/12/) `train-clean-100` and `dev-clean` | talk that is not the phrase; `dev-clean` only for scoring | CC BY 4.0 |
 | [MUSAN](https://www.openslr.org/17/) noise and speech | background sound | Creative Commons and US public domain, listed file by file in the corpus |
@@ -27,9 +27,9 @@ The Piper and Kokoro programs make the voices only and are not shipped.
 
 Scored on synthetic voices and recordings that training never saw, at a score of 0.5 twice in a row, which `wakeEar.ts` uses:
 
-- 98.5% of held-out phrases heard, each spoken into simulated rooms with noise.
+- 98.7% of held-out phrases heard, each spoken into simulated rooms with noise.
 - No false wake in 3.9 hours of LibriSpeech `dev-clean` or 7.7 hours of held-out MUSAN noise, music and speech.
-- 3.3% of held-out near phrases, such as "hey first", pass that score in at least one window.
+- 3.9% of held-out near phrases, such as "hey first", pass that score in at least one window.
 
 These are simulations. A person's own voice, a real room and a real microphone are measured on the device.
 
