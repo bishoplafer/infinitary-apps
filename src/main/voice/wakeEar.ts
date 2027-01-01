@@ -39,7 +39,10 @@ type Runtime = {
 
 /** The loaded models, which give each stretch of listening a reader of its own. */
 export type WakeModel = {
-  /** Reads pieces of 16 kHz audio in order; `score` is the highest chance of the phrase so far. */
+  /**
+   * Reads pieces of 16 kHz audio in order. `score` is this piece's highest chance
+   * of the phrase, which a listening check on a device writes beside a detection.
+   */
   listener(): (audio: Float32Array) => Promise<{ heard: boolean; score: number }>;
 };
 
@@ -97,8 +100,11 @@ function listenerOn(runtime: Runtime, embedding: Session, classifier: Session) {
 }
 
 export type WakeEar = {
-  /** Whether this piece ends the phrase; `first` marks a new stretch of listening. */
-  heard(audio: Float32Array, first: boolean): Promise<boolean>;
+  /**
+   * Whether this piece ends the phrase; `first` marks a new stretch of listening.
+   * Null where the model cannot load, which asking again does not change.
+   */
+  heard(audio: Float32Array, first: boolean): Promise<boolean | null>;
 };
 
 export function createWakeEar(load: () => Promise<WakeModel | undefined>): WakeEar {
@@ -110,7 +116,7 @@ export function createWakeEar(load: () => Promise<WakeModel | undefined>): WakeE
   const read = async (audio: Float32Array, first: boolean) => {
     model ??= load();
     if (first || !listener) listener = (await model)?.listener() ?? null;
-    if (!listener) throw new Error("the wake model did not load");
+    if (!listener) return null;
     return (await listener(audio)).heard;
   };
 

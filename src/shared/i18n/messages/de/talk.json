@@ -7,6 +7,7 @@
   "talkNotSent": "Das wurde nicht gesendet",
   "talkSendAgain": "Erneut senden",
   "talkSending": "Wird gleich gesendet",
+  "talkWakeCovered": "Wartet auf „hey first mate“",
   "talkWakeListening": "oder sag „hey first mate“",
   "talkWriting": "Wird mitgeschrieben"
 }

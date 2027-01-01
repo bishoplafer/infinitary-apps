@@ -7717,6 +7717,7 @@
 "talkNotSent" = "보내지 못했습니다";
 "talkSendAgain" = "다시 보내기";
 "talkSending" = "곧 보냅니다";
+"talkWakeCovered" = "“hey first mate”를 듣고 있어요";
 "talkWakeListening" = "또는 “hey first mate”라고 말하세요";
 "talkWriting" = "받아쓰는 중";
 "taskBacklogCrewStopped" = "담당 선원이 이 작업을 중지하고 백로그로 옮겼어요: %2$@. 기다리는 것: %1$@. 작업 내용은 그대로예요.";

@@ -8543,6 +8543,7 @@
     <string name="talkNotSent">보내지 못했습니다</string>
     <string name="talkSendAgain">다시 보내기</string>
     <string name="talkSending">곧 보냅니다</string>
+    <string name="talkWakeCovered">“hey first mate”를 듣고 있어요</string>
     <string name="talkWakeListening">또는 “hey first mate”라고 말하세요</string>
     <string name="talkWriting">받아쓰는 중</string>
     <string name="taskBacklogCrewStopped">담당 선원이 이 작업을 중지하고 백로그로 옮겼어요: %2$s. 기다리는 것: %1$s. 작업 내용은 그대로예요.</string>

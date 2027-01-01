@@ -7715,6 +7715,7 @@
 "talkNotSent" = "送信できませんでした";
 "talkSendAgain" = "もう一度送る";
 "talkSending" = "まもなく送信します";
+"talkWakeCovered" = "「hey first mate」を待っています";
 "talkWakeListening" = "または「hey first mate」と言う";
 "talkWriting" = "文字に起こしています";
 "taskBacklogCrewStopped" = "担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$@。待っているもの: %1$@。作業は保持されます。";

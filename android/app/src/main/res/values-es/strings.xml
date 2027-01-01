@@ -9093,6 +9093,7 @@
     <string name="talkNotSent">No se envió</string>
     <string name="talkSendAgain">Enviar de nuevo</string>
     <string name="talkSending">Se enviará en un momento</string>
+    <string name="talkWakeCovered">Escuchando «hey first mate»</string>
     <string name="talkWakeListening">o di «hey first mate»</string>
     <string name="talkWriting">Transcribiendo</string>
     <string name="taskBacklogCrewStopped">Su tripulante detuvo esta tarea y la movió a Pendientes: %2$s. Espera a: %1$s. Su trabajo se conserva.</string>

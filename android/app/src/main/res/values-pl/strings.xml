@@ -9368,6 +9368,7 @@
     <string name="talkNotSent">Nie udało się wysłać</string>
     <string name="talkSendAgain">Wyślij ponownie</string>
     <string name="talkSending">Za chwilę wyślę</string>
+    <string name="talkWakeCovered">Nasłuchuje „hey first mate”</string>
     <string name="talkWakeListening">lub powiedz „hey first mate”</string>
     <string name="talkWriting">Spisuję</string>
     <string name="taskBacklogCrewStopped">Członek załogi zatrzymał to zadanie i przeniósł je do backlogu: %2$s. Czeka na: %1$s. Jego praca jest zachowana.</string>

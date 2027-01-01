@@ -7715,6 +7715,7 @@
 "talkNotSent" = "Не отправлено";
 "talkSendAgain" = "Отправить снова";
 "talkSending" = "Сейчас отправлю";
+"talkWakeCovered" = "Ждёт «hey first mate»";
 "talkWakeListening" = "или скажите «hey first mate»";
 "talkWriting" = "Записываю слова";
 "taskBacklogCrewStopped" = "Член экипажа остановил эту задачу и перенёс её в бэклог: %2$@. Она ждёт, пока %1$@. Её работа сохранена.";

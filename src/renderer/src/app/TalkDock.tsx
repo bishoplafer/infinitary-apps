@@ -9,6 +9,7 @@ import { useShellStore } from "./store";
 import { useTalkPagerSlot } from "./talkPagerSlot";
 import { useMessageBoxCall } from "./useCallFace";
 import { useWakePhrase } from "./useWakePhrase";
+import { WakeMark } from "./WakeMark";
 
 /**
  * Whether no microphone is connected, kept true to what is plugged in. Names
@@ -216,28 +217,7 @@ export function TalkDock({
             }}
           >
             {recording ? m.talkListening() : transcribing ? m.talkWriting() : m.talkButton()}
-            {listeningForPhrase && (
-              <span
-                data-wake-mark=""
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "var(--space-2)",
-                  fontSize: "var(--text-sm)",
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: "50%",
-                    background: "currentColor",
-                  }}
-                />
-                {m.talkWakeListening()}
-              </span>
-            )}
+            {listeningForPhrase && <WakeMark words={m.talkWakeListening()} />}
           </Button>
         )}
         {!call.face && call.onCall && <CallButton onCall={call.onCall} keys={call.keys} />}

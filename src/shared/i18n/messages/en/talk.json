@@ -7,6 +7,7 @@
   "talkNotSent": "That did not send",
   "talkSendAgain": "Send again",
   "talkSending": "Sending in a moment",
+  "talkWakeCovered": "Listening for “hey first mate”",
   "talkWakeListening": "or say “hey first mate”",
   "talkWriting": "Writing it down"
 }

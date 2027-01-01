@@ -226,6 +226,8 @@ export type LaunchOptions = {
    * default, as the app's own helper answers without its weights.
    */
   voiceTranscript?: string;
+  /** Where that stand-in appends the samples it is given (`writeVoiceHelperStandIn`). */
+  voiceHeardFile?: string;
   /**
    * Run the app's own voice helper and this computer's speech library in
    * place of the stand-in, for a check with the real model on disk: what the
@@ -745,7 +747,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       ...(options.useAppVoiceHelper
         ? {}
         : {
-            INFINITARY_VOICE_HELPER_ENTRY: writeVoiceHelperStandIn(options.voiceTranscript ?? ""),
+            INFINITARY_VOICE_HELPER_ENTRY: writeVoiceHelperStandIn(
+              options.voiceTranscript ?? "",
+              options.voiceHeardFile,
+            ),
           }),
       // The Claude transport runs the client the MACHINE has installed (F14),
       // and a developer's real one must never be spawned by a test. Every

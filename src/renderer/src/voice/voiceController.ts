@@ -1,5 +1,5 @@
 import { clearLiveVoiceLevel, setLiveVoiceLevel } from "./liveVoiceLevel";
-import { MicRecorder } from "./micRecorder";
+import { MicRecorder, type OpenMic } from "./micRecorder";
 import type { PcmClip } from "./pcm.worker";
 import { isLikelyHallucination, VOICE_SAMPLE_RATE } from "./voiceInput";
 import { transcribeAudio, warmUpWhisper } from "./whisperClient";
@@ -35,8 +35,8 @@ class VoiceController {
   /** The recording's pieces, transcribed one after another so their words keep their order; null before the first. */
   private pieces: Promise<void> | null = null;
 
-  /** Opens the mic and begins capturing; writes live RMS to liveVoiceLevel. */
-  async start(listening: Listening): Promise<void> {
+  /** Opens the mic, or takes `open` over, and begins capturing; writes live RMS to liveVoiceLevel. */
+  async start(listening: Listening, open?: OpenMic): Promise<void> {
     const token = ++this.sessionToken;
     const recording = ++this.recordingToken;
     this.pieces = null;
@@ -47,7 +47,7 @@ class VoiceController {
       const earlier = this.pieces ?? Promise.resolve();
       this.pieces = earlier.then(() => this.transcribePiece(clip, recording, listening));
     };
-    const analyser = await recorder.start();
+    const analyser = await recorder.start(open);
     if (token !== this.sessionToken) {
       recorder.stop();
       return;

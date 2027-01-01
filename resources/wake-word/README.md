@@ -37,5 +37,13 @@ These are simulations. A person's own voice, a real room and a real microphone a
 
 The scripts are in `scripts/wake-word/`.
 They take one working folder, `$T`, holding the downloads in `$T/dl/` under the paths the scripts name, and write to `$T/work/`.
-Run `convert.py` from `$T/work` with TensorFlow, `synth.py $T` with `piper-tts` 1.9 and `kokoro-onnx` 0.7, then `features.py $T` with `onnxruntime`, then `train.py $T` with PyTorch 2.16.
+Run `convert.py` from `$T/work` with TensorFlow 2.15, which writes the embedding model frozen as `frozen.pb` and its input and output names as `io.txt`.
+Turn that into the ONNX model the next scripts read, with `tf2onnx` 1.16.1, `onnx` 1.16.2 and `setuptools` below 70 on Python 3.11:
+
+```sh
+cd "$T/work" && read X Y < io.txt
+python -m tf2onnx.convert --graphdef frozen.pb --inputs "$X" --outputs "$Y" --opset 17 --output embedding.onnx
+```
+
+Then run `synth.py $T` with `piper-tts` 1.9 and `kokoro-onnx` 0.7, `features.py $T` with `onnxruntime`, and `train.py $T` with PyTorch 2.16.
 Every tenth synthetic voice is never trained on; those score the model.

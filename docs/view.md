@@ -459,15 +459,19 @@ With the wall view on and its switch on, saying “hey first mate” does what a
 - **Who listens.**
   The computer showing the wall view, on its processor, never the first mate's.
   The window captures the microphone with the browser's echo, noise and gain processing off and hands the main process 100 ms pieces (`src/renderer/src/voice/wakeListener.ts`, `inf:voice:wake`), which reads them with the models in `resources/wake-word` on ONNX Runtime, one thread each (`src/main/voice/wakeEar.ts`).
+- **One breath.**
+  The sentence can follow the phrase with no wait: Talk takes over the microphone the phrase was heard on, which never closes between the two, and records from the end of the phrase.
+  So a recording the phrase starts hears the microphone as the listener opened it, without the browser's clean-up, where a press of Talk turns it on.
 - **Nothing kept.**
   Audio heard while waiting for the phrase is held in memory only, the last two seconds of it, and is never written, logged or sent off the computer (D-13).
   The words said after it are a Talk recording like any other.
 - **When it listens.**
-  Only while a press of Talk would start a recording: it lets go of the microphone while Talk records, words are being written down or checked, a call is on, the input is held or no microphone is connected, and takes it again after.
+  Only while a press of Talk would start a recording: it hands the microphone to the Talk recording it starts, and lets go of it while Talk records, words are being written down or checked, a call is on, the input is held or no microphone is connected, and takes it again after.
   If the microphone goes away or cannot be opened, it tries again every 5 seconds.
-  Where `onnxruntime-node` cannot load, as on an Intel Mac, the phrase is not heard and Talk is pressed instead.
+  Where the wake model cannot load, as on an Intel Mac, which has no ONNX Runtime, no microphone is opened, no mark shows and Talk is pressed instead.
 - **The mark.**
   While the microphone is open for the phrase, the Talk button carries a dot and “or say “hey first mate””, so a screen that is listening always shows it.
+  While a maximized card covers the button, the top bar carries the dot and “Listening for “hey first mate”” instead, and hearing the phrase returns the card to its usual size, so the words and Cancel show.
 - **Which microphone.**
   The computer's default input, as Talk uses.
 

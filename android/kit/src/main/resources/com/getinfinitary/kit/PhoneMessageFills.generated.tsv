@@ -7989,6 +7989,7 @@ talkNoMicrophone
 talkNotSent		
 talkSendAgain		
 talkSending		
+talkWakeCovered		
 talkWakeListening		
 talkWriting		
 taskBacklogCrewStopped	until,why	

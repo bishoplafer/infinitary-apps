@@ -7715,6 +7715,7 @@
 "talkNotSent" = "لم يُرسل";
 "talkSendAgain" = "أرسل مجددًا";
 "talkSending" = "سيُرسل بعد لحظة";
+"talkWakeCovered" = "يستمع لعبارة «hey first mate»";
 "talkWakeListening" = "أو قل «hey first mate»";
 "talkWriting" = "جارٍ تدوين كلامك";
 "taskBacklogCrewStopped" = "أوقف فرد الطاقم هذه المهمة ونقلها إلى المهام المؤجلة: %2$@. تنتظر: %1$@. عملها محفوظ.";

@@ -7715,6 +7715,7 @@
 "talkNotSent" = "沒有傳送成功";
 "talkSendAgain" = "重新傳送";
 "talkSending" = "即將傳送";
+"talkWakeCovered" = "正在聆聽「hey first mate」";
 "talkWakeListening" = "或說「hey first mate」";
 "talkWriting" = "正在轉成文字";
 "taskBacklogCrewStopped" = "它的船員停止了這個任務並移到待辦清單：%2$@。它在等待：%1$@。工作會保留。";

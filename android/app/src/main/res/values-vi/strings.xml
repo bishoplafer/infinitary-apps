@@ -8543,6 +8543,7 @@
     <string name="talkNotSent">Chưa gửi được</string>
     <string name="talkSendAgain">Gửi lại</string>
     <string name="talkSending">Sắp gửi</string>
+    <string name="talkWakeCovered">Đang chờ nghe “hey first mate”</string>
     <string name="talkWakeListening">hoặc nói “hey first mate”</string>
     <string name="talkWriting">Đang chép lại</string>
     <string name="taskBacklogCrewStopped">Thủy thủ của tác vụ đã dừng tác vụ này và chuyển về Kho chờ: %2$s. Đang chờ: %1$s. Công việc vẫn được giữ lại.</string>

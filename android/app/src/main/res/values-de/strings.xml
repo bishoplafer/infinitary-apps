@@ -8818,6 +8818,7 @@
     <string name="talkNotSent">Das wurde nicht gesendet</string>
     <string name="talkSendAgain">Erneut senden</string>
     <string name="talkSending">Wird gleich gesendet</string>
+    <string name="talkWakeCovered">Wartet auf „hey first mate“</string>
     <string name="talkWakeListening">oder sag „hey first mate“</string>
     <string name="talkWriting">Wird mitgeschrieben</string>
     <string name="taskBacklogCrewStopped">Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$s. Sie wartet auf: %1$s. Ihre Arbeit bleibt erhalten.</string>

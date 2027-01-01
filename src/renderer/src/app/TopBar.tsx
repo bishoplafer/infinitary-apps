@@ -14,6 +14,7 @@ import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
 import type { ShellView } from "./store";
 import { UpdateIndicator } from "./UpdateIndicator";
+import { CoveredWake } from "./WakeMark";
 import { WorkSetupLine } from "./WorkSetupNotice";
 import { WrappedDoor } from "./WrappedDoor";
 
@@ -283,6 +284,7 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
+        <CoveredWake />
         {view !== "settings" && <AmbientSoundControl />}
         {view !== "settings" && (
           <IconButton

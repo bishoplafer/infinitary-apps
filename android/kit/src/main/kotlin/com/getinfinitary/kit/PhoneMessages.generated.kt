@@ -7995,6 +7995,7 @@ object PhoneMessages {
     fun `talkNotSent`(): String = PhoneWords.format("talkNotSent", listOf())
     fun `talkSendAgain`(): String = PhoneWords.format("talkSendAgain", listOf())
     fun `talkSending`(): String = PhoneWords.format("talkSending", listOf())
+    fun `talkWakeCovered`(): String = PhoneWords.format("talkWakeCovered", listOf())
     fun `talkWakeListening`(): String = PhoneWords.format("talkWakeListening", listOf())
     fun `talkWriting`(): String = PhoneWords.format("talkWriting", listOf())
     fun `taskBacklogCrewStopped`(`until`: String, `why`: String): String = PhoneWords.format("taskBacklogCrewStopped", listOf(`until`, `why`))

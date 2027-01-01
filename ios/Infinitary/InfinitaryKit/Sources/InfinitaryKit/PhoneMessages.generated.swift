@@ -7995,6 +7995,7 @@ public enum PhoneMessages {
     public static func `talkNotSent`() -> String { PhoneWords.format("talkNotSent", []) }
     public static func `talkSendAgain`() -> String { PhoneWords.format("talkSendAgain", []) }
     public static func `talkSending`() -> String { PhoneWords.format("talkSending", []) }
+    public static func `talkWakeCovered`() -> String { PhoneWords.format("talkWakeCovered", []) }
     public static func `talkWakeListening`() -> String { PhoneWords.format("talkWakeListening", []) }
     public static func `talkWriting`() -> String { PhoneWords.format("talkWriting", []) }
     public static func `taskBacklogCrewStopped`(`until`: String, `why`: String) -> String { PhoneWords.format("taskBacklogCrewStopped", [`until`, `why`]) }
@@ -16539,6 +16540,7 @@ extension PhoneWords {
         "talkNotSent": [],
         "talkSendAgain": [],
         "talkSending": [],
+        "talkWakeCovered": [],
         "talkWakeListening": [],
         "talkWriting": [],
         "taskBacklogCrewStopped": ["until", "why"],

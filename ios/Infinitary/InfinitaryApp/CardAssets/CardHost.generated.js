@@ -244321,6 +244321,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sending in a moment`;
   }
+  function talkWakeCovered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع لعبارة «hey first mate»`;
+      case "de":
+        return `Wartet auf „hey first mate“`;
+      case "es":
+        return `Escuchando «hey first mate»`;
+      case "fr":
+        return `À l’écoute de « hey first mate »`;
+      case "ja":
+        return `「hey first mate」を待っています`;
+      case "ko":
+        return `“hey first mate”를 듣고 있어요`;
+      case "pl":
+        return `Nasłuchuje „hey first mate”`;
+      case "pt-BR":
+        return `Aguardando “hey first mate”`;
+      case "ru":
+        return `Ждёт «hey first mate»`;
+      case "vi":
+        return `Đang chờ nghe “hey first mate”`;
+      case "zh-Hans":
+        return `正在听“hey first mate”`;
+      case "zh-Hant":
+        return `正在聆聽「hey first mate」`;
+      case "en-XA":
+        return `[Ļîšţéñîñĝ ƒöŕ “ĥéý ƒîŕšţ ɱáţé” ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listening for “hey first mate”‬`;
+    }
+    return `Listening for “hey first mate”`;
+  }
   function talkWakeListening() {
     switch (currentLanguage()) {
       case "ar":
@@ -270488,6 +270521,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     talkNotSent,
     talkSendAgain,
     talkSending,
+    talkWakeCovered,
     talkWakeListening,
     talkWriting,
     taskBacklogCrewStopped,
@@ -277633,6 +277667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "talkNotSent": [],
     "talkSendAgain": [],
     "talkSending": [],
+    "talkWakeCovered": [],
     "talkWakeListening": [],
     "talkWriting": [],
     "taskBacklogCrewStopped": ["until", "why"],

@@ -7715,6 +7715,7 @@
 "talkNotSent" = "Chưa gửi được";
 "talkSendAgain" = "Gửi lại";
 "talkSending" = "Sắp gửi";
+"talkWakeCovered" = "Đang chờ nghe “hey first mate”";
 "talkWakeListening" = "hoặc nói “hey first mate”";
 "talkWriting" = "Đang chép lại";
 "taskBacklogCrewStopped" = "Thủy thủ của tác vụ đã dừng tác vụ này và chuyển về Kho chờ: %2$@. Đang chờ: %1$@. Công việc vẫn được giữ lại.";

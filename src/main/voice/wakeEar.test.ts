@@ -25,7 +25,7 @@ function samplesOf(name: string): Float32Array {
 async function hears(ear: WakeEar, audio: Float32Array, fresh = true): Promise<boolean> {
   let heard = false;
   for (let at = 0; at + PIECE <= audio.length; at += PIECE)
-    heard = (await ear.heard(audio.subarray(at, at + PIECE), fresh && at === 0)) || heard;
+    heard = (await ear.heard(audio.subarray(at, at + PIECE), fresh && at === 0)) === true || heard;
   return heard;
 }
 
@@ -47,6 +47,12 @@ describe("the wake phrase's ear", () => {
     expect(await hears(ear(), samplesOf("first-mate-talk-16k.wav"))).toBe(false);
     expect(await hears(ear(), samplesOf("speech-16k.wav"))).toBe(false);
     expect(await hears(ear(), new Float32Array(100 * PIECE))).toBe(false);
+  });
+
+  // The ask: a screen that is listening shows it, so one that cannot listen must be able to say so.
+  it("answers that it cannot listen where the model does not load", async () => {
+    const without = createWakeEar(async () => undefined);
+    expect(await without.heard(new Float32Array(0), true)).toBeNull();
   });
 
   it("forgets what it heard when a new stretch of listening starts", async () => {

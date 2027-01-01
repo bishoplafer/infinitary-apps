@@ -9368,6 +9368,7 @@
     <string name="talkNotSent">Не отправлено</string>
     <string name="talkSendAgain">Отправить снова</string>
     <string name="talkSending">Сейчас отправлю</string>
+    <string name="talkWakeCovered">Ждёт «hey first mate»</string>
     <string name="talkWakeListening">или скажите «hey first mate»</string>
     <string name="talkWriting">Записываю слова</string>
     <string name="taskBacklogCrewStopped">Член экипажа остановил эту задачу и перенёс её в бэклог: %2$s. Она ждёт, пока %1$s. Её работа сохранена.</string>

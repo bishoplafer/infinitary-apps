@@ -7715,6 +7715,7 @@
 "talkNotSent" = "No se envió";
 "talkSendAgain" = "Enviar de nuevo";
 "talkSending" = "Se enviará en un momento";
+"talkWakeCovered" = "Escuchando «hey first mate»";
 "talkWakeListening" = "o di «hey first mate»";
 "talkWriting" = "Transcribiendo";
 "taskBacklogCrewStopped" = "Su tripulante detuvo esta tarea y la movió a Pendientes: %2$@. Espera a: %1$@. Su trabajo se conserva.";

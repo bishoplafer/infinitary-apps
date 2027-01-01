@@ -7715,6 +7715,7 @@
 "talkNotSent" = "Cela n’a pas été envoyé";
 "talkSendAgain" = "Renvoyer";
 "talkSending" = "Envoi dans un instant";
+"talkWakeCovered" = "À l’écoute de « hey first mate »";
 "talkWakeListening" = "ou dites « hey first mate »";
 "talkWriting" = "Transcription en cours";
 "taskBacklogCrewStopped" = "Son équipier a arrêté cette tâche et l’a déplacée dans Réserve : %2$@. Elle attend : %1$@. Son travail est conservé.";

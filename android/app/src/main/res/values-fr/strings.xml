@@ -9093,6 +9093,7 @@
     <string name="talkNotSent">Cela n’a pas été envoyé</string>
     <string name="talkSendAgain">Renvoyer</string>
     <string name="talkSending">Envoi dans un instant</string>
+    <string name="talkWakeCovered">À l’écoute de « hey first mate »</string>
     <string name="talkWakeListening">ou dites « hey first mate »</string>
     <string name="talkWriting">Transcription en cours</string>
     <string name="taskBacklogCrewStopped">Son équipier a arrêté cette tâche et l’a déplacée dans Réserve : %2$s. Elle attend : %1$s. Son travail est conservé.</string>

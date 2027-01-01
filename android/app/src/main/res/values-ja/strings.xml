@@ -8543,6 +8543,7 @@
     <string name="talkNotSent">送信できませんでした</string>
     <string name="talkSendAgain">もう一度送る</string>
     <string name="talkSending">まもなく送信します</string>
+    <string name="talkWakeCovered">「hey first mate」を待っています</string>
     <string name="talkWakeListening">または「hey first mate」と言う</string>
     <string name="talkWriting">文字に起こしています</string>
     <string name="taskBacklogCrewStopped">担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$s。待っているもの: %1$s。作業は保持されます。</string>

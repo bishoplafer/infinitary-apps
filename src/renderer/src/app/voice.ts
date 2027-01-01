@@ -5,9 +5,10 @@ import { callOn, useCallStore } from "../call/callController";
 import { isView } from "../devices/viewWords";
 import { type DictationField, focusedDictationField } from "../voice/dictationFields";
 import { type MicLine, readMicAccess, settledMicLine } from "../voice/micAccess";
+import type { OpenMic } from "../voice/micRecorder";
 import { followPause } from "../voice/pauseEnd";
 import { RECORDING_LIMIT_SECONDS } from "../voice/recordingPieces";
-import { voiceController } from "../voice/voiceController";
+import { type Listening, voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { mainInputHeld, transcribeRecording } from "./composer";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -62,6 +63,8 @@ export type VoiceSlice = {
   talkHeard: string;
   /** A press of Talk: listens, or ends the listening. */
   pressTalk: () => void;
+  /** The wake phrase: starts listening on the microphone that heard it, or lets go of it. */
+  hearTalk: (mic: OpenMic) => void;
   /** Drops Talk's words unsent. */
   cancelTalk: () => void;
   /** Sends words that did not leave the first time. */
@@ -93,8 +96,11 @@ export type VoiceSlice = {
    * turned on in System Settings takes the line down (docs/composer.md).
    */
   recheckMicAccess: () => void;
-  /** `talk` marks a recording the Talk button opened, which also ends on a pause. */
-  startRecording: (talk?: boolean) => void;
+  /**
+   * `talk` marks a recording the Talk button opened, which also ends on a
+   * pause. `mic` is the wake listener's, closed here where nothing records.
+   */
+  startRecording: (talk?: boolean, mic?: OpenMic) => void;
   acceptRecording: (held?: boolean) => void;
   abandonRecording: () => void;
   /**
@@ -106,6 +112,15 @@ export type VoiceSlice = {
 };
 
 export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
+  const talk = (mic?: OpenMic) => {
+    const { transcribing, talk: waiting } = get();
+    // On a call the first mate already hears the microphone.
+    if (transcribing || waiting?.kind === "check" || callOn(useCallStore.getState())) {
+      return mic?.close();
+    }
+    set({ talk: null });
+    get().startRecording(true, mic);
+  };
   return {
     recording: false,
     dictation: null,
@@ -129,12 +144,12 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
     talk: null,
     talkHeard: "",
     pressTalk: () => {
-      const { recording, transcribing, talk } = get();
-      if (recording) return get().acceptRecording();
-      // On a call the first mate already hears the microphone.
-      if (transcribing || talk?.kind === "check" || callOn(useCallStore.getState())) return;
-      set({ talk: null });
-      get().startRecording(true);
+      if (get().recording) return get().acceptRecording();
+      talk();
+    },
+    hearTalk: (mic) => {
+      if (get().recording) return mic.close();
+      talk(mic);
     },
     cancelTalk: () => set({ talk: null }),
     resendTalk: () => {
@@ -177,7 +192,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         set({ voiceNotice: line ? { kind: "mic", line } : null });
       });
     },
-    startRecording: (talk = false) => {
+    startRecording: (talk = false, mic) => {
       const { view, recording, voiceSupported, voiceModelReady } = get();
       if (
         !voiceOn(get()) ||
@@ -187,9 +202,9 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         // Talk has the voice helper where this window's own check finds no graphics card.
         (voiceSupported !== true && !talkMode(get()))
       )
-        return;
+        return mic?.close();
       // A held input ignores hold-to-talk too (docs/first-launch.md).
-      if (mainInputHeld(get())) return;
+      if (mainInputHeld(get())) return mic?.close();
       // The words go where the person is typing, and its lines draw there.
       const voiceField = focusedDictationField();
       if (voiceModelReady !== true) {
@@ -197,7 +212,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         if (get().voiceNotice?.kind !== "download") {
           set({ voiceNotice: { kind: "consent" }, voiceField });
         }
-        return;
+        return mic?.close();
       }
       set((s) => ({
         voiceField,
@@ -218,15 +233,16 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       // macOS's answer, read without asking, says which line goes under the
       // input (docs/composer.md, "Voice"): none, macOS is asking, or why the
       // microphone stays shut.
-      void readMicAccess().then(async (access) => {
-        if (!current()) return;
+      // A microphone already open needs no answer about access.
+      void (mic ? Promise.resolve("granted" as const) : readMicAccess()).then(async (access) => {
+        if (!current()) return mic?.close();
         const refused = settledMicLine(access);
         if (refused) return stopWith({ kind: "mic", line: refused });
         // Stopped before the answer came: nothing opens.
-        if (!get().recording) return;
+        if (!get().recording) return mic?.close();
         if (access === "not-determined") set({ voiceNotice: { kind: "mic", line: "asking" } });
         try {
-          await voiceController.start({
+          const listening: Listening = {
             onPiece: (text) => {
               if (!current()) return;
               if (checksWords(get())) set((s) => ({ talkHeard: joined(s.talkHeard, text) }));
@@ -252,7 +268,8 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
               });
               get().acceptRecording();
             },
-          });
+          };
+          await voiceController.start(listening, mic);
         } catch {
           const line = settledMicLine(await readMicAccess());
           if (!current()) return;

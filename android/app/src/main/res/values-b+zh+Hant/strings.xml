@@ -8543,6 +8543,7 @@
     <string name="talkNotSent">沒有傳送成功</string>
     <string name="talkSendAgain">重新傳送</string>
     <string name="talkSending">即將傳送</string>
+    <string name="talkWakeCovered">正在聆聽「hey first mate」</string>
     <string name="talkWakeListening">或說「hey first mate」</string>
     <string name="talkWriting">正在轉成文字</string>
     <string name="taskBacklogCrewStopped">它的船員停止了這個任務並移到待辦清單：%2$s。它在等待：%1$s。工作會保留。</string>

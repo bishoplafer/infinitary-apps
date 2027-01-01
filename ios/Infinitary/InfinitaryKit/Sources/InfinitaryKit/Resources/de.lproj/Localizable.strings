@@ -7715,6 +7715,7 @@
 "talkNotSent" = "Das wurde nicht gesendet";
 "talkSendAgain" = "Erneut senden";
 "talkSending" = "Wird gleich gesendet";
+"talkWakeCovered" = "Wartet auf „hey first mate“";
 "talkWakeListening" = "oder sag „hey first mate“";
 "talkWriting" = "Wird mitgeschrieben";
 "taskBacklogCrewStopped" = "Ihr Crewmitglied hat diese Aufgabe gestoppt und ins Backlog verschoben: %2$@. Sie wartet auf: %1$@. Ihre Arbeit bleibt erhalten.";

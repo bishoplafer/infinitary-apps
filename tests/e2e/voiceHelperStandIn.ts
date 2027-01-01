@@ -12,13 +12,17 @@ import { scratchDir } from "../helpers/scratchDirs";
  * for any recording that arrived as PCM, and refuses one that did not.
  * Asked what its speech library can do, it lists WebGPU, as the library's
  * builds for Apple silicon and Linux x64 do, so speech runs in the helper on
- * every computer the suite runs on. Returns the entry's path.
+ * every computer the suite runs on. With `heardFile`, the samples of every
+ * recording are appended there, for a check of what reached speech. Returns the
+ * entry's path.
  */
-export function writeVoiceHelperStandIn(text: string): string {
+export function writeVoiceHelperStandIn(text: string, heardFile?: string): string {
   const entry = join(scratchDir("infinitary-voice-helper-"), "voiceHelperStandIn.mjs");
   writeFileSync(
     entry,
-    `const text = ${JSON.stringify(text)};
+    `import { appendFileSync } from "node:fs";
+const text = ${JSON.stringify(text)};
+const heardFile = ${JSON.stringify(heardFile ?? null)};
 const port = process.parentPort;
 port.on("message", ({ data }) => {
   if (data.type === "ability") {
@@ -26,6 +30,8 @@ port.on("message", ({ data }) => {
   } else if (data.type === "init") {
     port.postMessage({ id: data.id, type: "ready" });
   } else if (data.audio instanceof Float32Array && data.audio.length > 0) {
+    const { buffer, byteOffset, byteLength } = data.audio;
+    if (heardFile) appendFileSync(heardFile, new Uint8Array(buffer, byteOffset, byteLength));
     port.postMessage({ id: data.id, type: "result", text });
   } else {
     port.postMessage({ id: data.id, type: "error", message: "No recording arrived." });

@@ -489,6 +489,7 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([voiceClipSchema, z.boolean()]),
-    response: z.object({ heard: z.boolean() }),
+    // Null where the wake model cannot load, so no microphone is opened for it.
+    response: z.object({ heard: z.boolean().nullable() }),
   },
 } as const satisfies Record<string, ChannelDeclaration>;
