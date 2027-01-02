@@ -295,6 +295,11 @@ test("“hey first mate” starts Talk once the switch is on, and a mark shows t
     expect(bestMatch(spoken.subarray(first, first + 1_600), heard)).toBeGreaterThan(0.9);
     expect(secondsOfSound(heard)).toBeLessThan(secondsOfSound(spoken) + 0.3);
 
+    // The computer that listened keeps the time and score, to tune the phrase from.
+    await expect
+      .poll(() => readFileSync(join(view.userDataDir, "wake-detections.log"), "utf8"))
+      .toMatch(/^\d{4}-\d\d-\d\dT[\d:.]+Z heard (0\.[5-9]\d\d|1\.000)$/m);
+
     await listen(false);
     await expect(view.page.locator("[data-wake-mark]")).toHaveCount(0);
   } finally {

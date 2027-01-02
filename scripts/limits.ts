@@ -775,6 +775,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/panels/panelProtocol.ts": {
     PANEL_MESSAGE_MAX_BYTES: physical("refused in words naming the bound; the panel sends less"),
   },
+  "src/main/voice/wakeLog.ts": {
+    WAKE_LOG_MAX_BYTES: physical(
+      "the file moves aside to wake-detections.log.1, replacing the one before; its lines are read there",
+    ),
+  },
   "src/core/personal/panelGraph.ts": {
     PANEL_FILE_CAP: physical("mount refused in words that do not name the bound"),
     PANEL_BYTES_CAP: physical("mount refused in words that do not name the bound"),
