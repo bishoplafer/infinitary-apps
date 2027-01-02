@@ -69,6 +69,8 @@
   "settingsAppearanceCrewLabelsShort": "短いタイトル",
   "settingsAppearanceCrewNotGrouped": "乗組員のアニメーションをまとめないようにしました",
   "settingsAppearanceHeading": "外観",
+  "settingsAppearanceHeyFirstMate": "「hey first mate」を聞き取る",
+  "settingsAppearanceHeyFirstMateDescription": "言うと、「話す」をタップしたのと同じように話せます。このコンピュータ自身がこのフレーズを聞き取り、その前に聞こえた音は保存も送信もしません。聞き取り中は「話す」ボタンに表示されます。",
   "settingsAppearanceKeepMaximized": "カードを最大化したままにする",
   "settingsAppearanceKeepMaximizedDescription": "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。",
   "settingsAppearanceOwnLook": "{place} だけの設定です。{computer} は独自の設定を保ちます。",

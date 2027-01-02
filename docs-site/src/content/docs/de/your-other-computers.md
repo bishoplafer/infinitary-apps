@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "ff36fb94b637393c"
+    "dad8f6091f02e2b2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -126,6 +126,7 @@ Ein Computer, der deinen ersten Offizier nur steuert, kann eine Wandansicht zeig
 An der Stelle des Nachrichtenfelds steht die Schaltfläche **Sprechen**: Tippe darauf, sag, was du möchtest, und mach eine Pause.
 Deine Worte stehen 3 Sekunden lang mit **Abbrechen** da und gehen dann an deinen ersten Offizier. Die Karten haben dort kein Antwortfeld, und die Schaltflächen zum Blättern zwischen den Karten stehen neben **Sprechen**.
 Auf einem Computer ohne Grafikkarte versteht Sprechen Englisch, mit einem Sprachmodell von etwa 660 MB, das einmal heruntergeladen wird.
+Schalte unter Einstellungen → Erscheinungsbild **Auf „hey first mate“ hören** ein, um die Worte zu sagen, statt auf **Sprechen** zu tippen. Der Computer mit der Wandansicht erkennt die Worte selbst und speichert und sendet nichts, was er davor hört; die Schaltfläche **Sprechen** zeigt, wann er zuhört.
 Schalte sie unter Einstellungen → Erscheinungsbild → Wandansicht ein oder tritt mit `infinitary join --wall` bei, das einen Link von der Standardeingabe liest. Mit `--size=90` startet ein kleiner Bildschirm in einer kleineren Größe.
 Sie nennt jedes Claude-Konto mit der E-Mail-Adresse, mit der es angemeldet ist, also kann jeder, der den Bildschirm sieht, diese Adresse lesen.
 Schalte sie am selben Ort aus, um das gewöhnliche Fenster zurückzubekommen.

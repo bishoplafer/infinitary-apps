@@ -71,6 +71,8 @@
   "settingsAppearanceCrewLabelsShort": "Short title",
   "settingsAppearanceCrewNotGrouped": "Crew animation not grouped",
   "settingsAppearanceHeading": "Appearance",
+  "settingsAppearanceHeyFirstMate": "Listen for “hey first mate”",
+  "settingsAppearanceHeyFirstMateDescription": "Say it to talk, as if you had tapped Talk. This computer listens for the phrase itself and saves and sends nothing it hears before it. The Talk button shows when it is listening.",
   "settingsAppearanceKeepMaximized": "Keep cards maximized",
   "settingsAppearanceKeepMaximizedDescription": "After you maximize a card, every card stays maximized until you restore one.",
   "settingsAppearanceOwnLook": "Set on {place} only. {computer} keeps its own.",

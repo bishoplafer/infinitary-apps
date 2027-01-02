@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "Título corto";
 "settingsAppearanceCrewNotGrouped" = "Animación de la tripulación sin agrupar";
 "settingsAppearanceHeading" = "Apariencia";
+"settingsAppearanceHeyFirstMate" = "Escuchar «hey first mate»";
+"settingsAppearanceHeyFirstMateDescription" = "Dilo para hablar, como si tocaras Hablar. Este ordenador escucha la frase por sí mismo y no guarda ni envía nada de lo que oye antes. El botón Hablar muestra cuándo está escuchando.";
 "settingsAppearanceKeepMaximized" = "Mantener las tarjetas maximizadas";
 "settingsAppearanceKeepMaximizedDescription" = "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.";
 "settingsAppearanceOwnLook" = "Solo se aplica en %2$@. %1$@ conserva el suyo.";
@@ -7713,6 +7715,8 @@
 "talkNotSent" = "No se envió";
 "talkSendAgain" = "Enviar de nuevo";
 "talkSending" = "Se enviará en un momento";
+"talkWakeCovered" = "Escuchando «hey first mate»";
+"talkWakeListening" = "o di «hey first mate»";
 "talkWriting" = "Transcribiendo";
 "taskBacklogCrewStopped" = "Su tripulante detuvo esta tarea y la movió a Pendientes: %2$@. Espera a: %1$@. Su trabajo se conserva.";
 "taskBacklogReviewStopped" = "Su revisión %1$@ detuvo esta tarea y la movió a Pendientes: %3$@. Espera a: %2$@. Su trabajo se conserva.";

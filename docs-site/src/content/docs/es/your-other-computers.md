@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "ff36fb94b637393c"
+    "dad8f6091f02e2b2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -126,6 +126,7 @@ Un ordenador que solo controla a tu primer oficial puede mostrar una vista de pa
 Un botón **Hablar** ocupa el lugar del cuadro de mensaje: tócalo, di lo que quieras y haz una pausa.
 Tus palabras se muestran durante 3 segundos con **Cancelar** y luego van a tu primer oficial. Allí las tarjetas no tienen campo de respuesta, y los botones para pasar de una tarjeta a otra están junto a **Hablar**.
 En un ordenador sin tarjeta gráfica, Hablar entiende inglés, con un modelo de voz de unos 660 MB que se descarga una sola vez.
+Activa **Escuchar «hey first mate»** en Ajustes → Apariencia para decirlo en lugar de tocar **Hablar**. El ordenador que muestra la vista de pared reconoce la frase por sí mismo y no guarda ni envía nada de lo que oye antes de ella; el botón **Hablar** indica cuándo está escuchando.
 Actívala en Ajustes → Apariencia → Vista de pared, o únete con `infinitary join --wall`, que lee un enlace de la entrada estándar. Añade `--size=90` para que una pantalla pequeña empiece con un tamaño menor.
 Nombra cada cuenta de Claude con el correo con el que inició sesión, así que cualquiera que vea la pantalla puede leer ese correo.
 Desactívala en el mismo sitio para recuperar la ventana normal.

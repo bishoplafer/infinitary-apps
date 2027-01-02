@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
   "#use-a-small-touch-screen-as-a-wall-display":
-    "ff36fb94b637393c"
+    "dad8f6091f02e2b2"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -126,6 +126,7 @@ Um computador que apenas controla seu primeiro oficial pode mostrar uma visão d
 Um botão **Falar** ocupa o lugar da caixa de mensagem: toque nele, diga o que quiser e faça uma pausa.
 Suas palavras aparecem por 3 segundos com **Cancelar** e depois vão para seu primeiro oficial. Ali os cartões não têm campo de resposta, e os botões para passar de um cartão a outro ficam ao lado de **Falar**.
 Em um computador sem placa de vídeo, Falar entende inglês, com um modelo de fala de cerca de 660 MB que é baixado uma única vez.
+Ative **Ouvir “hey first mate”** em Ajustes → Aparência para dizer a frase em vez de tocar em **Falar**. O próprio computador que mostra a visão de parede reconhece a frase e não salva nem envia nada do que ouve antes dela; o botão **Falar** mostra quando ele está ouvindo.
 Ative em Ajustes → Aparência → Visão de parede, ou entre com `infinitary join --wall`, que lê um link da entrada padrão. Acrescente `--size=90` para uma tela pequena começar com um tamanho menor.
 Ela identifica cada conta do Claude pelo e-mail com que ela entrou, então qualquer pessoa que veja a tela pode ler esse e-mail.
 Desative no mesmo lugar para voltar à janela comum.

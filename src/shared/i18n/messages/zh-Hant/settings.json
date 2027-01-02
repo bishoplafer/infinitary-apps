@@ -69,6 +69,8 @@
   "settingsAppearanceCrewLabelsShort": "簡短標題",
   "settingsAppearanceCrewNotGrouped": "船員動畫未分組",
   "settingsAppearanceHeading": "外觀",
+  "settingsAppearanceHeyFirstMate": "聆聽「hey first mate」",
+  "settingsAppearanceHeyFirstMateDescription": "說出這句話即可開始說話，就像點了「說話」一樣。這部電腦自行聆聽這句話，之前聽到的聲音不會儲存或傳送。聆聽中時，「說話」按鈕會顯示出來。",
   "settingsAppearanceKeepMaximized": "讓卡片保持最大化",
   "settingsAppearanceKeepMaximizedDescription": "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。",
   "settingsAppearanceOwnLook": "只在 {place} 上設定。{computer} 保留自己的設定。",

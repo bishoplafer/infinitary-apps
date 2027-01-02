@@ -5416,6 +5416,8 @@
     <string name="settingsAppearanceCrewLabelsShort">짧은 제목</string>
     <string name="settingsAppearanceCrewNotGrouped">선원 애니메이션을 묶지 않았어요</string>
     <string name="settingsAppearanceHeading">모양</string>
+    <string name="settingsAppearanceHeyFirstMate">“hey first mate” 듣기</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">이 말을 하면 ‘말하기’를 누른 것처럼 말할 수 있습니다. 이 컴퓨터가 직접 이 말을 듣고, 그 전에 들은 소리는 저장하거나 보내지 않습니다. 듣고 있을 때는 ‘말하기’ 버튼에 표시됩니다.</string>
     <string name="settingsAppearanceKeepMaximized">카드 최대화 유지</string>
     <string name="settingsAppearanceKeepMaximizedDescription">카드를 최대화하면, 카드 하나를 원래 크기로 되돌릴 때까지 모든 카드가 최대화된 채로 있어요.</string>
     <string name="settingsAppearanceOwnLook">%2$s에만 적용돼요. %1$s의 설정은 그대로예요.</string>
@@ -8541,6 +8543,8 @@
     <string name="talkNotSent">보내지 못했습니다</string>
     <string name="talkSendAgain">다시 보내기</string>
     <string name="talkSending">곧 보냅니다</string>
+    <string name="talkWakeCovered">“hey first mate”를 듣고 있어요</string>
+    <string name="talkWakeListening">또는 “hey first mate”라고 말하세요</string>
     <string name="talkWriting">받아쓰는 중</string>
     <string name="taskBacklogCrewStopped">담당 선원이 이 작업을 중지하고 백로그로 옮겼어요: %2$s. 기다리는 것: %1$s. 작업 내용은 그대로예요.</string>
     <string name="taskBacklogReviewStopped">검토 %1$s이(가) 이 작업을 중지하고 백로그로 옮겼어요: %3$s. 기다리는 것: %2$s. 작업 내용은 그대로예요.</string>

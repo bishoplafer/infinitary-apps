@@ -6461,6 +6461,8 @@
     <string name="settingsAppearanceCrewLabelsShort">عنوان قصير</string>
     <string name="settingsAppearanceCrewNotGrouped">رسوم الطاقم المتحركة بلا تجميع</string>
     <string name="settingsAppearanceHeading">المظهر</string>
+    <string name="settingsAppearanceHeyFirstMate">الاستماع لعبارة «hey first mate»</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">قلها لتتحدث، كأنك نقرت «تحدّث». يستمع هذا الكمبيوتر للعبارة بنفسه، ولا يحفظ أو يرسل شيئًا مما يسمعه قبلها. يبيّن زر «تحدّث» متى يكون مستمعًا.</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>
@@ -9916,6 +9918,8 @@
     <string name="talkNotSent">لم يُرسل</string>
     <string name="talkSendAgain">أرسل مجددًا</string>
     <string name="talkSending">سيُرسل بعد لحظة</string>
+    <string name="talkWakeCovered">يستمع لعبارة «hey first mate»</string>
+    <string name="talkWakeListening">أو قل «hey first mate»</string>
     <string name="talkWriting">جارٍ تدوين كلامك</string>
     <string name="taskBacklogCrewStopped">أوقف فرد الطاقم هذه المهمة ونقلها إلى المهام المؤجلة: %2$s. تنتظر: %1$s. عملها محفوظ.</string>
     <string name="taskBacklogReviewStopped">أوقفت المراجعة %1$s هذه المهمة ونقلتها إلى المهام المؤجلة: %3$s. تنتظر: %2$s. عملها محفوظ.</string>

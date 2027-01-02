@@ -14,6 +14,7 @@ import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
 import type { ShellView } from "./store";
 import { UpdateIndicator } from "./UpdateIndicator";
+import { CoveredWake } from "./WakeMark";
 import { WorkSetupLine } from "./WorkSetupNotice";
 import { WrappedDoor } from "./WrappedDoor";
 
@@ -269,6 +270,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <FirstMateLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
         {view !== "settings" && <WorkSetupLine style={noDrag} />}
+        {/* Here, not among the buttons: this part stops short of the project pill. */}
+        <CoveredWake />
       </div>
       {/* The project pill, centred: focus the window on one project (docs/project-focus.md). */}
       {view !== "settings" && <ProjectFocusControl room={room} />}

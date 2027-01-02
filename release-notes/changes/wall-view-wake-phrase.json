@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-wake-phrase",
+      "kind": "feature",
+      "title": "Say “hey first mate” to the wall view",
+      "body": "Turn on Listen for “hey first mate” in Settings, under Appearance, on a computer showing the wall view, then say the phrase to start talking, as if you had tapped Talk. It starts off. The phrase is English and is heard on that computer: sound before it is never saved or sent, and the Talk button shows when it is listening.",
+      "area": "devices",
+      "noPicture": "A release review takes the wall view on a small screen if this becomes a highlight.",
+      "docsSite": [
+        "your-other-computers"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

@@ -444,6 +444,9 @@ describe("ipc contract", () => {
       // (docs/architecture.md section 8).
       "inf:voice:recognizer",
       "inf:voice:transcribe",
+      // The wall view's phrase is heard on the computer showing it (docs/view.md, "The wake
+      // phrase").
+      "inf:voice:wake",
       "inf:voice:warm-up",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "inf:window:browser-menu",

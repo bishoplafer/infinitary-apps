@@ -6,18 +6,40 @@ import { RecordingPieces } from "./recordingPieces";
 // One silent audio context per window session. No speaker device query at each start.
 let captureContext: Promise<AudioContext> | null = null;
 function getCaptureContext(): Promise<AudioContext> {
-  if (captureContext) return captureContext;
-  const ctx = new AudioContext({ sinkId: { type: "none" } } as AudioContextOptions);
-  captureContext = ctx.audioWorklet
-    .addModule(captureWorkletUrl)
-    .then(() => ctx)
-    .catch((error) => {
-      captureContext = null;
-      void ctx.close().catch(() => {});
-      throw error;
-    });
+  captureContext ??= openCaptureContext().catch((error) => {
+    captureContext = null;
+    throw error;
+  });
   return captureContext;
 }
+
+/** A context that plays to no speaker, with the capture processor loaded. */
+export async function openCaptureContext(sampleRate?: number): Promise<AudioContext> {
+  const ctx = new AudioContext({
+    sinkId: { type: "none" },
+    ...(sampleRate ? { sampleRate } : {}),
+  } as AudioContextOptions);
+  try {
+    await ctx.audioWorklet.addModule(captureWorkletUrl);
+  } catch (error) {
+    void ctx.close().catch(() => {});
+    throw error;
+  }
+  return ctx;
+}
+
+/**
+ * A microphone already open, which a recording takes over instead of opening
+ * its own, so no word is lost between the two.
+ */
+export type OpenMic = {
+  ctx: AudioContext;
+  source: MediaStreamAudioSourceNode;
+  /** Hands over every frame held since, then each one as it arrives. */
+  take: (onFrame: (frame: Float32Array) => void) => void;
+  /** Lets go of the microphone and its context. */
+  close: () => void;
+};
 
 /**
  * How much audio to keep buffered before capture officially starts, so a
@@ -44,6 +66,7 @@ export class MicRecorder {
   private source: MediaStreamAudioSourceNode | null = null;
   private node: AudioWorkletNode | null = null;
   private sink: GainNode | null = null;
+  private taken: OpenMic | null = null;
   // Only sample counts stay here for pieces and the guard; PCM belongs to the worker.
   private preRoll: number[] = [];
   private preRollSamples = 0;
@@ -57,34 +80,24 @@ export class MicRecorder {
   /** A copy of each captured frame and its sample rate, while capturing. */
   onFrame: ((frame: Float32Array, rate: number) => void) | null = null;
 
-  /** Opens the mic and starts buffering. Returns the analyser for the waveform. */
-  async start(): Promise<AnalyserNode> {
+  /** Opens the mic, or takes `open` over, and starts buffering. Returns the waveform's analyser. */
+  async start(open?: OpenMic): Promise<AnalyserNode> {
     try {
-      // Browser DSP on (AEC/NS/AGC) - deliberate for messy real-world audio.
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          channelCount: 1,
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
-        video: false,
-      });
-      this.stream = stream;
-
-      const ctx = await getCaptureContext();
+      this.taken = open ?? null;
+      const { ctx, source } = open ?? (await this.openOwn());
       this.ctx = ctx;
       await ctx.resume().catch(() => {});
       this.maxPreRoll = Math.round((ctx.sampleRate * PRE_ROLL_MS) / 1000);
       this.pieces = new RecordingPieces(ctx.sampleRate);
       this.clipPreparer = new ClipPreparer(ctx.sampleRate, this.maxPreRoll);
 
-      const source = ctx.createMediaStreamSource(stream);
       this.source = source;
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 2048;
       source.connect(analyser);
       this.analyser = analyser;
+      // A microphone taken over already runs into its own capture node.
+      if (open) return analyser;
 
       const node = new AudioWorkletNode(ctx, "infinitary-capture", {
         numberOfInputs: 1,
@@ -92,30 +105,7 @@ export class MicRecorder {
         channelCount: 1,
         channelCountMode: "explicit",
       });
-      node.port.onmessage = (event) => {
-        // Transfer ownership immediately; never accumulate a clip-sized buffer list here.
-        const frame = event.data as Float32Array;
-        const samples = frame.length;
-        // Read before the push: handing the frame to the worker detaches its samples.
-        const verdict = this.capturing ? this.pieces?.frame(frame) : undefined;
-        if (this.capturing) this.onFrame?.(frame.slice(), ctx.sampleRate);
-        this.clipPreparer?.push(frame);
-        if (this.capturing) {
-          if (verdict === "piece" && this.clipPreparer) this.onPiece?.(this.clipPreparer.cut());
-          if (verdict === "limit") {
-            this.capturing = false;
-            this.onLimitReached?.();
-          }
-          return;
-        }
-        this.preRoll.push(samples);
-        this.preRollSamples += samples;
-        while (this.preRollSamples > this.maxPreRoll && this.preRoll.length > 0) {
-          const dropped = this.preRoll.shift();
-          if (!dropped) break;
-          this.preRollSamples -= dropped;
-        }
-      };
+      node.port.onmessage = (event) => this.receive(event.data as Float32Array);
       source.connect(node);
 
       // The node must reach the destination to be processed, so route it
@@ -136,6 +126,47 @@ export class MicRecorder {
     }
   }
 
+  private async openOwn() {
+    // Browser DSP on (AEC/NS/AGC) - deliberate for messy real-world audio.
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      },
+      video: false,
+    });
+    this.stream = stream;
+    const ctx = await getCaptureContext();
+    return { ctx, source: ctx.createMediaStreamSource(stream) };
+  }
+
+  private receive(frame: Float32Array): void {
+    if (!this.ctx) return;
+    // Transfer ownership immediately; never accumulate a clip-sized buffer list here.
+    const samples = frame.length;
+    // Read before the push: handing the frame to the worker detaches its samples.
+    const verdict = this.capturing ? this.pieces?.frame(frame) : undefined;
+    if (this.capturing) this.onFrame?.(frame.slice(), this.ctx.sampleRate);
+    this.clipPreparer?.push(frame);
+    if (this.capturing) {
+      if (verdict === "piece" && this.clipPreparer) this.onPiece?.(this.clipPreparer.cut());
+      if (verdict === "limit") {
+        this.capturing = false;
+        this.onLimitReached?.();
+      }
+      return;
+    }
+    this.preRoll.push(samples);
+    this.preRollSamples += samples;
+    while (this.preRollSamples > this.maxPreRoll && this.preRoll.length > 0) {
+      const dropped = this.preRoll.shift();
+      if (!dropped) break;
+      this.preRollSamples -= dropped;
+    }
+  }
+
   getAnalyser(): AnalyserNode | null {
     return this.analyser;
   }
@@ -145,6 +176,7 @@ export class MicRecorder {
     this.clipPreparer?.begin();
     this.pieces?.begin(this.preRollSamples);
     this.capturing = true;
+    this.taken?.take((frame) => this.receive(frame));
   }
 
   /** Stops collecting; prepares 16kHz PCM and the silence gate off the window thread. */
@@ -171,6 +203,8 @@ export class MicRecorder {
     this.analyser?.disconnect();
     this.source?.disconnect();
     for (const track of this.stream?.getTracks() ?? []) track.stop();
+    this.taken?.close();
+    this.taken = null;
     this.source = null;
     this.node = null;
     this.sink = null;

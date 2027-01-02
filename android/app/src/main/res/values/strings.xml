@@ -5625,6 +5625,8 @@
     <string name="settingsAppearanceCrewLabelsShort">Short title</string>
     <string name="settingsAppearanceCrewNotGrouped">Crew animation not grouped</string>
     <string name="settingsAppearanceHeading">Appearance</string>
+    <string name="settingsAppearanceHeyFirstMate">Listen for “hey first mate”</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">Say it to talk, as if you had tapped Talk. This computer listens for the phrase itself and saves and sends nothing it hears before it. The Talk button shows when it is listening.</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
     <string name="settingsAppearanceOwnLook">Set on %2$s only. %1$s keeps its own.</string>
@@ -8816,6 +8818,8 @@
     <string name="talkNotSent">That did not send</string>
     <string name="talkSendAgain">Send again</string>
     <string name="talkSending">Sending in a moment</string>
+    <string name="talkWakeCovered">Listening for “hey first mate”</string>
+    <string name="talkWakeListening">or say “hey first mate”</string>
     <string name="talkWriting">Writing it down</string>
     <string name="taskBacklogCrewStopped">Its crewmate stopped this task and moved it to the backlog: %2$s. It waits until %1$s. Its work is kept.</string>
     <string name="taskBacklogReviewStopped">Its review %1$s stopped this task and moved it to the backlog: %3$s. It waits until %2$s. Its work is kept.</string>

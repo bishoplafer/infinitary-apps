@@ -7,5 +7,7 @@
   "talkNotSent": "Chưa gửi được",
   "talkSendAgain": "Gửi lại",
   "talkSending": "Sắp gửi",
+  "talkWakeCovered": "Đang chờ nghe “hey first mate”",
+  "talkWakeListening": "hoặc nói “hey first mate”",
   "talkWriting": "Đang chép lại"
 }

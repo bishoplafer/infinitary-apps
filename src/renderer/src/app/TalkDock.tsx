@@ -8,6 +8,8 @@ import { useCommandKeys } from "./keyHints";
 import { useShellStore } from "./store";
 import { useTalkPagerSlot } from "./talkPagerSlot";
 import { useMessageBoxCall } from "./useCallFace";
+import { useWakePhrase } from "./useWakePhrase";
+import { WakeMark } from "./WakeMark";
 
 /**
  * Whether no microphone is connected, kept true to what is plugged in. Names
@@ -134,6 +136,8 @@ export function TalkDock({
   const busy = !recording && (transcribing || checking !== null);
   // On a call the first mate already hears the microphone.
   const unavailable = held || onCall || busy || (noMicrophone && !recording);
+  // A Talk recording has the microphone itself.
+  const listeningForPhrase = useWakePhrase(!unavailable && !recording);
 
   return (
     <div
@@ -213,6 +217,7 @@ export function TalkDock({
             }}
           >
             {recording ? m.talkListening() : transcribing ? m.talkWriting() : m.talkButton()}
+            {listeningForPhrase && <WakeMark words={m.talkWakeListening()} />}
           </Button>
         )}
         {!call.face && call.onCall && <CallButton onCall={call.onCall} keys={call.keys} />}

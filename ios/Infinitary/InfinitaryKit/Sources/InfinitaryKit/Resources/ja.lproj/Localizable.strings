@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "短いタイトル";
 "settingsAppearanceCrewNotGrouped" = "乗組員のアニメーションをまとめないようにしました";
 "settingsAppearanceHeading" = "外観";
+"settingsAppearanceHeyFirstMate" = "「hey first mate」を聞き取る";
+"settingsAppearanceHeyFirstMateDescription" = "言うと、「話す」をタップしたのと同じように話せます。このコンピュータ自身がこのフレーズを聞き取り、その前に聞こえた音は保存も送信もしません。聞き取り中は「話す」ボタンに表示されます。";
 "settingsAppearanceKeepMaximized" = "カードを最大化したままにする";
 "settingsAppearanceKeepMaximizedDescription" = "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。";
 "settingsAppearanceOwnLook" = "%2$@ だけの設定です。%1$@ は独自の設定を保ちます。";
@@ -7713,6 +7715,8 @@
 "talkNotSent" = "送信できませんでした";
 "talkSendAgain" = "もう一度送る";
 "talkSending" = "まもなく送信します";
+"talkWakeCovered" = "「hey first mate」を待っています";
+"talkWakeListening" = "または「hey first mate」と言う";
 "talkWriting" = "文字に起こしています";
 "taskBacklogCrewStopped" = "担当の乗組員がこのタスクを停止し、バックログに移動しました: %2$@。待っているもの: %1$@。作業は保持されます。";
 "taskBacklogReviewStopped" = "レビュー %1$@ がこのタスクを停止し、バックログに移動しました: %3$@。待っているもの: %2$@。作業は保持されます。";

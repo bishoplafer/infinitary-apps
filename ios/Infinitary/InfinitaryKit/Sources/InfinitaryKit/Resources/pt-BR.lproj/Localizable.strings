@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "Título curto";
 "settingsAppearanceCrewNotGrouped" = "Animação da tripulação sem agrupar";
 "settingsAppearanceHeading" = "Aparência";
+"settingsAppearanceHeyFirstMate" = "Ouvir “hey first mate”";
+"settingsAppearanceHeyFirstMateDescription" = "Diga para falar, como se você tivesse tocado em Falar. Este computador escuta a frase por conta própria e não salva nem envia nada do que ouve antes dela. O botão Falar mostra quando ele está ouvindo.";
 "settingsAppearanceKeepMaximized" = "Manter os cartões maximizados";
 "settingsAppearanceKeepMaximizedDescription" = "Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.";
 "settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";
@@ -7713,6 +7715,8 @@
 "talkNotSent" = "Isso não foi enviado";
 "talkSendAgain" = "Enviar de novo";
 "talkSending" = "Enviando em instantes";
+"talkWakeCovered" = "Aguardando “hey first mate”";
+"talkWakeListening" = "ou diga “hey first mate”";
 "talkWriting" = "Transcrevendo";
 "taskBacklogCrewStopped" = "O tripulante dela parou esta tarefa e a moveu para o Backlog: %2$@. Ela aguarda: %1$@. O trabalho dela fica guardado.";
 "taskBacklogReviewStopped" = "A revisão %1$@ parou esta tarefa e a moveu para o Backlog: %3$@. Ela aguarda: %2$@. O trabalho dela fica guardado.";

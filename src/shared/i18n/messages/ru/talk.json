@@ -7,5 +7,7 @@
   "talkNotSent": "Не отправлено",
   "talkSendAgain": "Отправить снова",
   "talkSending": "Сейчас отправлю",
+  "talkWakeCovered": "Ждёт «hey first mate»",
+  "talkWakeListening": "или скажите «hey first mate»",
   "talkWriting": "Записываю слова"
 }

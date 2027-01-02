@@ -4786,6 +4786,8 @@
 "settingsAppearanceCrewLabelsShort" = "Krótki tytuł";
 "settingsAppearanceCrewNotGrouped" = "Animacja załogi bez grupowania";
 "settingsAppearanceHeading" = "Wygląd";
+"settingsAppearanceHeyFirstMate" = "Nasłuchuj „hey first mate”";
+"settingsAppearanceHeyFirstMateDescription" = "Powiedz to, aby mówić, tak jakby dotknięto przycisku Mów. Ten komputer sam nasłuchuje tej frazy i niczego, co usłyszy przed nią, nie zapisuje ani nie wysyła. Przycisk Mów pokazuje, kiedy nasłuchuje.";
 "settingsAppearanceKeepMaximized" = "Utrzymuj karty zmaksymalizowane";
 "settingsAppearanceKeepMaximizedDescription" = "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";
@@ -7713,6 +7715,8 @@
 "talkNotSent" = "Nie udało się wysłać";
 "talkSendAgain" = "Wyślij ponownie";
 "talkSending" = "Za chwilę wyślę";
+"talkWakeCovered" = "Nasłuchuje „hey first mate”";
+"talkWakeListening" = "lub powiedz „hey first mate”";
 "talkWriting" = "Spisuję";
 "taskBacklogCrewStopped" = "Członek załogi zatrzymał to zadanie i przeniósł je do backlogu: %2$@. Czeka na: %1$@. Jego praca jest zachowana.";
 "taskBacklogReviewStopped" = "Recenzja %1$@ zatrzymała to zadanie i przeniosła je do backlogu: %3$@. Czeka na: %2$@. Jego praca jest zachowana.";

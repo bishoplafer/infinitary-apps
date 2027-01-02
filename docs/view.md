@@ -429,6 +429,8 @@ A computer that hosts its own first mate has no such look and no switch, so the 
   The line under the top bar that says why changes are off centres on the stage there, clear of the readings.
 - **Talk.**
   A Talk button stands where the message box and its attach control do, and speech becomes words on this computer (`docs/composer.md`, "Talk in the wall view").
+- **The wake phrase.**
+  A switch of this computer's own, Settings -> Appearance -> Listen for “hey first mate”, drawn only with the wall view on and off until turned on (`heyFirstMate` in `appearanceSchema`), starts Talk when the phrase is said ("The wake phrase").
 - **Nothing to type on a card.**
   Such a screen has no keyboard, so a card draws its buttons and no reply field or Chat button, and a browser request's docked card draws none either.
   The buttons that step between cards, their count and N new stand in the bottom bar beside Talk (`talkPagerSlot.ts`), larger than under a card, and a maximized card, which hides that bar, keeps them under it.
@@ -449,6 +451,29 @@ A computer that hosts its own first mate has no such look and no switch, so the 
   On Linux under Wayland, Electron adds 32 x 42 px to a window's smallest size, maximized and full screen too, so an ordinary window at 90% is at least 618 px tall there.
 - **Leaving.**
   Wall view off in Settings -> Appearance, or leaving the first mate, returns the ordinary window.
+
+## The wake phrase
+
+With the wall view on and its switch on, saying “hey first mate” does what a press of Talk does: the same listening, the same 3-second check and the same send (`docs/composer.md`, "Talk in the wall view").
+
+- **Who listens.**
+  The computer showing the wall view, on its processor, never the first mate's.
+  The window captures the microphone with the browser's echo, noise and gain processing off and hands the main process 100 ms pieces (`src/renderer/src/voice/wakeListener.ts`, `inf:voice:wake`), which reads them with the models in `resources/wake-word` on ONNX Runtime, one thread each (`src/main/voice/wakeEar.ts`).
+- **One breath.**
+  The sentence can follow the phrase with no wait: Talk takes over the microphone the phrase was heard on, which never closes between the two, and records from the end of the phrase.
+  So a recording the phrase starts hears the microphone as the listener opened it, without the browser's clean-up, where a press of Talk turns it on.
+- **Nothing kept.**
+  Audio heard while waiting for the phrase is held in memory only, the last two seconds of it, and is never written, logged or sent off the computer (D-13).
+  The words said after it are a Talk recording like any other.
+- **When it listens.**
+  Only while a press of Talk would start a recording: it hands the microphone to the Talk recording it starts, and lets go of it while Talk records, words are being written down or checked, a call is on, the input is held or no microphone is connected, and takes it again after.
+  If the microphone goes away or cannot be opened, it tries again every 5 seconds.
+  Where the wake model cannot load, as on an Intel Mac, which has no ONNX Runtime, no microphone is opened, no mark shows and Talk is pressed instead.
+- **The mark.**
+  While the microphone is open for the phrase, the Talk button carries a dot and “or say “hey first mate””, so a screen that is listening always shows it.
+  While a maximized card covers the button, the top bar carries the dot and “Listening for “hey first mate”” instead, and hearing the phrase returns the card to its usual size, so the words and Cancel show.
+- **Which microphone.**
+  The computer's default input, as Talk uses.
 
 ## Panels in every window
 

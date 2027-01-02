@@ -7,5 +7,7 @@
   "talkNotSent": "보내지 못했습니다",
   "talkSendAgain": "다시 보내기",
   "talkSending": "곧 보냅니다",
+  "talkWakeCovered": "“hey first mate”를 듣고 있어요",
+  "talkWakeListening": "또는 “hey first mate”라고 말하세요",
   "talkWriting": "받아쓰는 중"
 }

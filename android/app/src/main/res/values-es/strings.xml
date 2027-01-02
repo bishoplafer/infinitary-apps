@@ -5834,6 +5834,8 @@
     <string name="settingsAppearanceCrewLabelsShort">Título corto</string>
     <string name="settingsAppearanceCrewNotGrouped">Animación de la tripulación sin agrupar</string>
     <string name="settingsAppearanceHeading">Apariencia</string>
+    <string name="settingsAppearanceHeyFirstMate">Escuchar «hey first mate»</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">Dilo para hablar, como si tocaras Hablar. Este ordenador escucha la frase por sí mismo y no guarda ni envía nada de lo que oye antes. El botón Hablar muestra cuándo está escuchando.</string>
     <string name="settingsAppearanceKeepMaximized">Mantener las tarjetas maximizadas</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>
@@ -9091,6 +9093,8 @@
     <string name="talkNotSent">No se envió</string>
     <string name="talkSendAgain">Enviar de nuevo</string>
     <string name="talkSending">Se enviará en un momento</string>
+    <string name="talkWakeCovered">Escuchando «hey first mate»</string>
+    <string name="talkWakeListening">o di «hey first mate»</string>
     <string name="talkWriting">Transcribiendo</string>
     <string name="taskBacklogCrewStopped">Su tripulante detuvo esta tarea y la movió a Pendientes: %2$s. Espera a: %1$s. Su trabajo se conserva.</string>
     <string name="taskBacklogReviewStopped">Su revisión %1$s detuvo esta tarea y la movió a Pendientes: %3$s. Espera a: %2$s. Su trabajo se conserva.</string>

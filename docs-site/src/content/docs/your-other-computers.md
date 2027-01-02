@@ -83,6 +83,7 @@ A computer that only controls your first mate can show a wall view: the whole sc
 A **Talk** button stands where the message box does: tap it, say what you want, and pause.
 Your words show for 3 seconds with **Cancel**, then go to your first mate. Cards there have no reply box, and the buttons that step between cards stand beside **Talk**.
 On a computer without a graphics card, Talk understands English, using a speech model of about 660 MB that downloads once.
+Turn on **Listen for “hey first mate”** in Settings → Appearance to say it instead of tapping Talk. The computer showing the wall view listens for the phrase itself and saves and sends nothing it hears before it; the Talk button shows when it is listening.
 Turn it on in Settings → Appearance → Wall view, or join with `infinitary join --wall`, which reads a link from standard input. Add `--size=90` to start a small screen at a smaller Size.
 It names each Claude account by the email it is signed in with, so anyone who can see the screen can read that email.
 Turn it off in the same place to get the ordinary window back.

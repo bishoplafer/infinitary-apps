@@ -5834,6 +5834,8 @@
     <string name="settingsAppearanceCrewLabelsShort">Titre court</string>
     <string name="settingsAppearanceCrewNotGrouped">Animation de l’équipage sans groupes</string>
     <string name="settingsAppearanceHeading">Apparence</string>
+    <string name="settingsAppearanceHeyFirstMate">Écouter « hey first mate »</string>
+    <string name="settingsAppearanceHeyFirstMateDescription">Dites-le pour parler, comme si vous aviez touché Parler. Cet ordinateur guette lui-même la phrase et n’enregistre ni n’envoie rien de ce qu’il entend avant elle. Le bouton Parler montre quand il écoute.</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
     <string name="settingsAppearanceOwnLook">Réglé sur %2$s seulement. %1$s garde le sien.</string>
@@ -9091,6 +9093,8 @@
     <string name="talkNotSent">Cela n’a pas été envoyé</string>
     <string name="talkSendAgain">Renvoyer</string>
     <string name="talkSending">Envoi dans un instant</string>
+    <string name="talkWakeCovered">À l’écoute de « hey first mate »</string>
+    <string name="talkWakeListening">ou dites « hey first mate »</string>
     <string name="talkWriting">Transcription en cours</string>
     <string name="taskBacklogCrewStopped">Son équipier a arrêté cette tâche et l’a déplacée dans Réserve : %2$s. Elle attend : %1$s. Son travail est conservé.</string>
     <string name="taskBacklogReviewStopped">Sa revue %1$s a arrêté cette tâche et l’a déplacée dans Réserve : %3$s. Elle attend : %2$s. Son travail est conservé.</string>
