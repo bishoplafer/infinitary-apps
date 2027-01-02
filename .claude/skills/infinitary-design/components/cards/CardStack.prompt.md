@@ -76,6 +76,7 @@ A closed drawing drops away immediately with its peeks even when its successor c
 
 Cards sort by priority; within each band, cards about more urgent tasks come first, then the oldest.
 Whenever the shown card leaves (close, Put aside, closing action, merge, withdrawal or task closure), reveal the first unread card in that order (the captain's FI3-711 rule), else the card after it, else at the last card the one before it (INF-3155), on the Mac, iPhone and iPad alike; a reply moves nothing.
+The wall view alone differs once N new is pressed: the entry opened last before the one leaving comes back first, one further back with each close, and then this rule holds again.
 A withdrawal of a card the user had seen moves nothing: the card stays in its place, ended, until the user closes it (`ResponseCard.prompt.md`).
 The initial stack restores unread cards from the card owner's saved seen observations, without an arrival pulse or a continuity jump.
 Paging alone clears only a legacy window-local mark; an exact-update mark remains until a foreground window draws it, and that window's sighting reads at once while the owner confirms it.

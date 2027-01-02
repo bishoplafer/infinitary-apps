@@ -102,7 +102,7 @@ import {
   stackOf,
   unreadAround,
 } from "../stack";
-import { cardsPutAside } from "../stackActions";
+import { cardsPutAside, newTrailOf } from "../stackActions";
 import { useShellStore } from "../store";
 import { useTalkPagerSlot } from "../talkPagerSlot";
 import { listenForSwipes } from "../touchSwipe";
@@ -235,6 +235,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const bootCardId = useShellStore((s) => s.bootCardId);
   const cardIndex = useShellStore((s) => s.cardIndex);
   const unreadCardIds = useShellStore((s) => s.unreadCardIds);
+  const newTrail = useShellStore(newTrailOf);
   const heldBackCardIds = useShellStore((s) => s.heldBackCardIds);
   const theme = useShellStore((s) => s.theme);
   const actOnCard = useShellStore((s) => s.actOnCard);
@@ -486,7 +487,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // The conversation prepares no successor, nor is one: it draws its rounds as it opens.
   const successor =
     card && !conversationOn
-      ? dismissalSuccessor(shown, index, unreadCardIds, conversation)
+      ? dismissalSuccessor(shown, index, unreadCardIds, conversation, newTrail)
       : undefined;
   const refused = successor ? unpreparable(successor, windowShown, resting) : null;
   const candidate =

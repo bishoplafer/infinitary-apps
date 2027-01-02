@@ -11,7 +11,7 @@ import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { showCard, shownEntry } from "./stack";
+import { showCard, shownCard, shownEntry } from "./stack";
 import { type Finger, touchscreen } from "./touch";
 import { setWallView, sizeWindow, wallViewOf } from "./wallViewScreen";
 
@@ -326,6 +326,46 @@ test("a tap on N new shows a card from the conversation and over the last turn",
     await expect(view.page.locator("[data-last-turn-slot]")).toContainText(TYPED);
     await finger.tap(badge);
     await expect(pager).toHaveAttribute("data-pager-position", "3");
+  } finally {
+    for (const app of opened.reverse()) await app.close();
+  }
+});
+
+test("closing a card after N new goes back through the cards opened before it", async () => {
+  const opened: LaunchedApp[] = [];
+  try {
+    const pro = await home([
+      { id: "tides", title: "Tide tables are ready", body: "<p>In the harbour log.</p>" },
+      { id: "buoys", title: "Two buoys need paint", body: "<p>Both are on the north side.</p>" },
+      { id: "ropes", title: "New ropes arrived", body: "<p>Six coils, in the shed.</p>" },
+    ]);
+    opened.push(pro);
+    const view = await wallViewOf(pro);
+    opened.push(view);
+    await sizeWindow(view, 1024, 600);
+    const finger = await touchscreen(view.page);
+    const pager = view.page.locator("[data-card-pager]");
+    const shows = async (title: string, position: number, count: number) => {
+      await expect(pager).toHaveAttribute("data-pager-count", String(count));
+      await expect(pager).toHaveAttribute("data-pager-position", String(position));
+      await expect(shownCard(view.page, title)).toBeVisible();
+      await cardArrived(view.page);
+    };
+    const badge = view.page.locator("[data-card-new]");
+    const close = shownEntry(view.page).getByRole("button", { name: "Got it" });
+
+    await shows("Two ways to fix the flaky test", 1, 4);
+    await finger.tap(badge);
+    await shows("Tide tables are ready", 2, 4);
+    await finger.tap(badge);
+    await shows("Two buoys need paint", 3, 4);
+    // "New ropes arrived" is still new and next in order, and waits its turn.
+    await finger.tap(close);
+    await shows("Tide tables are ready", 2, 3);
+    await finger.tap(close);
+    await shows("Two ways to fix the flaky test", 1, 2);
+    await finger.tap(badge);
+    await shows("New ropes arrived", 2, 2);
   } finally {
     for (const app of opened.reverse()) await app.close();
   }

@@ -38,9 +38,11 @@ import {
   listRests,
   type NewPass,
   NO_NEW_PASS,
+  NO_NEW_TRAIL,
   newCardIndex,
   newPassAfter,
   newPassDrawn,
+  newTrailAfter,
   type OpenRecord,
   type PanelCardEntry,
   pagedIndex,
@@ -61,6 +63,7 @@ import { columnChange, conversationOnScreen } from "./stage/viewColumns";
 import { noteCardPress } from "./stageCleared";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 import { typingInShownCard } from "./typingInCard";
+import { talkMode } from "./voice";
 
 /**
  * How the stage last changed its view, stamped by the action that changed
@@ -297,12 +300,43 @@ export type StackSlice = {
   showNewCard: (visibleId?: string) => void;
   /** What "N new" remembers of the cards still new (`newCardIndex`). Window memory only. */
   newPass: NewPass;
+  /** What a close after "N new" goes back through (`StackState.newTrail`); read it with `newTrailOf`. */
+  newTrail: readonly string[];
   /** The shown entry's body drew at rest, so "N new" never comes back to it (`newCardIndex`). */
   noteNewDrawn: (entry: StackEntry) => void;
 };
 
 /** A seen intent of the shared intent table (`src/shared/intents.ts`). */
 export type SeenIntent = Extract<CardIntent, { kind: "seen" }>;
+
+/** The entries a close goes back through, which the wall view alone keeps (docs/view.md, "The wall view"). */
+export function newTrailOf(
+  s: Pick<ShellState, "thisMac" | "wallView" | "newTrail">,
+): readonly string[] {
+  return talkMode(s) ? s.newTrail : NO_NEW_TRAIL;
+}
+
+/**
+ * `change` with the trail it leaves, for every change that brings another
+ * entry up by the person's own act: once "N new" began one, each entry left
+ * joins it, so a close goes back to the one opened last. `starts` is that
+ * press; `left` is the entry it took the stage from, where the drawn one and
+ * the stack's may differ.
+ */
+function bringingUp<Change extends Partial<ShellState>>(
+  s: ShellState,
+  change: Change,
+  starts = false,
+  left = stackEntry(s)?.id,
+): Change & Pick<ShellState, "newTrail"> {
+  const trail = newTrailOf(s);
+  const joins =
+    (starts ? talkMode(s) : trail.length > 0) && !listRests({ ...s, conversation: null });
+  return {
+    ...change,
+    newTrail: newTrailAfter({ ...s, ...change }, trail, joins ? left : undefined),
+  };
+}
 
 /**
  * One arrow step `dir` from the shown entry, going round past either end
@@ -323,7 +357,7 @@ function pageTo(s: ShellState, dir: 1 | -1): Partial<ShellState> {
     };
   }
   const cardIndex = pagedIndex(at, count, dir);
-  return { cardIndex, unreadCardIds: withoutShown(s, cardIndex) };
+  return bringingUp(s, { cardIndex, unreadCardIds: withoutShown(s, cardIndex) });
 }
 
 /** Brings a card put aside back, then `then`: the shared owner accepts the restore before this window shows it. */
@@ -376,16 +410,19 @@ function holdOf(
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */
 function toFront(
-  s: Pick<ShellState, "records" | "conversation" | "listOpen" | "viewMove">,
+  s: ShellState,
   held: OpenRecord,
   replaces: (record: OpenRecord) => boolean,
-): Pick<ShellState, "records" | "cardIndex" | "listOpen" | "conversation" | "viewMove"> {
+): Pick<
+  ShellState,
+  "records" | "cardIndex" | "listOpen" | "conversation" | "viewMove" | "newTrail"
+> {
   const conversation = s.conversation;
   const covering = conversation != null && conversation.opened === undefined;
   const replacingOpener =
     conversation?.opened !== undefined &&
     s.records.some((record) => heldEntryId(record) === conversation.opened && replaces(record));
-  return {
+  return bringingUp(s, {
     records: [held, ...s.records.filter((record) => !replaces(record))],
     cardIndex: 0,
     // In the list view a view comes forward in front of the list.
@@ -400,13 +437,14 @@ function toFront(
           }
         : conversation,
     viewMove: covering ? moveTo(s, "stack", "depth") : s.viewMove,
-  };
+  });
 }
 
 /**
  * Takes shell-held entries (a task record, a past card, a browser view, a
  * panel's cards) off the stack: every one `match` names. The shown entry
- * stays shown unless it is one that left; then the first card comes up.
+ * stays shown unless it is one that left; then the card that opened it comes
+ * up, else the entry `departureIndex` names for a Hide.
  * Holds nothing but view state.
  */
 function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial<ShellState> {
@@ -420,23 +458,24 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   // A tab a card opened returns to that card while it is up.
   const opener =
     "from" in first && first.from ? shown.findIndex((card) => card.id === first.from?.cardId) : -1;
+  const trail = newTrailOf(s);
   const cardIndex =
     entry !== undefined && closingIds.has(entry.id)
       ? opener >= 0
         ? opener
-        : departureIndex(shown, s.unreadCardIds, "hide")
+        : departureIndex(shown, s.unreadCardIds, "hide", [], trail)
       : indexKeeping(shown, entry);
   let cardDrags = s.cardDrags;
   for (const id of closingIds) cardDrags = withoutKey(cardDrags, id);
   // The list view's return rule: a shown view put away shows the list,
-  // unless it returns to the card it came from; a lit row of the resting
-  // list put away opens nothing.
+  // unless it returns to the card it came from or the one opened before it
+  // (`newTrailOf`); a lit row of the resting list put away opens nothing.
   const shownClosing = entry !== undefined && closingIds.has(entry.id);
   const listOpen =
     shown.length < LIST_LEAST
       ? true
       : shownClosing
-        ? (s.listOpen ?? false) && opener >= 0
+        ? (s.listOpen ?? false) && (opener >= 0 || trail.includes(shown[cardIndex]?.id ?? ""))
         : s.listOpen;
   const unreadCardIds = s.unreadCardIds.filter((id) => !closingIds.has(id));
   // An entry covering the conversation gives back its reading visit.
@@ -455,6 +494,7 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
     cardIndex,
     cardDrags,
     ...after,
+    newTrail: newTrailAfter({ ...s, records, cardIndex, ...after }, trail),
     ...(returned ? { viewMove: moveTo(s, "conversation", "depth") } : {}),
     // The resting list's lit row is not shown, nor the entry behind the
     // conversation, so it stays new.
@@ -575,7 +615,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // Showing the list leaves the conversation, and a card a tile opened
       // no longer goes back to it.
       if (get().conversation) forgetConversationVisit();
-      set((s) => ({ listOpen: stackOf(s).length < LIST_LEAST, conversation: null }));
+      set((s) => ({
+        listOpen: stackOf(s).length < LIST_LEAST,
+        conversation: null,
+        newTrail: NO_NEW_TRAIL,
+      }));
     },
     showView: (view) => {
       const s = get();
@@ -622,7 +666,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     lightListRow: (index) =>
       set((s) => {
         const count = stackOf(s).length;
-        return count === 0 ? {} : { cardIndex: Math.min(Math.max(0, index), count - 1) };
+        return count === 0
+          ? {}
+          : bringingUp(s, { cardIndex: Math.min(Math.max(0, index), count - 1) });
       }),
     openListRow: (index) =>
       set((s) => {
@@ -631,19 +677,20 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const cardIndex = Math.min(Math.max(0, index), count - 1);
         // The opened entry takes the keyboard once it is drawn, as a card
         // pointed at from anywhere does (`focusCard`).
-        return {
+        return bringingUp(s, {
           cardIndex,
           listOpen: true,
           unreadCardIds: withoutShown(s, cardIndex),
           cardFocusRequest: s.cardFocusRequest + 1,
           cardFocusTarget: stackOf(s)[cardIndex]?.id ?? null,
           cardFocusPresses: pressesSoFar(),
-        };
+        });
       }),
     goingAsideCardIds: [],
     seenIntents: [],
     ownedCards: [],
     newPass: NO_NEW_PASS,
+    newTrail: NO_NEW_TRAIL,
     noteNewDrawn: (entry) =>
       set((s) => {
         if (!s.unreadCardIds.includes(entry.id)) return s;
@@ -875,23 +922,26 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       const letThrough = letThroughUnder(now);
       // Pointed at from anywhere, it opens in front of the conversation too, which closes.
       if (conversationShown(now)) forgetConversationVisit();
-      set((s) => ({
-        cardIndex: index,
-        // Pointed at from anywhere, it opens in front of the list.
-        listOpen: true,
-        ...(conversationShown(s) ? { conversation: null } : {}),
-        cardFocusRequest: s.cardFocusRequest + 1,
-        cardFocusTarget: cardId,
-        cardFocusPresses: since,
-        heldBackCardIds,
-        ...(heldBackCardIds.length < s.heldBackCardIds.length
-          ? { letThroughCardIds: [...letThrough, cardId], letThroughFocus: heldProjectFocus() }
-          : {}),
-        unreadCardIds: s.unreadCardIds.filter(
-          (id) =>
-            id !== cardId || s.cards.find((card) => card.id === id)?.currentUpdateId !== undefined,
-        ),
-      }));
+      set((s) =>
+        bringingUp(s, {
+          cardIndex: index,
+          // Pointed at from anywhere, it opens in front of the list.
+          listOpen: true,
+          ...(conversationShown(s) ? { conversation: null } : {}),
+          cardFocusRequest: s.cardFocusRequest + 1,
+          cardFocusTarget: cardId,
+          cardFocusPresses: since,
+          heldBackCardIds,
+          ...(heldBackCardIds.length < s.heldBackCardIds.length
+            ? { letThroughCardIds: [...letThrough, cardId], letThroughFocus: heldProjectFocus() }
+            : {}),
+          unreadCardIds: s.unreadCardIds.filter(
+            (id) =>
+              id !== cardId ||
+              s.cards.find((card) => card.id === id)?.currentUpdateId !== undefined,
+          ),
+        }),
+      );
       return true;
     },
     applyCards: (listed, from = "owner") => {
@@ -906,7 +956,12 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const ownedCards = from === "owner" ? listed : s.ownedCards;
         const owned = foldCards(listed, seenIntents);
         const { cards, going } = withGoingAside(owned, s.goingAsideCardIds);
-        const reconciled = reconcileStack(s, cards, holdOf(s), typingInShownCard());
+        const reconciled = reconcileStack(
+          { ...s, newTrail: newTrailOf(s) },
+          cards,
+          holdOf(s),
+          typingInShownCard(),
+        );
         noticed = reconciled.noticed;
         const present = new Set(cards.map((card) => card.id));
         // A card that ends opens its collapsed thread, so its ended line is seen.
@@ -960,7 +1015,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         if (!s.cardsSeeded) return s;
         const letThrough = letThroughUnder(s);
         const held = { letThroughCardIds: letThrough, letThroughFocus: heldProjectFocus() };
-        const { state } = reconcileStack(s, s.cards, holdOf(held));
+        const { state } = reconcileStack({ ...s, newTrail: newTrailOf(s) }, s.cards, holdOf(held));
         // The focus store speaks on every rest in the pill row: unchanged, nothing is written.
         if (state.heldBackCardIds === s.heldBackCardIds && letThrough === s.letThroughCardIds) {
           return s;
@@ -1015,7 +1070,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         // Unminimizing cards one by one can push count=1 first and flip listOpen
         // to true; once every card is back in list view, rest on the list again.
         if (get().cardView === "list" && stackOf(get()).length >= LIST_LEAST) {
-          set({ listOpen: false });
+          set({ listOpen: false, newTrail: NO_NEW_TRAIL });
         }
       });
     },
@@ -1033,7 +1088,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const entry = shown[cardIndex];
         if (!entry) return {};
         if (leaving) forgetConversationVisit();
-        return {
+        const change = {
           cardIndex,
           unreadCardIds: withoutShown(s, cardIndex),
           newPass: newPassAfter(shown, shown[at], entry, s.unreadCardIds, s.newPass),
@@ -1042,6 +1097,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
             ? { conversation: null, listOpen: true, viewMove: moveTo(s, "stack", "slide") }
             : {}),
         };
+        return bringingUp(s, change, true, shown[held]?.id);
       }),
   };
 }

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "wall-view-back-after-new",
+      "kind": "fix",
+      "title": "Closing a card in the wall view takes you back to the card you had open",
+      "body": "In the wall view, after you tap \"N new\", closing a card now returns to the card you opened most recently, instead of moving on to another one. Close that one too and you go back one more. Other windows and the phones work as before.",
+      "area": "cards",
+      "noPicture": "Every card looks as before; what changes is which one comes up after a close.",
+      "noDocsSite": "No page describes the new-card count or what a close brings up once it is pressed.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}
