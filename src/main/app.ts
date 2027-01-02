@@ -157,6 +157,7 @@ import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { PARAKEET_MODEL, VoiceModelService, WHISPER_MODEL } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { createWakeEar, loadWakeModel, wakeModelDir } from "./voice/wakeEar";
+import { createWakeLog } from "./voice/wakeLog";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
@@ -1477,7 +1478,10 @@ export async function startApp(
           place: voicePlace,
           helper: voiceHelper,
           ear: createTalkEar(() => loadSpeechModel(speechModelPath(host.app))),
-          wake: createWakeEar(() => loadWakeModel(wakeModelDir(host.app))),
+          wake: createWakeEar(
+            () => loadWakeModel(wakeModelDir(host.app)),
+            createWakeLog(join(dataDir, "wake-detections.log")),
+          ),
         },
         reset: resets.inApp(shell, secrets?.authentication),
       });

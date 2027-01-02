@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "wake-detection-log",
+      "reason": "The computer listening for the wake phrase now notes each detection's time and score in a file in the app's data folder, for tuning the phrase; nothing on screen or in how it listens changes."
+    }
+  ]
+}

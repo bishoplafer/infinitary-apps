@@ -469,6 +469,10 @@ With the wall view on and its switch on, saying “hey first mate” does what a
 - **Nothing kept.**
   Audio heard while waiting for the phrase is held in memory only, the last two seconds of it, and is never written, logged or sent off the computer (D-13).
   The words said after it are a Talk recording like any other.
+- **What is noted.**
+  So that the phrase can be tuned from everyday use, the computer listening adds a line to `wake-detections.log` in the app's data folder each time the model's score rises to 0.2 or more: the time in UTC, `heard` where it opened Talk or `near` where it did not, and the score (`src/main/voice/wakeLog.ts`).
+  A `near` line may be a phrase that was missed, and a `heard` line nobody meant is a false wake.
+  The file holds no audio and no words, and at 1 MB it becomes `wake-detections.log.1`, replacing the one before.
 - **When it listens.**
   Only while a press of Talk would start a recording: it hands the microphone to the Talk recording it starts, and lets go of it while Talk records, words are being written down or checked, a call is on, the input is held or no microphone is connected, and takes it again after.
   If the microphone goes away or cannot be opened, it tries again every 5 seconds.

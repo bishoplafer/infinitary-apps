@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { createWakeEar, loadWakeModel, type WakeEar, type WakeModel } from "./wakeEar";
+import {
+  createWakeEar,
+  loadWakeModel,
+  type WakeEar,
+  type WakeModel,
+  type WakeRise,
+} from "./wakeEar";
 
 /**
  * The wake phrase (docs/view.md, "The wake phrase"): the ask was to say “hey
@@ -41,6 +47,37 @@ describe("the wake phrase's ear", () => {
 
   it("hears “hey first mate”", async () => {
     expect(await hears(ear(), samplesOf("hey-first-mate-16k.wav"))).toBe(true);
+  });
+
+  // The ask: tune from everyday use, which needs each detection and each likely miss, times and scores only.
+  it("notes the phrase once as heard, and a phrase cut short as near", async () => {
+    const phrase = samplesOf("hey-first-mate-16k.wav");
+    // Ends inside the phrase's last word, then silence: the score rises without opening Talk.
+    const cut = new Float32Array(40_288 + 30 * PIECE);
+    cut.set(phrase.subarray(0, 40_288));
+
+    const whole: WakeRise[] = [];
+    await hears(
+      createWakeEar(
+        async () => model,
+        (rise) => whole.push(rise),
+      ),
+      phrase,
+    );
+    const short: WakeRise[] = [];
+    const opened = await hears(
+      createWakeEar(
+        async () => model,
+        (rise) => short.push(rise),
+      ),
+      cut,
+    );
+
+    expect(whole.map((rise) => rise.kind)).toEqual(["heard"]);
+    expect(whole[0]?.score).toBeGreaterThanOrEqual(0.5);
+    expect(opened).toBe(false);
+    expect(short.map((rise) => rise.kind)).toEqual(["near"]);
+    expect(short[0]?.score).toBeGreaterThanOrEqual(0.2);
   });
 
   it("stays shut for talk without the phrase, its near phrases and silence", async () => {

@@ -20,6 +20,12 @@ const SPAN = WINDOW + (FRAMES - 1) * HOP;
 const HEARD = 0.5;
 /** Scores in a row over `HEARD`, so one stray window does not open Talk. */
 const IN_A_ROW = 2;
+/** A score from here up is noted even when Talk stays shut: a phrase that may have been missed. */
+const NOTED = 0.2;
+
+/** One rise of the score: whether it opened Talk, and how high it had got. Never any audio. */
+export type WakeRise = { kind: "heard" | "near"; score: number };
+type Note = (rise: WakeRise) => void;
 
 /** Where the shipped models are: the app's resources once packaged, the checkout otherwise. */
 export function wakeModelDir(app: { packaged: boolean; resourcesDir: string; appDir: string }) {
@@ -43,7 +49,7 @@ export type WakeModel = {
    * Reads pieces of 16 kHz audio in order. `score` is this piece's highest chance
    * of the phrase, which a listening check on a device writes beside a detection.
    */
-  listener(): (audio: Float32Array) => Promise<{ heard: boolean; score: number }>;
+  listener(note?: Note): (audio: Float32Array) => Promise<{ heard: boolean; score: number }>;
 };
 
 /** Loads the models once; undefined when the runtime or a file is not there. */
@@ -56,18 +62,20 @@ export async function loadWakeModel(dir: string): Promise<WakeModel | undefined>
     const options = { intraOpNumThreads: 1, interOpNumThreads: 1 };
     const embedding = await runtime.InferenceSession.create(paths[0], options);
     const classifier = await runtime.InferenceSession.create(paths[1], options);
-    return { listener: () => listenerOn(runtime, embedding, classifier) };
+    return { listener: (note) => listenerOn(runtime, embedding, classifier, note) };
   } catch {
     return undefined;
   }
 }
 
-function listenerOn(runtime: Runtime, embedding: Session, classifier: Session) {
+function listenerOn(runtime: Runtime, embedding: Session, classifier: Session, note?: Note) {
   // Silence stands in for the audio before listening began, so the first words count.
   let audio = new Float32Array(SPAN - HOP);
   const frames = new Float32Array(FRAMES * EMBEDDING);
   let read = 0;
   let over = 0;
+  let peak = 0;
+  let opened = false;
 
   const output = async (session: Session, name: string, data: Float32Array, dims: number[]) => {
     const out = await session.run({ [name]: new runtime.Tensor("float32", data, dims) });
@@ -93,6 +101,18 @@ function listenerOn(runtime: Runtime, embedding: Session, classifier: Session) {
       score = Math.max(score, chance);
       over = chance >= HEARD ? over + 1 : 0;
       heard ||= over >= IN_A_ROW;
+      if (chance >= NOTED) {
+        peak = Math.max(peak, chance);
+        // Noted at once: the window stops listening as soon as it is told.
+        if (!opened && over >= IN_A_ROW) {
+          opened = true;
+          note?.({ kind: "heard", score: peak });
+        }
+      } else {
+        if (peak && !opened) note?.({ kind: "near", score: peak });
+        peak = 0;
+        opened = false;
+      }
     }
     audio = joined.slice(at);
     return { heard, score };
@@ -107,7 +127,7 @@ export type WakeEar = {
   heard(audio: Float32Array, first: boolean): Promise<boolean | null>;
 };
 
-export function createWakeEar(load: () => Promise<WakeModel | undefined>): WakeEar {
+export function createWakeEar(load: () => Promise<WakeModel | undefined>, note?: Note): WakeEar {
   let model: Promise<WakeModel | undefined> | null = null;
   let listener: ReturnType<WakeModel["listener"]> | null = null;
   // Pieces are read in the order they arrive.
@@ -115,7 +135,7 @@ export function createWakeEar(load: () => Promise<WakeModel | undefined>): WakeE
 
   const read = async (audio: Float32Array, first: boolean) => {
     model ??= load();
-    if (first || !listener) listener = (await model)?.listener() ?? null;
+    if (first || !listener) listener = (await model)?.listener(note) ?? null;
     if (!listener) return null;
     return (await listener(audio)).heard;
   };
