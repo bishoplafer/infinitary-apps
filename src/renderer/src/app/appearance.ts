@@ -22,7 +22,7 @@ import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { forgetConversationVisit } from "./conversationVisit";
-import { LIST_LEAST, stackOf } from "./stack";
+import { LIST_LEAST, NO_NEW_TRAIL, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
@@ -360,6 +360,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         cardView,
         listOpen: stackOf(s).length < LIST_LEAST,
         conversation: null,
+        newTrail: NO_NEW_TRAIL,
         viewMove: moveTo(
           s,
           cardView === "list" && stackOf(s).length >= LIST_LEAST ? "list" : "stack",

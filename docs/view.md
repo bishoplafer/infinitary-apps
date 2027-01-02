@@ -441,6 +441,10 @@ A computer that hosts its own first mate has no such look and no switch, so the 
 - **Swipe.**
   A finger swiped sideways across a card steps through the stack's pages as the arrows do, in the wall view and in any window on a touch screen; scrolling, pinching and a tap keep what they did.
   What counts as a swipe, and what keeps the finger to itself, such as a row that scrolls sideways or a text field, is `src/renderer/src/app/touchSwipe.ts`; a card's body hears its own touches and reports the travel (`src/shared/plugins/frameSwipeScript.ts`).
+- **Back after N new.**
+  Once N new is pressed, closing, putting aside or hiding the shown entry goes back to the one opened last before it, a task record included, ahead of a card still new; the entries opened since the press are kept in order, so each close goes one further back (`StackState.newTrail`, read through `newTrailOf`, `src/renderer/src/app/stackActions.ts`).
+  An entry that has left the stack is passed over, and with none left, or once the list shows, the stack's own rule holds again (`departureIndex`).
+  It is the window's memory and is never saved; every other window and the phones keep the stack's own rule.
 - **Awake.**
   While it is on, the display is kept awake and full screen is held (`followWallView`, `src/main/wallView.ts`); switching it off releases both.
 - **Keyboard.**

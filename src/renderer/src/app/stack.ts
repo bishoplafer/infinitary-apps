@@ -495,6 +495,12 @@ export type StackState = {
    */
   conversation?: ConversationEntry | null;
   /**
+   * The entries opened before the shown one since "N new" was pressed in the
+   * wall view, latest first, which a close goes back through (docs/view.md,
+   * "The wall view"); empty when no press left one. Window memory, never saved.
+   */
+  newTrail?: readonly string[];
+  /**
    * How many of the stage's views stand side by side as the window lays
    * them out now (`ColumnBand`, `stage/viewColumns.ts`): 1 is one view.
    * Window memory, written by the card layer from the stage's width.
@@ -515,6 +521,29 @@ export const listRests = (
     Partial<Pick<StackState, "conversation" | "viewBand">>,
 ): boolean =>
   s.cardView === "list" && !(s.listOpen ?? false) && !conversationShown(s) && !sideBySide(s);
+
+/** No entry to go back to: the stack's own rule says what a close brings up. */
+export const NO_NEW_TRAIL: readonly string[] = [];
+
+/**
+ * `trail` once `after` shows its entry: `left`, the entry it took the stage
+ * from, goes in front, and the shown entry and those off the stack go. A
+ * resting list shows no entry and is itself what a close goes back to, so it
+ * keeps no trail.
+ */
+export function newTrailAfter(
+  after: Parameters<typeof stackEntry>[0] & Parameters<typeof listRests>[0],
+  trail: readonly string[],
+  left?: string,
+): readonly string[] {
+  if (listRests({ ...after, conversation: null })) return NO_NEW_TRAIL;
+  const shownId = stackEntry(after)?.id;
+  const ids = new Set(stackOf(after).map((entry) => entry.id));
+  const next = [...new Set(left === undefined ? trail : [left, ...trail])].filter(
+    (id) => id !== shownId && ids.has(id),
+  );
+  return next.length === 0 ? NO_NEW_TRAIL : sameIds(trail, next);
+}
 
 /** First card, skipping held entries; only those left falls back to the first. */
 function firstCardIndex(shown: StackEntry[]): number {
@@ -546,13 +575,20 @@ export function neighboursOf(ids: readonly string[], left: string | undefined): 
  * the conversation opened brings the conversation back as it leaves
  * (`ConversationEntry.opened`), over the stack this rule left. Hide instead uses
  * the first live card regardless of unread state, then the first held entry.
+ * After "N new" in the wall view both go first to the entry opened last
+ * before the one leaving, a held one included (`StackState.newTrail`).
  */
 export function departureIndex(
   shown: StackEntry[],
   unread: readonly string[],
   action: "depart" | "hide" = "depart",
   neighbours: readonly string[] = [],
+  trail: readonly string[] = NO_NEW_TRAIL,
 ): number {
+  for (const id of trail) {
+    const at = shown.findIndex((entry) => entry.id === id);
+    if (at >= 0) return at;
+  }
   if (action === "hide") return firstCardIndex(shown);
   const card = (entry: StackEntry) => !isHeldEntry(entry);
   const firstUnread = shown.findIndex((entry) => card(entry) && unread.includes(entry.id));
@@ -575,15 +611,16 @@ export function dismissalSuccessor(
   index: number,
   unread: readonly string[],
   conversation: ConversationEntry | null = null,
+  trail: readonly string[] = NO_NEW_TRAIL,
 ): StackEntry | undefined {
   const leaving = shown[index];
   // A card or past card a tile opened gives the stage back to the conversation.
   if (conversation && leaving && conversation.opened === leaving.id)
     return conversationStageEntry(conversation);
   const rest = shown.filter((entry) => entry !== leaving);
-  if (leaving && isHeldEntry(leaving)) return rest[departureIndex(rest, unread, "hide")];
+  if (leaving && isHeldEntry(leaving)) return rest[departureIndex(rest, unread, "hide", [], trail)];
   const order = shown.map((entry) => entry.id);
-  return rest[departureIndex(rest, unread, "depart", neighboursOf(order, leaving?.id))];
+  return rest[departureIndex(rest, unread, "depart", neighboursOf(order, leaving?.id), trail)];
 }
 
 /** Keep the reader on their entry; else the first card (hiding a record keeps this rule). */
@@ -605,7 +642,7 @@ export function withoutShown(
 
 const HOLDS_NOTHING = (_card: Card): boolean => false;
 
-function sameIds(prev: string[], next: string[]): string[] {
+function sameIds<Ids extends readonly string[]>(prev: Ids, next: Ids): Ids {
   return prev.length === next.length && prev.every((id, i) => id === next[i]) ? prev : next;
 }
 
@@ -632,6 +669,8 @@ export function returnedConversation(
  * open, as the stack shows it, and stays open when a second one arrives
  * (`LIST_LEAST`). An entry a conversation tile opened gives the list back
  * as it stood when the tile was pressed (`returned`, `returnedConversation`).
+ * `stays` is also true when the entry left and the one opened before it takes
+ * its place (`StackState.newTrail`), since that entry was open too.
  */
 export function listOpenAfter(
   prev: Pick<StackState, "listOpen" | "cardsSeeded">,
@@ -677,7 +716,7 @@ export function reconcileStack(
 ): {
   state: Pick<
     StackState,
-    "cardIndex" | "unreadCardIds" | "heldBackCardIds" | "cardsSeeded" | "listOpen"
+    "cardIndex" | "unreadCardIds" | "heldBackCardIds" | "cardsSeeded" | "listOpen" | "newTrail"
   > &
     Partial<Pick<StackState, "records" | "conversation">>;
   noticed: number;
@@ -734,13 +773,15 @@ export function reconcileStack(
   // The shown card left: the first unread card comes up, else the card
   // after it, else the one before it (`departureIndex`). Records remain
   // available through paging.
+  const trail = prev.newTrail ?? NO_NEW_TRAIL;
   const stays = shown.findIndex((card) => card.id === active?.id);
   let cardIndex =
     stays >= 0
       ? stays
       : prev.cardsSeeded
-        ? departureIndex(shown, unseen, "depart", neighboursOf(prevShownIds, active?.id))
+        ? departureIndex(shown, unseen, "depart", neighboursOf(prevShownIds, active?.id), trail)
         : firstCardIndex(shown);
+  const wentBack = stays < 0 && trail.includes(shown[cardIndex]?.id ?? "");
   // An entry a conversation tile opened gives the stage back to the
   // conversation as it leaves (`ConversationEntry.opened`).
   const conversation = prev.conversation ?? null;
@@ -779,9 +820,21 @@ export function reconcileStack(
   const activeId = activeCard?.id;
   const listOpen = listOpenAfter(
     prev,
-    stays >= 0,
+    stays >= 0 || wentBack,
     shown.length,
     returned ? (returned.listOpen ?? prev.listOpen ?? false) : undefined,
+  );
+  const newTrail = newTrailAfter(
+    {
+      ...prev,
+      cards,
+      heldBackCardIds: heldBack,
+      records: records ?? prev.records,
+      cardIndex,
+      listOpen,
+    },
+    trail,
+    forwards && trail.length > 0 ? active?.id : undefined,
   );
   // Side by side the conversation keeps its own column.
   const nextConversation =
@@ -808,6 +861,7 @@ export function reconcileStack(
       heldBackCardIds: heldBack,
       cardsSeeded: true,
       listOpen,
+      newTrail,
       ...(records ? { records } : {}),
       ...(nextConversation !== conversation ? { conversation: nextConversation } : {}),
     },
